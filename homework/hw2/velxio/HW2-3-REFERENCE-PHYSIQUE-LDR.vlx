@@ -1,0 +1,267 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T03:04:18.622085+00:00",
+  "name": "HW2 · RÉFÉRENCE PHYSIQUE · NON SIMULÉE · PHYSIQUE-LDR",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": [],
+      "name": "Uno · SCHÉMA DE CÂBLAGE / NE PAS LANCER"
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW2_3.ino",
+        "content": "// VIS 147A - HW2 3 - Reference sketch for Amelie Thai\nconst byte BUZZER = 8;\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int pot = analogRead(A0);\n  int light = analogRead(A1);\n  long combined = (long)pot + light;\n  int frequency = 100L + (3900L * combined) / 2046L;\n  tone(BUZZER, frequency);\n\n  Serial.print(\"Pot: \");\n  Serial.print(pot);\n  Serial.print(\"  Light: \");\n  Serial.print(light);\n  Serial.print(\"  Hz: \");\n  Serial.println(frequency);\n  delay(30);\n}\n"
+      },
+      {
+        "name": "REFERENCE PHYSIQUE - NE PAS LANCER.txt",
+        "content": "RÉFÉRENCE PHYSIQUE NON SIMULÉE — NE PAS LANCER.\nLDR nue : Uno 5V → LDR → nœud A1 → résistance 10kΩ → GND. Plus de lumière fait monter A1. Ce symbole ne remplace pas la LDR par un potentiomètre et ne représente pas un module LM393.\nPotentiomètre 10k : extrémités5V/GND, curseurA0. D8 →100Ω → piezo passif+ ; piezo−→GND. Masse commune.\nLe sketch .ino est identique au code réel sélectionné. Les composants custom-chip sont des symboles sans WASM : aucune mesure de lumière, simulation physique ou test de matériel n’est revendiqué. Pour observer la relation logicielle, ouvrir séparément HW2-3-PROXY-ADC-LDR.vlx.\nBrochage fondé sur le guide de câblage archivé et photo HW2_3_controls.png. Les résistances en photo ne permettent pas une relecture certaine de toutes les bagues ; les valeurs 10kΩ/100Ω proviennent du guide.\n"
+      }
+    ],
+    "group-chip-LDR-NUE-REFERENCE": [
+      {
+        "name": "chip.json",
+        "content": "{\"schema\": \"velxio-chip/v1\", \"name\": \"LDR NUE · SCHÉMA\", \"description\": \"Photorésistance nue à deux bornes, représentée symboliquement. Ce composant ne mesure ni ne simule la lumière.\", \"pins\": [\"VERS_5V\", \"VERS_A1\"], \"attributes\": []}"
+      },
+      {
+        "name": "SCHEMA SEULEMENT.txt",
+        "content": "Photorésistance nue à deux bornes, représentée symboliquement. Ce composant ne mesure ni ne simule la lumière.\nAucun modèle WASM ; ne pas lancer cette référence.\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "pot-A0",
+      "metadataId": "potentiometer",
+      "x": 440,
+      "y": 80,
+      "properties": {
+        "value": 400,
+        "min": 0,
+        "max": 1023,
+        "step": 1
+      }
+    },
+    {
+      "id": "buzzer",
+      "metadataId": "buzzer",
+      "x": 620,
+      "y": 255,
+      "properties": {}
+    },
+    {
+      "id": "r-audio",
+      "metadataId": "resistor",
+      "x": 500,
+      "y": 300,
+      "properties": {
+        "value": "100",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "LDR-NUE-REFERENCE",
+      "metadataId": "custom-chip",
+      "x": 660,
+      "y": 70,
+      "properties": {
+        "chipName": "LDR NUE · SCHÉMA",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"LDR NUE · SCHÉMA\", \"description\": \"Photorésistance nue à deux bornes, représentée symboliquement. Ce composant ne mesure ni ne simule la lumière.\", \"pins\": [\"VERS_5V\", \"VERS_A1\"], \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "R-LDR-10k",
+      "metadataId": "resistor-10k",
+      "x": 680,
+      "y": 185,
+      "properties": {
+        "value": "10000",
+        "power": "0.25"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-A0",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-A0",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "pot-A0",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "uno",
+        "pinName": "8",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-audio",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "r-audio",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "buzzer",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "buzzer",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-6",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "LDR-NUE-REFERENCE",
+        "pinName": "VERS_5V",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-7",
+      "start": {
+        "componentId": "LDR-NUE-REFERENCE",
+        "pinName": "VERS_A1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#f59e0b",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-8",
+      "start": {
+        "componentId": "LDR-NUE-REFERENCE",
+        "pinName": "VERS_A1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "R-LDR-10k",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#f59e0b",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-9",
+      "start": {
+        "componentId": "R-LDR-10k",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    }
+  ]
+}

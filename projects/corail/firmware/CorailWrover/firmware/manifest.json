@@ -1,0 +1,407 @@
+{
+  "project": "CorailWrover",
+  "version": "autonome-16sections48-paume-poing-etats-marques-max255-2026-12-02",
+  "fqbn": "esp32:esp32:esp32wrover",
+  "arduino_esp32_core": "3.3.10",
+  "program_bytes": 392519,
+  "global_ram_bytes": 25260,
+  "published_at_utc": "2026-12-02T15:56:49.095165+00:00",
+  "flashed": true,
+  "flash_regions_verified": 4,
+  "boot_serial_verified": true,
+  "hardware_validation_complete": false,
+  "hardware_note": "Programmecompletdeuxcartesinstalle. Reactionsglobales etabsenceechauffementaprescorrection confirmees parutilisateur a20/255. A255/255 les16blocsDEMO sont confirmes pluslumineux/stables. INTERACTIFcompletensuiteretabli. InitialOLEDabsent, reessaicommandeOLEDON0x3C confirmeactif. Chargecombinee,longueautonomieetthermique255nonvalides.",
+  "mode_at_boot": "REPOS",
+  "mode_cycle": [
+    "REPOS",
+    "DEMO",
+    "INTERACTIF"
+  ],
+  "software_servo_excursion": 45,
+  "controlled_led_count": 48,
+  "strip_physically_connected_led_count": 300,
+  "source_sha256": {
+    "CorailWrover.ino": "15ca131fabf1cab478a4384ef5c0aa6eca1a395da8314d86feaa7317015e1f36",
+    "config.h": "868f79f4cc0dade2647de883d0c028bbd09f06705df9ea4afe26affa85774ea4",
+    "logic.h": "336cebe3df9475be17ba45ae0b0a32feb700fff3d8918dbe8dd482ec992e0754"
+  },
+  "files": [
+    {
+      "path": "CorailWrover.ino.bin",
+      "offset": "0x10000",
+      "bytes": 392672,
+      "sha256": "f3c7c2a868fe4b0546f46f4530eb0e156f2092d64a1129fa0ba57a38a9aa410f",
+      "role": "separate_flash_file"
+    },
+    {
+      "path": "CorailWrover.ino.bootloader.bin",
+      "offset": "0x1000",
+      "bytes": 25024,
+      "sha256": "f508dfe30f34c2490ec08caaa96f20dc2853f66a0a92f6fb759b205e82924f29",
+      "role": "separate_flash_file"
+    },
+    {
+      "path": "CorailWrover.ino.merged.bin",
+      "offset": "0x0",
+      "bytes": 4194304,
+      "sha256": "6d3a9c7ddcdbdf95ce7c713078b8d23b286203b2e558f77f689d3f9d53824a63",
+      "role": "alternative_merged_image_do_not_combine_with_separate_files"
+    },
+    {
+      "path": "CorailWrover.ino.partitions.bin",
+      "offset": "0x8000",
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+      "role": "separate_flash_file"
+    },
+    {
+      "path": "boot_app0.bin",
+      "offset": "0xe000",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "role": "separate_flash_file"
+    }
+  ],
+  "evidence": {
+    "host_compilation": "firmware/compilation.log",
+    "host_tests": "firmware/tests.log",
+    "upload": "Essais materiels/2026-12-02 etats marques/Televersement - WROVER luminosite maximale.log",
+    "boot": null,
+    "demo": null,
+    "previous_flashed_production_archive": "Fusion 360/Archives/OLED grand avant paume poing - 20261202T134318Z",
+    "boot_runtime": "Essais materiels/2026-12-02 etats marques/Preuve - WROVER luminosite maximale.log",
+    "physical_gestures": "Essais materiels/2026-12-02 paume-poing/Validation - paume poing.json",
+    "motion_report": "Essais materiels/2026-12-02 etats marques/Validation - etats marques.json"
+  },
+  "led_block_count": 16,
+  "pixels_per_block": 3,
+  "corals_without_led": [],
+  "led_coral_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "led_coral_order_validation": "Retour aux16blocs confirmé par utilisateur. Ordre C01 à C16 retenu dans Config::LED_CORALS; attribution physique à observer après téléversement.",
+  "ai_led_corals": [
+    1,
+    3,
+    5,
+    7,
+    8,
+    10,
+    12,
+    13,
+    14,
+    16
+  ],
+  "led_mapping": [
+    {
+      "coral": "C01",
+      "first_pixel_zero_based": 0,
+      "last_pixel_zero_based": 2
+    },
+    {
+      "coral": "C02",
+      "first_pixel_zero_based": 3,
+      "last_pixel_zero_based": 5
+    },
+    {
+      "coral": "C03",
+      "first_pixel_zero_based": 6,
+      "last_pixel_zero_based": 8
+    },
+    {
+      "coral": "C04",
+      "first_pixel_zero_based": 9,
+      "last_pixel_zero_based": 11
+    },
+    {
+      "coral": "C05",
+      "first_pixel_zero_based": 12,
+      "last_pixel_zero_based": 14
+    },
+    {
+      "coral": "C06",
+      "first_pixel_zero_based": 15,
+      "last_pixel_zero_based": 17
+    },
+    {
+      "coral": "C07",
+      "first_pixel_zero_based": 18,
+      "last_pixel_zero_based": 20
+    },
+    {
+      "coral": "C08",
+      "first_pixel_zero_based": 21,
+      "last_pixel_zero_based": 23
+    },
+    {
+      "coral": "C09",
+      "first_pixel_zero_based": 24,
+      "last_pixel_zero_based": 26
+    },
+    {
+      "coral": "C10",
+      "first_pixel_zero_based": 27,
+      "last_pixel_zero_based": 29
+    },
+    {
+      "coral": "C11",
+      "first_pixel_zero_based": 30,
+      "last_pixel_zero_based": 32
+    },
+    {
+      "coral": "C12",
+      "first_pixel_zero_based": 33,
+      "last_pixel_zero_based": 35
+    },
+    {
+      "coral": "C13",
+      "first_pixel_zero_based": 36,
+      "last_pixel_zero_based": 38
+    },
+    {
+      "coral": "C14",
+      "first_pixel_zero_based": 39,
+      "last_pixel_zero_based": 41
+    },
+    {
+      "coral": "C15",
+      "first_pixel_zero_based": 42,
+      "last_pixel_zero_based": 44
+    },
+    {
+      "coral": "C16",
+      "first_pixel_zero_based": 45,
+      "last_pixel_zero_based": 47
+    }
+  ],
+  "tests": {
+    "logic": "PASS test_logic.cpp seuils40/60, grace500ms/rollover, accent500ms, intensite0/255,LDR3paliers",
+    "runtime": "PASS test_runtime.cpp vraisensorechantillons20/50/61cm, perteecho,DISTOFFcentre,rampe,accentUARTnonrelance,48LED/10IA6locaux",
+    "coverage": "Nouvelles transitions et memes arrets/modes/protocole; gaincouleur et latch verifies",
+    "hardware_tested": true,
+    "hardware_scope": "Programmecompletdeuxcartesinstalle. Reactionsglobales etabsenceechauffementaprescorrection confirmees parutilisateur a20/255. A255/255 les16blocsDEMO sont confirmes pluslumineux/stables. INTERACTIFcompletensuiteretabli. InitialOLEDabsent, reessaicommandeOLEDON0x3C confirmeactif. Chargecombinee,longueautonomieetthermique255nonvalides."
+  },
+  "migration": "Installer avec la S3 TinyGestureSSD envoyant PALM/FIST/NONE. Les trames FAST/SLOW et anciens gestes sont rejetées. Animation multicolore aussi sur résultat faible, inconnu ou expiré; aucune activation des moteurs/son par les tramesUART.",
+  "previous_39_version": {
+    "application_sha256": "d128b3e88b921e9ce83afaf3983b33e516252db9369600440ada1afdd2ee7b60",
+    "archived": "Fusion 360/Archives/controleur39 avant16sections - 20261202-035516",
+    "physical_demo_confirmed_previously": true
+  },
+  "bootloader_and_partitions_unchanged": true,
+  "physical_demo48_animation_confirmed": false,
+  "oled_display": {
+    "width_px": 128,
+    "height_px": 64,
+    "gfx_text_size": 2,
+    "line_y_px": [
+      0,
+      16,
+      32,
+      48
+    ],
+    "lines": [
+      "MODE",
+      "D:distancecm / OFF / --",
+      "IA:OUVERTE / FERMEE / MULTI",
+      "N:randomNumber / --"
+    ],
+    "max_used_width_px": 120,
+    "scrolling": false,
+    "alternating_pages": false,
+    "physical_readability_verified": true,
+    "default_view": "NORMAL",
+    "optional_pot_view": "OLED POTS",
+    "return_normal_command": "OLED NORMAL",
+    "pot_labels": [
+      "34",
+      "35",
+      "VP"
+    ],
+    "pot_range": [
+      0,
+      4095
+    ],
+    "boot_scan_retry": {
+      "initial_scan_missed_on_latest_boot": true,
+      "manual_OLED_ON_succeeded": true,
+      "current_flag": 1,
+      "automatic_retry_implemented": false
+    }
+  },
+  "change_scope": "PlafondgeneralLED20→255 ala demandeutilisateur; marqueurbootmax255. Toutesautresreactions/limitesmoteur/broches/bootREPOS etS3 conserves.",
+  "previous_48_production": {
+    "version": "autonome-16sections48-petite-course-2026-12-02",
+    "application_sha256": "daa7e3716cf91adeec7bf860dab89f7f7f9415b707a3a23a74d39bb33ac1b3cc",
+    "archive": "Fusion 360/Archives/production48 avant OLED grand - 20261202T132516Z",
+    "flashed": true,
+    "flash_regions_verified": 4,
+    "physical_demo48_animation_confirmed": true
+  },
+  "vision_protocol": {
+    "format": "G,PALM|FIST|NONE,score0..1000 puis newline",
+    "min_confidence": 600,
+    "timeout_ms": 2000,
+    "states": {
+      "PALM": "bleu, accentcolore500ms puisfixe",
+      "FIST": "rouge, accentcolore500ms puisfixe",
+      "NONE": "arc-en-ciel rapide"
+    },
+    "scope": "10corauxIA seulement",
+    "unrecognized_or_stale": "animation multicolore",
+    "legacy_speed_frames": "rejected"
+  },
+  "previous_oled_grand_production": {
+    "application_sha256": "15730b52a64feb11691bde835547475c8e147f07d51b52928b55986defce01ce",
+    "archive": "Fusion 360/Archives/OLED grand avant paume poing - 20261202T134318Z",
+    "flashed": true,
+    "four_regions_verified": true,
+    "physical_readability_verified": true
+  },
+  "flashed_at_utc": "2026-12-02T16:01:14.981646+00:00",
+  "physical_three_gesture_states_confirmed": true,
+  "hardware_verification_recorded_at_utc": "2026-12-02T14:42:37.715270+00:00",
+  "previous_paume_poing_small_motion": {
+    "version": "autonome-16sections48-paume-poing-oledgrand-2026-12-02",
+    "application_sha256": "61b90ac809efa3cc3c330d240ff7cc8190e2934e3ad6a3a62ee645ce740fd2e1",
+    "physical_three_gesture_states_confirmed": true,
+    "servo_limits": [
+      65,
+      115
+    ],
+    "archive": "Fusion 360/Archives/WROVER paume-poing petite course avant mouvement vif - 20261202T152515Z"
+  },
+  "servo_motion": {
+    "logical_limits": [
+      45,
+      135
+    ],
+    "center": 90,
+    "excursion": 45,
+    "step_degrees": 6,
+    "update_interval_ms": 20,
+    "distance_period_ms": 100,
+    "pulse_width_range_us": [
+      1000,
+      2000
+    ],
+    "initial_center_hold_ms": 1000,
+    "physical_angles_calibrated": false,
+    "new_motion_physically_validated": false,
+    "control": "deux etats avec hysteresis",
+    "near_threshold_cm_strictly_below": 40,
+    "far_threshold_cm_strictly_above": 60,
+    "missing_echo_grace_ms": 500,
+    "near_targets": [
+      135,
+      45
+    ],
+    "far_targets": [
+      90,
+      90
+    ]
+  },
+  "potentiometers": {
+    "type": "B10K, lineaire10kohm",
+    "raw_values_visible_and_changing_confirmed_by_user": true,
+    "user_answer": "ca fonctionne maintenant",
+    "observed_adc_ranges": {
+      "34": [
+        0,
+        4095
+      ],
+      "35": [
+        21,
+        4095
+      ],
+      "36": [
+        0,
+        4095
+      ]
+    },
+    "local_led_sound_effects_revalidated_after_restore": false,
+    "report": "Essais materiels/2026-12-02 potentiometres/Sources/CorailWrover/firmware/manifest.json",
+    "thermal_incident": {
+      "reported_by_user": true,
+      "user_answer": "un des potentiometre est chaud",
+      "cause_known": false,
+      "component_identified": false,
+      "all_power_off_confirmed_by_user": true,
+      "power_off_answer": "Oui, tout le montage est hors tension",
+      "further_powered_tests_allowed": true,
+      "next_step": "Montageactif, verifierchargeetautonomielongues lorsfinition; aucunechauffeactuellerapportee.",
+      "resolved_by_user_report": true,
+      "correction_confirmation": "Oui, branchement corrige,5V exterieur coupe,deux cartes enUSB",
+      "current_status": "Incidenthistorique corrige selonutilisateur, absencechauffeconfirmee durantessai20",
+      "no_heating_after_correction_confirmed_by_user": true,
+      "no_heating_user_answer": "Oui, il ne chauffe plus",
+      "no_heating_confirmation_scope": "Essai utilisateursurprogrammecompletluminosite20; pasnouvellemesurethermique255"
+    },
+    "global_reactions_user_approved": true,
+    "individual_pot_sweeps_after_correction_recorded": false
+  },
+  "current_mode": "INTERACTIF complet,255/255",
+  "current_oled_view": "NORMAL, OLED actif apresreessai0x3C",
+  "previous_mouvement_vif": {
+    "version": "autonome-16sections48-paume-poing-mouvement-vif-2026-12-02",
+    "application_sha256": "ab81d3cff9a728d129a71deb73fb9f0f504a66938778ffee14e3a3e882ad58ca",
+    "servo_motion_physically_confirmed": true,
+    "archive": "Fusion 360/Archives/WROVER mouvement vif avant etats marques - 20261202T154436Z"
+  },
+  "visual_states": {
+    "global_brightness": 255,
+    "camera_none": "arc-en-ciel rapide, saturation255, niveau165..255",
+    "camera_palm": "bleu pur, accent500ms puis fixe255",
+    "camera_fist": "rouge pur, accent500ms puis fixe255",
+    "accent": "une baisse255vers80 puis retour255 a chaque changement de classe effective; trames repetees ne relancent pas",
+    "C04": "pot34, noirADC<=100 puis orange niveau1..255",
+    "C15": "potVP36, teinteHSV0..65535, saturation255 etniveau255",
+    "C06": "LDR:ADC<1365bleu,1365..2729ambre,>=2730blanc;N aleatoire inchange",
+    "C11": "proche rose255,0,60;loin vert0,180,60",
+    "sound": "pot35150..2000Hz,ADC<=100muet, inchange"
+  },
+  "runtime_flags": {
+    "POTS": 1,
+    "LDR": 1,
+    "DIST": 1,
+    "OLED": 1,
+    "BOUTON_IO0": 1,
+    "UART": 1,
+    "SERVO1": 1,
+    "SERVO2": 1,
+    "SON": 1
+  },
+  "previous_etats_marques_luminosite20": {
+    "application_sha256": "0932c4259954686771b6bb0e0409e01e3f5c25a304398b64bca60db17f110c22",
+    "global_reactions_accepted_by_user": true,
+    "pot_no_heating_confirmed_by_user": true,
+    "validation": "Essais materiels/2026-12-02 etats marques/Validation utilisateur - etats marques20.json",
+    "archive": "Fusion 360/Archives/WROVER etats marques luminosite20 avant255 - 20261202T155524Z"
+  },
+  "power": {
+    "led_brightness_limit": 255,
+    "supply_user_report": "5V,3Aouplus",
+    "measured_power_capacity": false,
+    "full_white_reference_led_only_A": 2.88,
+    "full_white_source": "https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels/",
+    "servos_additional_current": true,
+    "max_brightness_physical_observation_confirmed": true,
+    "full_load_autonomy_validated": false,
+    "max_brightness_user_answer": "Oui, plus lumineux et stables",
+    "max_brightness_test_scope": "DEMO16blocs48LED observee sansmoteurs/son,puisINTERACTIFcompletactif; pasessaidureedechargecombinee"
+  }
+}

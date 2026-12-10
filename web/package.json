@@ -1,0 +1,14 @@
+{
+  "name": "vis147a-private-technical-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/local.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build-velxio.mjs",
+    "prepare:data": "node scripts/prepare-data.mjs",
+    "hash:password": "node scripts/hash-password.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,318 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.212348+00:00",
+  "name": "HW3 1 · Range Finder HC-SR04",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": []
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW3_1_RangeFinder.ino",
+        "content": "// VIS 147A - HW3 part 1 - Amelie Thai\n// Arduino Uno R3, HC-SR04, three separate LEDs.\n// Each LED needs its own 220-ohm series resistor.\nconst byte TRIG = 9;\nconst byte ECHO = 10;\nconst byte RED_LED = 4;\nconst byte GREEN_LED = 5;\nconst byte BLUE_LED = 6;\n\nvoid showRange(byte range) {\n  // Switch all channels off before selecting one.\n  digitalWrite(RED_LED, LOW);\n  digitalWrite(GREEN_LED, LOW);\n  digitalWrite(BLUE_LED, LOW);\n  if (range == 1) digitalWrite(RED_LED, HIGH);\n  if (range == 2) digitalWrite(GREEN_LED, HIGH);\n  if (range == 3) digitalWrite(BLUE_LED, HIGH);\n}\n\nvoid setup() {\n  pinMode(TRIG, OUTPUT);\n  digitalWrite(TRIG, LOW);\n  pinMode(ECHO, INPUT);\n  pinMode(RED_LED, OUTPUT);\n  pinMode(GREEN_LED, OUTPUT);\n  pinMode(BLUE_LED, OUTPUT);\n  showRange(0);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n\n  unsigned long duration = pulseIn(ECHO, HIGH, 25000UL);\n  float distance = duration / 58.0f;\n\n  if (duration == 0 || distance < 2.0f || distance > 400.0f) {\n    showRange(0);\n    Serial.println(\"No valid distance\");\n  } else {\n    if (distance < 10.0f) showRange(1);\n    else if (distance < 20.0f) showRange(2);\n    else if (distance < 40.0f) showRange(3);\n    else showRange(0);\n    Serial.print(\"Distance: \");\n    Serial.print(distance, 1);\n    Serial.println(\" cm\");\n  }\n  delay(60);\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "sonar",
+      "metadataId": "hc-sr04",
+      "x": 430,
+      "y": 70,
+      "properties": {
+        "distance": 15
+      }
+    },
+    {
+      "id": "led4",
+      "metadataId": "led",
+      "x": 430,
+      "y": 235,
+      "properties": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r-led4",
+      "metadataId": "resistor",
+      "x": 360,
+      "y": 272,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led5",
+      "metadataId": "led",
+      "x": 580,
+      "y": 235,
+      "properties": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "r-led5",
+      "metadataId": "resistor",
+      "x": 510,
+      "y": 272,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led6",
+      "metadataId": "led",
+      "x": 730,
+      "y": 235,
+      "properties": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r-led6",
+      "metadataId": "resistor",
+      "x": 660,
+      "y": 272,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "sonar",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "sonar",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "sonar",
+        "pinName": "TRIG",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "uno",
+        "pinName": "10",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "sonar",
+        "pinName": "ECHO",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#f59e0b",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "uno",
+        "pinName": "4",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led4",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "r-led4",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led4",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "led4",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led5",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "r-led5",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led5",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w9",
+      "start": {
+        "componentId": "led5",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w10",
+      "start": {
+        "componentId": "uno",
+        "pinName": "6",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led6",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w11",
+      "start": {
+        "componentId": "r-led6",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led6",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w12",
+      "start": {
+        "componentId": "led6",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    }
+  ]
+}

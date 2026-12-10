@@ -1,0 +1,225 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.211053+00:00",
+  "name": "HW2 3 · Buzzer / pot + PROXY ADC lumière A1",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": []
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW2_3.ino",
+        "content": "// VIS 147A - HW2 3 - Reference sketch for Amelie Thai\nconst byte BUZZER = 8;\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int pot = analogRead(A0);\n  int light = analogRead(A1);\n  long combined = (long)pot + light;\n  int frequency = 100L + (3900L * combined) / 2046L;\n  tone(BUZZER, frequency);\n\n  Serial.print(\"Pot: \");\n  Serial.print(pot);\n  Serial.print(\"  Light: \");\n  Serial.print(light);\n  Serial.print(\"  Hz: \");\n  Serial.println(frequency);\n  delay(30);\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "pot-A0",
+      "metadataId": "potentiometer",
+      "x": 440,
+      "y": 80,
+      "properties": {
+        "value": 400,
+        "min": 0,
+        "max": 1023,
+        "step": 1
+      }
+    },
+    {
+      "id": "PROXY-LUMIERE-A1",
+      "metadataId": "potentiometer",
+      "x": 650,
+      "y": 80,
+      "properties": {
+        "value": 500,
+        "min": 0,
+        "max": 1023,
+        "step": 1
+      }
+    },
+    {
+      "id": "buzzer",
+      "metadataId": "buzzer",
+      "x": 620,
+      "y": 255,
+      "properties": {}
+    },
+    {
+      "id": "r-audio",
+      "metadataId": "resistor",
+      "x": 500,
+      "y": 300,
+      "properties": {
+        "value": "100",
+        "power": "0.25"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-A0",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-A0",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "pot-A0",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "PROXY-LUMIERE-A1",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "PROXY-LUMIERE-A1",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "PROXY-LUMIERE-A1",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "uno",
+        "pinName": "8",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-audio",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "r-audio",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "buzzer",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "buzzer",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    }
+  ]
+}

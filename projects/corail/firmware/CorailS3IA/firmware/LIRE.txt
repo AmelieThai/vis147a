@@ -1,0 +1,27 @@
+S3 IA3.0.2 — PAUME/POING RÉELS, ENTRÉECW90 — 2DÉCEMBRE2026
+
+Programme téléversé :3régions vérifiées, démarrage confirmé. ApplicationSHA256
+61b9742eec91ff4e3545d6ed6697157ce1a0308de3c6555c70318010d12d4126.
+GC0308 RGB565BE→RGB888→Pillow128RGB/int8→CW90→TinyGestureSSDQAT1.0.
+Modèle réel658464octets, seuil0,60, inférencelocale sansMac/cloud.
+
+Utilisateur : «Oui, les trois réactions fonctionnent».
+Aucune main→G,NONE,0→multicolore ; paume→PALM→bleu ; poing→FIST→rouge.
+De vrais PALM etFIST ont été reçus par la WROVER viaUARTS3. Essai contrôlé avec
+une seule main, le cadrage et l’éclairage courants ; ce n’est pas une mesure de
+précision statistique ni une garantie multi-mains. Les preuves publiques figées
+et leurs limites sont dans Validation - paume poing.json.
+
+Entrée128×128×3 tournée90°horaire après quantification et avant inférence,
+sans allocationimage supplémentaire. Constante dans main/input_rotation.hpp.
+Poids, seuil, normalisation, classes et paramètresGC0308 restent inchangés.
+UART1 GPIO1TX14RX115200 à4Hz; résultat périmé>1s neutralisé. Flash8Mo/PSRAMOPI8Mo.
+
+SNAP est un diagnostic uniquement sur commande, jamais automatique. VoirSNAP.md.
+Les images caméra privées et les journauxbase64SNAP réels ne sont pas distribués.
+Les images d’exemple publiques des dépendancesEspressif restent avec leurs licences.
+Attribution/codeMIT/poidsCC BY-NC-SA4.0 dans third_party/tinygesturessd/.
+
+SHA, offsets et portée précise dans manifest.json : boot0x0, partitions0x9000,
+application0x20000. Aucune mise à jour supplémentaire n’est nécessaire pour
+reproduire la démonstration déjà installée; conserver les deux cartes associées.

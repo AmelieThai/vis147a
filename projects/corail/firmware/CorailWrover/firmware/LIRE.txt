@@ -1,0 +1,25 @@
+CORAIL WROVER — PROGRAMME COMPLET, ÉTATS MARQUÉS — 2 DÉCEMBRE 2026
+
+Correction du branchement du potentiomètre déclarée par l’utilisateur.
+L’incident antérieur reste documenté. Réactions et absence d’échauffement acceptées par utilisateur à20/255. Les16blocs en DEMO255 sont ensuite confirmés plus lumineux et stables. INTERACTIF complet est réactivé; essai prolongé de charge à255 encore à faire.
+
+Application392672octets, SHA256 :
+f3c7c2a868fe4b0546f46f4530eb0e156f2092d64a1129fa0ba57a38a9aa410f.
+48LED, ordreC01→C16 ; dix coraux IA et six rôles locaux conservés.
+
+Caméra : arc-en-ciel rapide sans pose ; paume bleue, poing rouge, accent coloré
+unique500ms puis couleur fixe. Modèle S3v3.0.2 identique.
+Distance<40cm : cibles135/45 ; distance>60cm : centre90/90.
+Entre40et60cm : état précédent. Pas d’écho500ms : retour de la cible au centre.
+Mêmes limites45..135, rampe6°/20ms, impulsions1000..2000µs, centrageinitial1s.
+C04 noir→orange selonpot34 ; C15 couleurs saturées selonVP36 ; C06 bleu/ambre/blanc
+selonLDR ; C11 vert loin/rose proche. Sonpot35 inchangé, minimum muet.
+Luminosité globale255/255 demandée par utilisateur.
+
+DémarrageREPOS. BOOTcourt : REPOS→DEMO→INTERACTIF→REPOS ; long1,2s : REPOS.
+EntrerINTERACTIF arme moteurs et son. OLEDnormal avec4grandeslignes.
+OLED POTS montre34/35/VP ; OLED NORMAL rétablit la page habituelle.
+
+Tests logiciels et audit indépendants PASS ; pas une mesure d’angle ou de température.
+Voir manifest.json et le rapport daté pour le résultat du téléversement et des essais.
+Installer quatre images séparées OU merged seule, jamais les deux.

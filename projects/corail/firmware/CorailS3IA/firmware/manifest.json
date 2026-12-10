@@ -1,0 +1,309 @@
+{
+  "project": "CorailS3IA",
+  "version": "3.0.2",
+  "mode": "neural_palm_fist_classification",
+  "published_at_utc": "2026-12-02T14:32:03.100244+00:00",
+  "compiled_on": "2026-12-02",
+  "idf_version": "5.5.2",
+  "idf_commit": "30aaf64524299d3bde422ca9a2848090d1bc5d0f",
+  "esp_dl_version": "3.3.14",
+  "build_directory": "/tmp/corail_s3_palm_fist_build",
+  "build_label": "production_palm_fist_CW90_with_on_demand_SNAP",
+  "diagnostic_enabled": false,
+  "diagnostic_option_default": "OFF",
+  "chip": "esp32s3",
+  "flash_size": "8MB",
+  "flash_freq": "80m",
+  "flash_mode_for_esptool": "dio",
+  "required_psram": "8 MB OPI 80 MHz",
+  "flashed": true,
+  "flash_regions_verified": 3,
+  "boot_serial_verified": true,
+  "hardware_validated": true,
+  "protocol": [
+    "G,PALM,score",
+    "G,FIST,score",
+    "G,NONE,0"
+  ],
+  "score_meaning": "Uncalibrated seven-channel neural softmax best foreground probability, integer0..1000; threshold0.60 applied BEFORE rounding; NONE always0",
+  "uart": {
+    "tx_gpio": 1,
+    "rx_gpio": 14,
+    "baud": 115200,
+    "format": "8N1",
+    "send_interval_ms": 250,
+    "console": "UART0 TX43 RX44 USB-UART"
+  },
+  "linked_models": [
+    "gesture_ssdlite_qat.espdl"
+  ],
+  "gesture_classifier_linked": true,
+  "hand_detect_model_linked": false,
+  "neural_model": {
+    "name": "TinyGestureSSD pretrained QAT width1.0 INT8 ESP32-S3",
+    "repository": "https://github.com/XareDev/tinygesturessd",
+    "commit": "cbae4ec0ca308719676b929b67e19916d81b7ba1",
+    "path": "third_party/tinygesturessd/models/gesture_ssdlite_qat.espdl",
+    "bytes": 658464,
+    "sha256": "1e7ade60dc7410f2fbb8b11d78b714640d09cd88969bfa2dca6fc829fd492619",
+    "code_license": "MIT",
+    "weights_license": "CC-BY-NC-SA-4.0",
+    "input": {
+      "dtype": "int8",
+      "shape": [
+        1,
+        128,
+        128,
+        3
+      ],
+      "layout": "NHWC RGB",
+      "exponent": -7
+    },
+    "class_output": {
+      "dtype": "int8",
+      "shape": [
+        1,
+        128,
+        7
+      ],
+      "exponent": -3
+    },
+    "location_output": {
+      "dtype": "int8",
+      "shape": [
+        1,
+        128,
+        4
+      ],
+      "exponent": -3
+    },
+    "class_channels": [
+      "background",
+      "fist",
+      "palm",
+      "like",
+      "ok",
+      "peace",
+      "point"
+    ],
+    "model_unchanged": true,
+    "embedded_exactly_once_in_application": true,
+    "new_training_or_dataset_used": false
+  },
+  "preprocessing": {
+    "source": "GC0308 RGB565BE QVGA320x240",
+    "conversion": "ESP-DL ImageTransformer RGB565BE to RGB888",
+    "resize": "Pillow-compatible bilinear RGB320x240 to128x128, separable triangular antialias and intermediate uint8 rounding",
+    "quantization": "clip(rint(pixel/255*128),-128,127)",
+    "imagenet_normalization": false,
+    "bgr_swap": false,
+    "subtract_128": false,
+    "scratch_bytes": 92160
+  },
+  "postprocessing": {
+    "softmax_channels": 7,
+    "background_in_denominator": true,
+    "global_argmax_all_foreground_classes_before_action_filter": true,
+    "minimum_probability": 0.6,
+    "palm": "PALM",
+    "fist": "FIST",
+    "other_background_weak_error_stale": "NONE,0",
+    "extra_temporal_hold_ms": 0,
+    "one_hand_assumed": true,
+    "multiple_hand_counting_or_rejection_guaranteed": false
+  },
+  "freshness": {
+    "result_max_age_us": 1000000,
+    "checks": [
+      "DMA timestamp at capture",
+      "after preprocessing",
+      "after inference",
+      "before each UART send"
+    ],
+    "buffered_frame_discarded_before_fresh_capture": true,
+    "framebuffer_returned_before_inference": true,
+    "consecutive_camera_preprocess_error_limit": 5
+  },
+  "camera_profile": {
+    "sensor_detected": "GC0308",
+    "pid": "0x9b",
+    "sccb_address": "0x21",
+    "pixel_format": "RGB565",
+    "width": 320,
+    "height": 240,
+    "frame_bytes": 153600,
+    "conversion": "ESP-DL ImageTransformer RGB565BE to RGB888",
+    "rgb_buffer_bytes": 230400,
+    "rgb_buffer_allocation": "one persistent aligned PSRAM buffer"
+  },
+  "flash_layout": {
+    "factory_offset": "0x20000",
+    "factory_size": "0x7e0000",
+    "factory_bytes": 8257536,
+    "application_bytes": 1946608,
+    "application_end_exclusive": "0x1fb3f0",
+    "erase_sector_end_exclusive": "0x1fc000",
+    "fits_factory": true,
+    "remaining_factory_bytes": 6310928,
+    "partition_table_unchanged": true,
+    "target_16mb_not_used": true
+  },
+  "static_diram_bytes": 119903,
+  "static_diram_percent": 35.08,
+  "runtime_psram_or_inference_measured_for_this_version": true,
+  "source_sha256": {
+    "main/corail_s3_ia.cpp": "ae31f266203d8da785422d2d912f03091c78b17afb65d74d8eee5cbb71cbd09e",
+    "main/tiny_gesture.hpp": "bbbec1d659c183da88b20b1bf55b9183088e038481a6653c5945f69d74f6bded",
+    "main/CMakeLists.txt": "eb465d98833e86a64f3c40f92332892031d541b8f02b51821f88089067c7e1b0",
+    "main/idf_component.yml": "c0421bdfa680ee410af5dd326f049f7da82f21d612cf0c40d500c9c628bf90f2",
+    "CMakeLists.txt": "8d79a44761a4a0dc27edd3e0f85fa293ead21d306da5270ee35ace0edaf69e54",
+    "sdkconfig.defaults": "729331359b82bd9ebca9dd49c0885b4d1ea181aae09aaa3d5e333c8717ebfa28",
+    "partitions.csv": "4e2a5976f6c8c8b1926b812de652c83463c9365dc8ae77a65d81ebb1e09de476",
+    "scripts/idf.sh": "e93f80deaaff73844415661c4289550032bf89c031b4b5665682080c3af03c35",
+    "scripts/setup_macos.sh": "8057965dba04d258a5f389193e3798869b5fc2d06e00d0298a3cd1c89cf1038c",
+    "scripts/build.sh": "a8cfca2a31ba2c5cba5c62a4f9f3a262b6f4311c60b897648ac8e20a3be6f268",
+    "scripts/test_host.sh": "4671b00205db9b7d3d2df99ee8cb0141d7ba7147fa6b03d5bdc724da9b0bd1c7",
+    "tests/tiny_gesture_test.cpp": "7d1c402abb39650d6be3898408641e408321be62ab330f9246ec1fef374d908b",
+    "tests/compare_author_reference.py": "db6a6f712383ab6059d324065f2173da6f83e087af5687cc3cafba9ff6862bfb",
+    "tests/requirements.txt": "ee803130a97df61ddc693c1dcaf7aebdc151d0a8eb638a70a5be52de27143d17",
+    "third_party/tinygesturessd/provenance.json": "b9432feb59ed66de75fd971892c46887c9ab6511adb059461358803c153138b8",
+    "main/snapshot_protocol.hpp": "e32fba0d5fc22a5a4fdbbb23ec55ac9b2548e9cf075cac177ee4b4f972361db5",
+    "tests/snapshot_protocol_test.cpp": "ecc5c01325491fd8a7a5c407d3d0eeae33c268024538a1cfb783ccf5393fd71a",
+    "main/input_rotation.hpp": "7ca58ad06a46775c068d9f0104c0489471b7ab57628036ff4cb529824e2f0372"
+  },
+  "files": [
+    {
+      "path": "bootloader.bin",
+      "offset": "0x0",
+      "bytes": 22496,
+      "sha256": "791e287985353e6e7e1d5ed039367c55cfbbfd8331784d81b311adb26a94ecab"
+    },
+    {
+      "path": "partition-table.bin",
+      "offset": "0x9000",
+      "bytes": 3072,
+      "sha256": "9ae8da845dc73b1def3e8a1af367e0c382ea478f5033e83b3c29bc0f354713ad"
+    },
+    {
+      "path": "CorailS3IA.bin",
+      "offset": "0x20000",
+      "bytes": 1946608,
+      "sha256": "61b9742eec91ff4e3545d6ed6697157ce1a0308de3c6555c70318010d12d4126"
+    }
+  ],
+  "tests": {
+    "status": "PASS",
+    "full_frame_pillow_input_goldens": 13,
+    "compared_int8_input_bytes": 638976,
+    "numpy_seven_channel_decoder_goldens": 73,
+    "pillow_version": "12.3.0",
+    "numpy_version": "2.5.5",
+    "freshness_invalid_tensor_threshold_buffer_guards": "PASS",
+    "model_upstream_source_license_hashes": "PASS",
+    "independent_source_review": "PASS in-place CW90 RGB cycles; placement before SNAP/model; original weights/threshold/preprocessing/camera unchanged",
+    "physical_recognition_tested": true,
+    "snapshot_protocol": "PASS parser fragmented/CRLF/invalid/overflow recovery, RFC4648 base64/padding/capacity, CRC32 standard vector, dequantization, payload caps",
+    "clockwise90_numpy_rot90_goldens": 13,
+    "compared_rotated_int8_bytes": 638976,
+    "rotation_shape_size_null_degrees_guards": "PASS before mutation"
+  },
+  "evidence": {
+    "compilation": "firmware/compilation.log",
+    "static_size": "firmware/size.log",
+    "host_tests": "firmware/tests.log",
+    "upload": "Essais materiels/2026-12-02 paume-poing/Televersement - S3 rotation CW90.log",
+    "boot_runtime": "Essais materiels/2026-12-02 paume-poing/Preuve - S3 rotation et gestes.log",
+    "physical_gestures": "Essais materiels/2026-12-02 paume-poing/Validation - paume poing.json"
+  },
+  "previous_flashed_production": {
+    "version": "3.0.1",
+    "application_sha256": "d0f3327eb6a3dd4568b0262e83393e146d761263eb79254807d6577939743a9f",
+    "archive": "Fusion 360/Archives/S3 production3.0.1 avant rotationCW90 - 20261202T142842Z",
+    "flash_verified": true,
+    "boot_verified": true,
+    "snapshot_transfer_verified": true,
+    "snapshot_crc32": "b9a7b5e4",
+    "snapshot_data_is_private_and_not_bundled": true,
+    "physical_palm_fist_reliably_recognized": false,
+    "hardware_facts_are_historical": true
+  },
+  "hardware_validation_scope": {
+    "applies_to": "New3.0.2 CW90 application only; no new flash or physical SNAP yet",
+    "flash_verified": true,
+    "sensor_capture": true,
+    "cnn_execution": true,
+    "palm_fist_physical": true,
+    "runtime_memory": true,
+    "snapshot": false,
+    "input_rotation": false,
+    "three_color_states_physical": true
+  },
+  "current_runtime_note": "3.0.2CW90 installée. Modèle/réseau exécuté localement; vraiesclassesPALM etFIST reçuesWROVER. Utilisateur confirmeles3réactions. Essaiunemain,cadragecourant; pasmesuredeprécisionstatistique.",
+  "snapshot_command": {
+    "available": true,
+    "command": "SNAP",
+    "console": "UART0 USB-UART stdin VFS fcntl O_NONBLOCK/read",
+    "automatic_capture": false,
+    "poll_bytes_max": 64,
+    "pending_requests_max": 1,
+    "requests_per_boot_max": 16,
+    "busy_commands_discarded": true,
+    "input_copy": "exact rotated INT8 input copied after preprocessing AND CW90 rotation, BEFORE model.run",
+    "visualization": "RGB888 dequantized from model INT8(-7), not original pre-quantized RGB",
+    "dequantization": "clip(round(q*255/128),0,255), maximum253 for q127",
+    "width": 128,
+    "height": 128,
+    "raw_rgb_bytes": 49152,
+    "base64_payload_bytes": 65536,
+    "data_lines": 256,
+    "raw_bytes_per_line": 192,
+    "line_format": "SNAP_DATA id=<request> seq=0..255 b64=<256 characters>",
+    "begin_marker": "SNAP_BEGIN id=<request> metadata crc32=<hex>",
+    "end_marker": "SNAP_END id=<request> counters crc32=<same hex>",
+    "crc32": "standard zlib/ISO-HDLC CRC32 of decoded RGB888 payload",
+    "extra_psram_during_request_bytes": 49152,
+    "buffer_freed_after_success_or_capture_error": true,
+    "uart1_during_capture_export": "NONE4Hz; mutex serializes gate changes with full writes; previous result cleared after export",
+    "normal_inference_unchanged_without_command": true,
+    "physical_snapshot_tested": false,
+    "terminator": "LF (0x0A)",
+    "rotation_cw_degrees": 90
+  },
+  "diagnostic_capture_verified": false,
+  "input_rotation": {
+    "clockwise_degrees": 90,
+    "configuration_constant": "corail::MODEL_INPUT_ROTATION_CW_DEGREES",
+    "configuration_file": "main/input_rotation.hpp",
+    "when": "AFTER unchanged Pillow resize/INT8 quantization and BEFORE SNAP copy/model.run",
+    "shape": "128x128x3 NHWC",
+    "algorithm": "in-place four-pixel cycles preserving RGB triplets",
+    "extra_image_buffer_bytes": 0,
+    "reason": "Real private SNAP showed fingers pointing left; clockwise90 puts fingers upright",
+    "physical_output_verified": false,
+    "private_image_or_raw_log_included": false
+  },
+  "flashed_at_utc": "2026-12-02T14:34:03.690051+00:00",
+  "runtime_measurements": {
+    "psram_total_bytes": 8388608,
+    "psram_free_bytes": 6631920,
+    "internal_free_bytes": 188911,
+    "internal_max_block_bytes": 69632,
+    "inference_ms_observed": [
+      163,
+      163
+    ],
+    "image_age_ms_observed": [
+      337,
+      437
+    ]
+  },
+  "hardware_verification_recorded_at_utc": "2026-12-02T14:42:37.715270+00:00",
+  "latest_reupload": {
+    "at_utc": "2026-12-02T15:52:17.949450+00:00",
+    "same_binary": true,
+    "regions_hash_verified": 3,
+    "boot_verified": true,
+    "flash_log": "Essais materiels/2026-12-02 etats marques/Televersement - S3 programme complet.log",
+    "boot_log": "Essais materiels/2026-12-02 etats marques/Preuve - S3 programme complet.log"
+  }
+}

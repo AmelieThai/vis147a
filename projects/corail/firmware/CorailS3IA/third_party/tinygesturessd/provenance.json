@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/XareDev/tinygesturessd",
+  "commit": "cbae4ec0ca308719676b929b67e19916d81b7ba1",
+  "code_license": "MIT",
+  "weights_license": "CC-BY-NC-SA-4.0",
+  "authors": [
+    "Youcef Harmouni",
+    "Abdelaziz Bellili",
+    "Walid Touzout"
+  ],
+  "model": "pretrained QAT width1.0 int8 ESP32-S3",
+  "files": {
+    "models/gesture_ssdlite_qat.espdl": {
+      "bytes": 658464,
+      "sha256": "1e7ade60dc7410f2fbb8b11d78b714640d09cd88969bfa2dca6fc829fd492619",
+      "source": "https://raw.githubusercontent.com/XareDev/tinygesturessd/cbae4ec0ca308719676b929b67e19916d81b7ba1/models/pretrained/gesture_ssdlite_qat.espdl"
+    },
+    "LICENSE": {
+      "bytes": 1106,
+      "sha256": "07541de85df48113a27198ac5863ae660cf70af2052f1984bd181a7985782ad7",
+      "source": "https://raw.githubusercontent.com/XareDev/tinygesturessd/cbae4ec0ca308719676b929b67e19916d81b7ba1/LICENSE"
+    },
+    "LICENSE-DOCS": {
+      "bytes": 21727,
+      "sha256": "f780a01137e0362797a76153319ace0cfbe55e05623e808fc857a1eea52478fe",
+      "source": "https://raw.githubusercontent.com/XareDev/tinygesturessd/cbae4ec0ca308719676b929b67e19916d81b7ba1/LICENSE-DOCS"
+    },
+    "reference/main.cpp": {
+      "bytes": 8196,
+      "sha256": "7ce72b685ed7e97ed5cf8fa9c1250dc9b2b055506462c07b7e7e823423c042fb",
+      "source": "https://raw.githubusercontent.com/XareDev/tinygesturessd/cbae4ec0ca308719676b929b67e19916d81b7ba1/firmware/jtag/main/main.cpp"
+    },
+    "reference/benchmark_latency.py": {
+      "bytes": 9187,
+      "sha256": "2c452cc9186f87c7ebb611e3a7b43d190e4de9be4989d47d2fc8187c9ef7511c",
+      "source": "https://raw.githubusercontent.com/XareDev/tinygesturessd/cbae4ec0ca308719676b929b67e19916d81b7ba1/firmware/jtag/host/benchmark_latency.py"
+    }
+  }
+}

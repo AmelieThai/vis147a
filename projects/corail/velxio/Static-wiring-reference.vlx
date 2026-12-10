@@ -1,0 +1,1693 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T03:21:03.724607+00:00",
+  "name": "CORAIL - STATIC WIRING REFERENCE / NOT SIMULATED",
+  "boards": [],
+  "activeBoardId": null,
+  "fileGroups": {},
+  "components": [
+    {
+      "id": "CORAIL - NON SIMULE",
+      "metadataId": "custom-chip",
+      "x": 20,
+      "y": -100,
+      "properties": {
+        "chipName": "CORAIL - NON SIMULE",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"CORAIL - NON SIMULE\", \"pins\": [{\"name\": \"\", \"x\": 1350, \"y\": 80}]}",
+        "sourceC": "",
+        "wasmBase64": "",
+        "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzUwIiBoZWlnaHQ9IjgwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMTMyMjM4Ii8+PHRleHQgeD0iMTIiIHk9IjIyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjRUFFQUVBIj5DT1JBSUwgLyBTVEFUSUMgV0lSSU5HIFJFRkVSRU5DRSAvIE5PVCBTSU1VTEFURUQgLSBOTyBDT0RFLCBBSSBPUiBNT1RPUiBFTVVMQVRJT048L3RleHQ+PHRleHQgeD0iMTIiIHk9IjQyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjRUFFQUVBIj5GdW5jdGlvbmFsIHBpbnM6IHJlYWQgR1BJTyBudW1iZXJzIGFuZCBhY3R1YWwgYm9hcmQgbGFiZWxzOyB0aGlzIGlzIG5vdCBhIHBoeXNpY2FsIGhlYWRlciBwaW5vdXQuPC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSI2MiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iI0VBRUFFQSI+RE8gTk9UIFJVTiAvIEZMQVNILiBUaHJlZSBzZXBhcmF0ZSBwb3NpdGl2ZSBzdXBwbHkgcmFpbHM7IGNvbW1vbiBHTkQuPC90ZXh0Pjwvc3ZnPg=="
+      }
+    },
+    {
+      "id": "UW",
+      "metadataId": "custom-chip",
+      "x": 350,
+      "y": 20,
+      "properties": {
+        "chipName": "USB WROVER",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"USB WROVER\", \"pins\": [{\"name\": \"5V_USB_W\", \"x\": 200, \"y\": 18}, {\"name\": \"GND\", \"x\": 200, \"y\": 38}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "US",
+      "metadataId": "custom-chip",
+      "x": 800,
+      "y": 20,
+      "properties": {
+        "chipName": "USB S3",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"USB S3\", \"pins\": [{\"name\": \"5V_USB_S\", \"x\": 200, \"y\": 18}, {\"name\": \"GND\", \"x\": 200, \"y\": 38}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "EXT",
+      "metadataId": "custom-chip",
+      "x": 1140,
+      "y": 20,
+      "properties": {
+        "chipName": "EXTERNAL 5V / >=3A",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"EXTERNAL 5V / >=3A\", \"pins\": [{\"name\": \"5V_EXT\", \"x\": 200, \"y\": 18}, {\"name\": \"GND\", \"x\": 200, \"y\": 38}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \"Declared supply rating; actual current not measured. STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "W",
+      "metadataId": "custom-chip",
+      "x": 430,
+      "y": 240,
+      "properties": {
+        "chipName": "WROVER-E v3.0",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"WROVER-E v3.0\", \"pins\": [{\"name\": \"USB_5V\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"3V3\", \"x\": 0, \"y\": 58}, {\"name\": \"GPIO34\", \"x\": 0, \"y\": 78}, {\"name\": \"GPIO35\", \"x\": 0, \"y\": 98}, {\"name\": \"GPIO36 VP\", \"x\": 0, \"y\": 118}, {\"name\": \"GPIO39 VN\", \"x\": 0, \"y\": 138}, {\"name\": \"GPIO27\", \"x\": 0, \"y\": 158}, {\"name\": \"GPIO26\", \"x\": 0, \"y\": 178}, {\"name\": \"GPIO18\", \"x\": 200, \"y\": 18}, {\"name\": \"GPIO13\", \"x\": 200, \"y\": 38}, {\"name\": \"GPIO14\", \"x\": 200, \"y\": 58}, {\"name\": \"GPIO25\", \"x\": 200, \"y\": 78}, {\"name\": \"GPIO21\", \"x\": 200, \"y\": 98}, {\"name\": \"GPIO22\", \"x\": 200, \"y\": 118}, {\"name\": \"GPIO19 RX\", \"x\": 200, \"y\": 138}, {\"name\": \"GPIO23 TX\", \"x\": 200, \"y\": 158}, {\"name\": \"\", \"x\": 200, \"y\": 225}], \"description\": \"Camera disconnected; microSD removed. BOOT/GPIO0 onboard;16/17reserved forPSRAM;4/32/33free. STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "S",
+      "metadataId": "custom-chip",
+      "x": 800,
+      "y": 475,
+      "properties": {
+        "chipName": "S3 + CAMERA GC0308",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"S3 + CAMERA GC0308\", \"pins\": [{\"name\": \"USB_5V\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"GPIO1 TX\", \"x\": 0, \"y\": 58}, {\"name\": \"GPIO14 RX\", \"x\": 0, \"y\": 78}, {\"name\": \"\", \"x\": 200, \"y\": 125}], \"description\": \"Camera on native connector; no neural model in this file. STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "P1",
+      "metadataId": "custom-chip",
+      "x": 40,
+      "y": 140,
+      "properties": {
+        "chipName": "POT C02 / B10K WIPER",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"POT C02 / B10K WIPER\", \"pins\": [{\"name\": \"3V3\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"CURSEUR\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "P2",
+      "metadataId": "custom-chip",
+      "x": 40,
+      "y": 260,
+      "properties": {
+        "chipName": "POT C09 / B10K WIPER",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"POT C09 / B10K WIPER\", \"pins\": [{\"name\": \"3V3\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"CURSEUR\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "P3",
+      "metadataId": "custom-chip",
+      "x": 40,
+      "y": 380,
+      "properties": {
+        "chipName": "POT C15 / B10K WIPER",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"POT C15 / B10K WIPER\", \"pins\": [{\"name\": \"3V3\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"CURSEUR\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "L",
+      "metadataId": "custom-chip",
+      "x": 40,
+      "y": 520,
+      "properties": {
+        "chipName": "LDR / C06",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"LDR / C06\", \"pins\": [{\"name\": \"3V3\", \"x\": 0, \"y\": 18}, {\"name\": \"SORTIE\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "RL",
+      "metadataId": "custom-chip",
+      "x": 275,
+      "y": 570,
+      "properties": {
+        "chipName": "R LDR / 10k",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"R LDR / 10k\", \"pins\": [{\"name\": \"1\", \"x\": 0, \"y\": 18}, {\"name\": \"2\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "HC",
+      "metadataId": "custom-chip",
+      "x": 40,
+      "y": 710,
+      "properties": {
+        "chipName": "HC-SR04",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"HC-SR04\", \"pins\": [{\"name\": \"5V_EXT\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"TRIG\", \"x\": 200, \"y\": 18}, {\"name\": \"ECHO\", \"x\": 200, \"y\": 38}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "RE1",
+      "metadataId": "custom-chip",
+      "x": 280,
+      "y": 745,
+      "properties": {
+        "chipName": "R ECHO / 1k",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"R ECHO / 1k\", \"pins\": [{\"name\": \"1\", \"x\": 0, \"y\": 18}, {\"name\": \"2\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "RE2",
+      "metadataId": "custom-chip",
+      "x": 550,
+      "y": 795,
+      "properties": {
+        "chipName": "R ECHO / 2k",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"R ECHO / 2k\", \"pins\": [{\"name\": \"1\", \"x\": 0, \"y\": 18}, {\"name\": \"2\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "RD",
+      "metadataId": "custom-chip",
+      "x": 800,
+      "y": 140,
+      "properties": {
+        "chipName": "R DIN / 330 ohms",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"R DIN / 330 ohms\", \"pins\": [{\"name\": \"1\", \"x\": 0, \"y\": 18}, {\"name\": \"2\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "LED",
+      "metadataId": "custom-chip",
+      "x": 1140,
+      "y": 140,
+      "properties": {
+        "chipName": "48 PIXELS / C01-C16",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"48 PIXELS / C01-C16\", \"pins\": [{\"name\": \"5V_EXT\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"DIN\", \"x\": 0, \"y\": 58}, {\"name\": \"DOUT_LIBRE\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 105}], \"description\": \"16 groups of3WS2812BECO pixels; lastDOUT unconnected; no animation. STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "SV4",
+      "metadataId": "custom-chip",
+      "x": 1140,
+      "y": 280,
+      "properties": {
+        "chipName": "SG90 / C04",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"SG90 / C04\", \"pins\": [{\"name\": \"5V_EXT\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"SIG\", \"x\": 0, \"y\": 58}, {\"name\": \"\", \"x\": 200, \"y\": 105}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "SV11",
+      "metadataId": "custom-chip",
+      "x": 1140,
+      "y": 410,
+      "properties": {
+        "chipName": "SG90 / C11",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"SG90 / C11\", \"pins\": [{\"name\": \"5V_EXT\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"SIG\", \"x\": 0, \"y\": 58}, {\"name\": \"\", \"x\": 200, \"y\": 105}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "RP",
+      "metadataId": "custom-chip",
+      "x": 800,
+      "y": 625,
+      "properties": {
+        "chipName": "R PIEZO / 100 ohms",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"R PIEZO / 100 ohms\", \"pins\": [{\"name\": \"1\", \"x\": 0, \"y\": 18}, {\"name\": \"2\", \"x\": 200, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "PIEZO",
+      "metadataId": "custom-chip",
+      "x": 1140,
+      "y": 555,
+      "properties": {
+        "chipName": "PASSIVE PIEZO",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"PASSIVE PIEZO\", \"pins\": [{\"name\": \"+\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"\", \"x\": 200, \"y\": 85}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "OLED",
+      "metadataId": "custom-chip",
+      "x": 1140,
+      "y": 720,
+      "properties": {
+        "chipName": "OLED I2C / 0x3C",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"OLED I2C / 0x3C\", \"pins\": [{\"name\": \"3V3\", \"x\": 0, \"y\": 18}, {\"name\": \"GND\", \"x\": 0, \"y\": 38}, {\"name\": \"SDA\", \"x\": 0, \"y\": 58}, {\"name\": \"SCL\", \"x\": 0, \"y\": 78}, {\"name\": \"\", \"x\": 200, \"y\": 125}], \"description\": \" STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "G",
+      "metadataId": "custom-chip",
+      "x": 800,
+      "y": 925,
+      "properties": {
+        "chipName": "COMMON GND",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"COMMON GND\", \"pins\": [{\"name\": \"GND\", \"x\": 0, \"y\": 18}, {\"name\": \"\", \"x\": 200, \"y\": 80}], \"description\": \"Junction symbol, not a physical module. STATIC WIRING REFERENCE / NOT SIMULATED. No code/WASM.\", \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    },
+    {
+      "id": "LECTURE ET LIMITES",
+      "metadataId": "custom-chip",
+      "x": 20,
+      "y": 1040,
+      "properties": {
+        "chipName": "LECTURE ET LIMITES",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"LECTURE ET LIMITES\", \"pins\": [{\"name\": \"\", \"x\": 1350, \"y\": 100}]}",
+        "sourceC": "",
+        "wasmBase64": "",
+        "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzUwIiBoZWlnaHQ9IjEwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzEzMjIzOCIvPjx0ZXh0IHg9IjEyIiB5PSIyMiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iI0VBRUFFQSI+UkVEPUVYVEVSTkFMNVYgLyBQSU5LPVdST1ZFUiBVU0IgLyBQVVJQTEU9UzMgVVNCIC8gT1JBTkdFPTNWMyAvIEdSRVk9R05ELjwvdGV4dD48dGV4dCB4PSIxMiIgeT0iNDIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNFQUVBRUEiPlVBUlQ6IFMzIFRYMSAtJmd0OyBXUk9WRVIgUlgxOTsgV1JPVkVSIFRYMjMgLSZndDsgUzMgUlgxNC4gQk9PVDAgaXMgb25ib2FyZC48L3RleHQ+PHRleHQgeD0iMTIiIHk9IjYyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjRUFFQUVBIj5FQ0hPOjFrIG9uIHNlbnNvciBzaWRlLCB0aGVuMmsgdG9HTkQuIExEUjozVjMgLSZndDsgTERSIC0mZ3Q7IEdQSU8zOTsxMGsgdG9HTkQuPC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSI4MiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMyIgZmlsbD0iI0VBRUFFQSI+RGlyZWN0M1YzIERJTiB0aHJvdWdoMzMwb2htczsgbm9BSENUL0hDVCB1c2VkOyBleHRlbmRlZCBjb21iaW5lZC1sb2FkIHJlbGlhYmlsaXR5IG5vdCBlc3RhYmxpc2hlZC48L3RleHQ+PC9zdmc+"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "W",
+        "pinName": "GND",
+        "x": 430,
+        "y": 278
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 410,
+          "y": 1000
+        },
+        {
+          "x": 410,
+          "y": 278
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "S",
+        "pinName": "GND",
+        "x": 800,
+        "y": 513
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 780,
+          "y": 513
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "UW",
+        "pinName": "GND",
+        "x": 550,
+        "y": 58
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 530,
+          "y": 1000
+        },
+        {
+          "x": 530,
+          "y": 58
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "US",
+        "pinName": "GND",
+        "x": 1000,
+        "y": 58
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 980,
+          "y": 1000
+        },
+        {
+          "x": 980,
+          "y": 58
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "EXT",
+        "pinName": "GND",
+        "x": 1340,
+        "y": 58
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 1320,
+          "y": 1000
+        },
+        {
+          "x": 1320,
+          "y": 58
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "P1",
+        "pinName": "GND",
+        "x": 40,
+        "y": 178
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 178
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "P2",
+        "pinName": "GND",
+        "x": 40,
+        "y": 298
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 298
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "P3",
+        "pinName": "GND",
+        "x": 40,
+        "y": 418
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 418
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "RL",
+        "pinName": "2",
+        "x": 475,
+        "y": 588
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 455,
+          "y": 1000
+        },
+        {
+          "x": 455,
+          "y": 588
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "HC",
+        "pinName": "GND",
+        "x": 40,
+        "y": 748
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 1000
+        },
+        {
+          "x": 20,
+          "y": 748
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "RE2",
+        "pinName": "2",
+        "x": 750,
+        "y": 813
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 730,
+          "y": 1000
+        },
+        {
+          "x": 730,
+          "y": 813
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "LED",
+        "pinName": "GND",
+        "x": 1140,
+        "y": 178
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 178
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "SV4",
+        "pinName": "GND",
+        "x": 1140,
+        "y": 318
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 318
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "SV11",
+        "pinName": "GND",
+        "x": 1140,
+        "y": 448
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 448
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "PIEZO",
+        "pinName": "GND",
+        "x": 1140,
+        "y": 593
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 593
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "start": {
+        "componentId": "G",
+        "pinName": "GND",
+        "x": 800,
+        "y": 943
+      },
+      "end": {
+        "componentId": "OLED",
+        "pinName": "GND",
+        "x": 1140,
+        "y": 758
+      },
+      "color": "#94a3b8",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 780,
+          "y": 943
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 758
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "start": {
+        "componentId": "UW",
+        "pinName": "5V_USB_W",
+        "x": 550,
+        "y": 38
+      },
+      "end": {
+        "componentId": "W",
+        "pinName": "USB_5V",
+        "x": 430,
+        "y": 258
+      },
+      "color": "#f472b6",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 570,
+          "y": 38
+        },
+        {
+          "x": 570,
+          "y": 115
+        },
+        {
+          "x": 410,
+          "y": 115
+        },
+        {
+          "x": 410,
+          "y": 258
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "start": {
+        "componentId": "US",
+        "pinName": "5V_USB_S",
+        "x": 1000,
+        "y": 38
+      },
+      "end": {
+        "componentId": "S",
+        "pinName": "USB_5V",
+        "x": 800,
+        "y": 493
+      },
+      "color": "#a78bfa",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1020,
+          "y": 38
+        },
+        {
+          "x": 1020,
+          "y": 115
+        },
+        {
+          "x": 780,
+          "y": 115
+        },
+        {
+          "x": 780,
+          "y": 493
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "start": {
+        "componentId": "EXT",
+        "pinName": "5V_EXT",
+        "x": 1340,
+        "y": 38
+      },
+      "end": {
+        "componentId": "LED",
+        "pinName": "5V_EXT",
+        "x": 1140,
+        "y": 158
+      },
+      "color": "#ef4444",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1400,
+          "y": 38
+        },
+        {
+          "x": 1400,
+          "y": 158
+        },
+        {
+          "x": 1112,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "w20",
+      "start": {
+        "componentId": "EXT",
+        "pinName": "5V_EXT",
+        "x": 1340,
+        "y": 38
+      },
+      "end": {
+        "componentId": "SV4",
+        "pinName": "5V_EXT",
+        "x": 1140,
+        "y": 298
+      },
+      "color": "#ef4444",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1400,
+          "y": 38
+        },
+        {
+          "x": 1400,
+          "y": 298
+        },
+        {
+          "x": 1112,
+          "y": 298
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "start": {
+        "componentId": "EXT",
+        "pinName": "5V_EXT",
+        "x": 1340,
+        "y": 38
+      },
+      "end": {
+        "componentId": "SV11",
+        "pinName": "5V_EXT",
+        "x": 1140,
+        "y": 428
+      },
+      "color": "#ef4444",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1400,
+          "y": 38
+        },
+        {
+          "x": 1400,
+          "y": 428
+        },
+        {
+          "x": 1112,
+          "y": 428
+        }
+      ]
+    },
+    {
+      "id": "w22",
+      "start": {
+        "componentId": "EXT",
+        "pinName": "5V_EXT",
+        "x": 1340,
+        "y": 38
+      },
+      "end": {
+        "componentId": "HC",
+        "pinName": "5V_EXT",
+        "x": 40,
+        "y": 728
+      },
+      "color": "#ef4444",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1400,
+          "y": 38
+        },
+        {
+          "x": 1400,
+          "y": 728
+        },
+        {
+          "x": 12,
+          "y": 728
+        }
+      ]
+    },
+    {
+      "id": "w23",
+      "start": {
+        "componentId": "W",
+        "pinName": "3V3",
+        "x": 430,
+        "y": 298
+      },
+      "end": {
+        "componentId": "P1",
+        "pinName": "3V3",
+        "x": 40,
+        "y": 158
+      },
+      "color": "#fb923c",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 15,
+          "y": 298
+        },
+        {
+          "x": 15,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "w24",
+      "start": {
+        "componentId": "W",
+        "pinName": "3V3",
+        "x": 430,
+        "y": 298
+      },
+      "end": {
+        "componentId": "P2",
+        "pinName": "3V3",
+        "x": 40,
+        "y": 278
+      },
+      "color": "#fb923c",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 15,
+          "y": 298
+        },
+        {
+          "x": 15,
+          "y": 278
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "start": {
+        "componentId": "W",
+        "pinName": "3V3",
+        "x": 430,
+        "y": 298
+      },
+      "end": {
+        "componentId": "P3",
+        "pinName": "3V3",
+        "x": 40,
+        "y": 398
+      },
+      "color": "#fb923c",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 15,
+          "y": 298
+        },
+        {
+          "x": 15,
+          "y": 398
+        }
+      ]
+    },
+    {
+      "id": "w26",
+      "start": {
+        "componentId": "W",
+        "pinName": "3V3",
+        "x": 430,
+        "y": 298
+      },
+      "end": {
+        "componentId": "L",
+        "pinName": "3V3",
+        "x": 40,
+        "y": 538
+      },
+      "color": "#fb923c",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 15,
+          "y": 298
+        },
+        {
+          "x": 15,
+          "y": 538
+        }
+      ]
+    },
+    {
+      "id": "w27",
+      "start": {
+        "componentId": "W",
+        "pinName": "3V3",
+        "x": 430,
+        "y": 298
+      },
+      "end": {
+        "componentId": "OLED",
+        "pinName": "3V3",
+        "x": 1140,
+        "y": 738
+      },
+      "color": "#fb923c",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 15,
+          "y": 298
+        },
+        {
+          "x": 15,
+          "y": 738
+        }
+      ]
+    },
+    {
+      "id": "w28",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO34",
+        "x": 430,
+        "y": 318
+      },
+      "end": {
+        "componentId": "P1",
+        "pinName": "CURSEUR",
+        "x": 240,
+        "y": 158
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 347.0,
+          "y": 318
+        },
+        {
+          "x": 347.0,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO35",
+        "x": 430,
+        "y": 338
+      },
+      "end": {
+        "componentId": "P2",
+        "pinName": "CURSEUR",
+        "x": 240,
+        "y": 278
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 323.0,
+          "y": 338
+        },
+        {
+          "x": 323.0,
+          "y": 278
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO36 VP",
+        "x": 430,
+        "y": 358
+      },
+      "end": {
+        "componentId": "P3",
+        "pinName": "CURSEUR",
+        "x": 240,
+        "y": 398
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 335.0,
+          "y": 358
+        },
+        {
+          "x": 335.0,
+          "y": 398
+        }
+      ]
+    },
+    {
+      "id": "w31",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO39 VN",
+        "x": 430,
+        "y": 378
+      },
+      "end": {
+        "componentId": "L",
+        "pinName": "SORTIE",
+        "x": 240,
+        "y": 538
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 347.0,
+          "y": 378
+        },
+        {
+          "x": 347.0,
+          "y": 538
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO39 VN",
+        "x": 430,
+        "y": 378
+      },
+      "end": {
+        "componentId": "RL",
+        "pinName": "1",
+        "x": 275,
+        "y": 588
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 364.5,
+          "y": 378
+        },
+        {
+          "x": 364.5,
+          "y": 588
+        }
+      ]
+    },
+    {
+      "id": "w33",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO27",
+        "x": 430,
+        "y": 398
+      },
+      "end": {
+        "componentId": "HC",
+        "pinName": "TRIG",
+        "x": 240,
+        "y": 728
+      },
+      "color": "#22d3ee",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 323.0,
+          "y": 398
+        },
+        {
+          "x": 323.0,
+          "y": 728
+        }
+      ]
+    },
+    {
+      "id": "w34",
+      "start": {
+        "componentId": "HC",
+        "pinName": "ECHO",
+        "x": 240,
+        "y": 748
+      },
+      "end": {
+        "componentId": "RE1",
+        "pinName": "1",
+        "x": 280,
+        "y": 763
+      },
+      "color": "#f59e0b",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 260.0,
+          "y": 748
+        },
+        {
+          "x": 260.0,
+          "y": 763
+        }
+      ]
+    },
+    {
+      "id": "w35",
+      "start": {
+        "componentId": "RE1",
+        "pinName": "2",
+        "x": 480,
+        "y": 763
+      },
+      "end": {
+        "componentId": "W",
+        "pinName": "GPIO26",
+        "x": 430,
+        "y": 418
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 467.0,
+          "y": 763
+        },
+        {
+          "x": 467.0,
+          "y": 418
+        }
+      ]
+    },
+    {
+      "id": "w36",
+      "start": {
+        "componentId": "RE1",
+        "pinName": "2",
+        "x": 480,
+        "y": 763
+      },
+      "end": {
+        "componentId": "RE2",
+        "pinName": "1",
+        "x": 550,
+        "y": 813
+      },
+      "color": "#facc15",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 527.0,
+          "y": 763
+        },
+        {
+          "x": 527.0,
+          "y": 813
+        }
+      ]
+    },
+    {
+      "id": "w37",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO18",
+        "x": 630,
+        "y": 258
+      },
+      "end": {
+        "componentId": "RD",
+        "pinName": "1",
+        "x": 800,
+        "y": 158
+      },
+      "color": "#22c55e",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 703.0,
+          "y": 258
+        },
+        {
+          "x": 703.0,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "w38",
+      "start": {
+        "componentId": "RD",
+        "pinName": "2",
+        "x": 1000,
+        "y": 158
+      },
+      "end": {
+        "componentId": "LED",
+        "pinName": "DIN",
+        "x": 1140,
+        "y": 198
+      },
+      "color": "#22c55e",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1070.0,
+          "y": 158
+        },
+        {
+          "x": 1070.0,
+          "y": 198
+        }
+      ]
+    },
+    {
+      "id": "w39",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO13",
+        "x": 630,
+        "y": 278
+      },
+      "end": {
+        "componentId": "SV4",
+        "pinName": "SIG",
+        "x": 1140,
+        "y": 338
+      },
+      "color": "#d97706",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 897.0,
+          "y": 278
+        },
+        {
+          "x": 897.0,
+          "y": 338
+        }
+      ]
+    },
+    {
+      "id": "w40",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO14",
+        "x": 630,
+        "y": 298
+      },
+      "end": {
+        "componentId": "SV11",
+        "pinName": "SIG",
+        "x": 1140,
+        "y": 468
+      },
+      "color": "#b45309",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 873.0,
+          "y": 298
+        },
+        {
+          "x": 873.0,
+          "y": 468
+        }
+      ]
+    },
+    {
+      "id": "w41",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO25",
+        "x": 630,
+        "y": 318
+      },
+      "end": {
+        "componentId": "RP",
+        "pinName": "1",
+        "x": 800,
+        "y": 643
+      },
+      "color": "#f9a8d4",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 715.0,
+          "y": 318
+        },
+        {
+          "x": 715.0,
+          "y": 643
+        }
+      ]
+    },
+    {
+      "id": "w42",
+      "start": {
+        "componentId": "RP",
+        "pinName": "2",
+        "x": 1000,
+        "y": 643
+      },
+      "end": {
+        "componentId": "PIEZO",
+        "pinName": "+",
+        "x": 1140,
+        "y": 573
+      },
+      "color": "#f9a8d4",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 1082.0,
+          "y": 643
+        },
+        {
+          "x": 1082.0,
+          "y": 573
+        }
+      ]
+    },
+    {
+      "id": "w43",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO21",
+        "x": 630,
+        "y": 338
+      },
+      "end": {
+        "componentId": "OLED",
+        "pinName": "SDA",
+        "x": 1140,
+        "y": 778
+      },
+      "color": "#60a5fa",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 873.0,
+          "y": 338
+        },
+        {
+          "x": 873.0,
+          "y": 778
+        }
+      ]
+    },
+    {
+      "id": "w44",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO22",
+        "x": 630,
+        "y": 358
+      },
+      "end": {
+        "componentId": "OLED",
+        "pinName": "SCL",
+        "x": 1140,
+        "y": 798
+      },
+      "color": "#3b82f6",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 885.0,
+          "y": 358
+        },
+        {
+          "x": 885.0,
+          "y": 798
+        }
+      ]
+    },
+    {
+      "id": "w45",
+      "start": {
+        "componentId": "S",
+        "pinName": "GPIO1 TX",
+        "x": 800,
+        "y": 533
+      },
+      "end": {
+        "componentId": "W",
+        "pinName": "GPIO19 RX",
+        "x": 630,
+        "y": 378
+      },
+      "color": "#22d3ee",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 727.0,
+          "y": 533
+        },
+        {
+          "x": 727.0,
+          "y": 378
+        }
+      ]
+    },
+    {
+      "id": "w46",
+      "start": {
+        "componentId": "W",
+        "pinName": "GPIO23 TX",
+        "x": 630,
+        "y": 398
+      },
+      "end": {
+        "componentId": "S",
+        "pinName": "GPIO14 RX",
+        "x": 800,
+        "y": 553
+      },
+      "color": "#67e8f9",
+      "signalType": "digital",
+      "waypoints": [
+        {
+          "x": 703.0,
+          "y": 398
+        },
+        {
+          "x": 703.0,
+          "y": 553
+        }
+      ]
+    }
+  ]
+}

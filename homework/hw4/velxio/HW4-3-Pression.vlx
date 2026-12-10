@@ -1,0 +1,823 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.217158+00:00",
+  "name": "HW4 3 · Pression intérieure",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": []
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW4-3-Pression.ino",
+        "content": "// VIS 147A - HW4 - Dispositif artistique : Pression interieure.\n// Un geste transforme une lumiere reguliere en mouvement agite.\n// Potentiometre 10 kohms : centre A0 ; extremites 5V et GND.\n// 74HC595 : DATA D12 -> 14 ; LATCH D11 -> 12 ; CLOCK D9 -> 11.\n// Broches 16 et 10 -> 5V ; 8 et 13 -> GND ; 9 libre.\n// Sorties vers LED 1 a 8 : 15, 1, 2, 3, 4, 5, 6, 7.\n// Une resistance de 1 kohm par LED, cathodes au GND.\n\nconst byte dataPin = 12;\nconst byte latchPin = 11;\nconst byte clockPin = 9;\nconst byte potPin = A0;\n\nint filteredReading = 0;\nbyte activeMode = 255;\nbyte stepNumber = 0;\nbyte lastPattern = 0;\nunsigned long lastSampleAt = 0;\nunsigned long lastFrameAt = 0;\nunsigned long lastReportAt = 0;\nunsigned long frameIntervalMs = 450;\n\nvoid showLeds(byte pattern) {\n  digitalWrite(latchPin, LOW);\n  shiftOut(dataPin, clockPin, MSBFIRST, pattern);\n  digitalWrite(latchPin, HIGH);\n}\n\nvoid printMode(byte mode) {\n  if (mode == 0) Serial.print(F(\"CALME\"));\n  else if (mode == 1) Serial.print(F(\"TENSION\"));\n  else Serial.print(F(\"AGITATION\"));\n}\n\nvoid setup() {\n  digitalWrite(dataPin, LOW);\n  digitalWrite(latchPin, LOW);\n  digitalWrite(clockPin, LOW);\n  pinMode(dataPin, OUTPUT);\n  pinMode(latchPin, OUTPUT);\n  pinMode(clockPin, OUTPUT);\n  pinMode(potPin, INPUT);\n  showLeds(0);\n  filteredReading = analogRead(potPin);\n  randomSeed((unsigned long)filteredReading + micros());\n  Serial.begin(9600);\n  Serial.println(F(\"HW4 - Pression interieure : tourner le potentiometre sur A0.\"));\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (now - lastSampleAt >= 10) {\n    lastSampleAt = now;\n    // Lisser les petites variations sans bloquer la lecture du geste.\n    filteredReading = (7 * filteredReading + analogRead(potPin)) / 8;\n  }\n\n  byte mode = filteredReading < 342 ? 0 : (filteredReading < 684 ? 1 : 2);\n  bool modeChanged = mode != activeMode;\n  if (modeChanged) {\n    activeMode = mode;\n    stepNumber = 0;\n  }\n\n  if (modeChanged || now - lastFrameAt >= frameIntervalMs) {\n    lastFrameAt = now;\n    byte pattern;\n    if (mode == 0) {\n      // Calme : une seule lumiere fait un aller-retour lent et regulier.\n      byte position = stepNumber <= 7 ? stepNumber : 14 - stepNumber;\n      pattern = (byte)(1U << position);\n      stepNumber = (stepNumber + 1) % 14;\n      frameIntervalMs = map(filteredReading, 0, 341, 450, 280);\n    } else if (mode == 1) {\n      // Tension : la rangee se remplit, puis se vide comme une vague.\n      byte count = stepNumber <= 8 ? stepNumber : 16 - stepNumber;\n      pattern = count == 0 ? 0 : (byte)((1U << count) - 1U);\n      stepNumber = (stepNumber + 1) % 16;\n      frameIntervalMs = map(filteredReading, 342, 683, 260, 140);\n    } else {\n      // Agitation : motifs et intervalles irreguliers, plusieurs LED actives.\n      do {\n        pattern = (byte)random(1, 255);\n      } while (pattern == lastPattern);\n      unsigned long baseInterval = map(filteredReading, 684, 1023, 180, 100);\n      frameIntervalMs = baseInterval + random(0, 81);\n    }\n    showLeds(pattern);\n    lastPattern = pattern;\n  }\n\n  if (now - lastReportAt >= 500) {\n    lastReportAt = now;\n    Serial.print(F(\"A0: \"));\n    Serial.print(filteredReading);\n    Serial.print(F(\" | Pression: \"));\n    Serial.print(map(filteredReading, 0, 1023, 0, 100));\n    Serial.print(F(\" % | Mode: \"));\n    printMode(mode);\n    Serial.println();\n  }\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "hc595",
+      "metadataId": "74hc595",
+      "x": 530,
+      "y": 230,
+      "properties": {}
+    },
+    {
+      "id": "decoupling",
+      "metadataId": "capacitor",
+      "x": 700,
+      "y": 280,
+      "properties": {
+        "value": "100n"
+      }
+    },
+    {
+      "id": "led1",
+      "metadataId": "led",
+      "x": 400,
+      "y": 70,
+      "properties": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r-led1",
+      "metadataId": "resistor",
+      "x": 330,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led2",
+      "metadataId": "led",
+      "x": 470,
+      "y": 70,
+      "properties": {
+        "color": "orange"
+      }
+    },
+    {
+      "id": "r-led2",
+      "metadataId": "resistor",
+      "x": 400,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led3",
+      "metadataId": "led",
+      "x": 540,
+      "y": 70,
+      "properties": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "r-led3",
+      "metadataId": "resistor",
+      "x": 470,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led4",
+      "metadataId": "led",
+      "x": 610,
+      "y": 70,
+      "properties": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "r-led4",
+      "metadataId": "resistor",
+      "x": 540,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led5",
+      "metadataId": "led",
+      "x": 680,
+      "y": 70,
+      "properties": {
+        "color": "cyan"
+      }
+    },
+    {
+      "id": "r-led5",
+      "metadataId": "resistor",
+      "x": 610,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led6",
+      "metadataId": "led",
+      "x": 750,
+      "y": 70,
+      "properties": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r-led6",
+      "metadataId": "resistor",
+      "x": 680,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led7",
+      "metadataId": "led",
+      "x": 820,
+      "y": 70,
+      "properties": {
+        "color": "purple"
+      }
+    },
+    {
+      "id": "r-led7",
+      "metadataId": "resistor",
+      "x": 750,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led8",
+      "metadataId": "led",
+      "x": 890,
+      "y": 70,
+      "properties": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r-led8",
+      "metadataId": "resistor",
+      "x": 820,
+      "y": 107,
+      "properties": {
+        "value": "1000",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "pot-pression",
+      "metadataId": "potentiometer",
+      "x": 750,
+      "y": 350,
+      "properties": {
+        "value": 100,
+        "min": 0,
+        "max": 1023,
+        "step": 1
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "MR",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "OE",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "uno",
+        "pinName": "12",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "DS",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "uno",
+        "pinName": "11",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "STCP",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#f59e0b",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hc595",
+        "pinName": "SHCP",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#3b82f6",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "decoupling",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "decoupling",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w9",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q0",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led1",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w10",
+      "start": {
+        "componentId": "r-led1",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led1",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w11",
+      "start": {
+        "componentId": "led1",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w12",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led2",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w13",
+      "start": {
+        "componentId": "r-led2",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led2",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w14",
+      "start": {
+        "componentId": "led2",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w15",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led3",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w16",
+      "start": {
+        "componentId": "r-led3",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led3",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w17",
+      "start": {
+        "componentId": "led3",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w18",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q3",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led4",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w19",
+      "start": {
+        "componentId": "r-led4",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led4",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w20",
+      "start": {
+        "componentId": "led4",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w21",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q4",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led5",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w22",
+      "start": {
+        "componentId": "r-led5",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led5",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w23",
+      "start": {
+        "componentId": "led5",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w24",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q5",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led6",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w25",
+      "start": {
+        "componentId": "r-led6",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led6",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w26",
+      "start": {
+        "componentId": "led6",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w27",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q6",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led7",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w28",
+      "start": {
+        "componentId": "r-led7",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led7",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w29",
+      "start": {
+        "componentId": "led7",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w30",
+      "start": {
+        "componentId": "hc595",
+        "pinName": "Q7",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led8",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w31",
+      "start": {
+        "componentId": "r-led8",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w32",
+      "start": {
+        "componentId": "led8",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w33",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-pression",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w34",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-pression",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w35",
+      "start": {
+        "componentId": "pot-pression",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+Activating ESP-IDF 5.5
+Setting IDF_PATH to '/private/tmp/corail-esp-idf'.
+* Checking python version ... 3.11.18
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+Executing action: size
+Running ninja in directory /private/tmp/corail_s3_final_13_blocks_build
+Executing "ninja all"...
+[1/4] cd /tmp/corail_s3_final_13_blocks_build/esp-idf/esptool_py && /private/tmp/corail-esp-tools/python_env/idf5.5_py3.11_env/bin/python /tmp/corail-esp-idf/components/partition_table/check_sizes.py --offset 0x9000 partition --type app /tmp/corail_s3_final_13_blocks_build/partition_table/partition-table.bin /tmp/corail_s3_final_13_blocks_build/CorailS3IA.bin
+CorailS3IA.bin binary size 0x1b4fd0 bytes. Smallest app partition is 0x7e0000 bytes. 0x62b030 bytes (78%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /tmp/corail_s3_final_13_blocks_build/bootloader/esp-idf/esptool_py && /private/tmp/corail-esp-tools/python_env/idf5.5_py3.11_env/bin/python /tmp/corail-esp-idf/components/partition_table/check_sizes.py --offset 0x9000 bootloader 0x0 /tmp/corail_s3_final_13_blocks_build/bootloader/bootloader.bin
+Bootloader binary size 0x5840 bytes. 0x37c0 bytes (39%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+Running ninja in directory /private/tmp/corail_s3_final_13_blocks_build
+Executing "ninja size"...
+[0/1] cd /tmp/corail_s3_final_13_blocks_build && /private/tmp/corail-esp-tools/tools/cmake/3.30.2/CMake.app/Contents/bin/cmake -D "IDF_SIZE_TOOL=/private/tmp/corail-esp-tools/python_env/idf5.5_py3.11_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/tmp/corail_s3_final_13_blocks_build/CorailS3IA.map -D OUTPUT_JSON= -P /private/tmp/corail-esp-idf/tools/cmake/run_size_tool.cmake
+                           Memory Type Usage Summary                            
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory            ┃              ┃          ┃                ┃               ┃
+┃ Type/Section      ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code        │      1080464 │          │                │               │
+│    .text          │      1080464 │          │                │               │
+│ Flash Data        │       609668 │          │                │               │
+│    .rodata        │       609412 │          │                │               │
+│    .appdesc       │          256 │          │                │               │
+│ DIRAM             │       109843 │    32.14 │         231917 │        341760 │
+│    .text          │        76291 │    22.32 │                │               │
+│    .data          │        22308 │     6.53 │                │               │
+│    .bss           │        10216 │     2.99 │                │               │
+│    .vectors       │         1028 │      0.3 │                │               │
+│ RTC SLOW          │           32 │     0.39 │           8160 │          8192 │
+│    .force_slow    │           32 │     0.39 │                │               │
+│ RTC FAST          │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_reserved  │           24 │     0.29 │                │               │
+└───────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1789791 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical 
+reference manual due to reserved memory and application configuration. The total
+flash size available for the application is not included by default, as it 
+cannot be reliably determined due to the presence of other data like the 
+bootloader, partition table, and application partition size.

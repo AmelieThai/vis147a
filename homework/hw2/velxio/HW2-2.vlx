@@ -1,0 +1,252 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.210384+00:00",
+  "name": "HW2 2 · Potentiomètre et RGB",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": []
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW2_2.ino",
+        "content": "// VIS 147A - HW2 2 - Reference sketch for Amelie Thai\nconst byte RED = 9, GREEN = 10, BLUE = 11;\nconst bool COMMON_ANODE = false;\n\nvoid setRGB(int r, int g, int b) {\n  if (COMMON_ANODE) {\n    r = 255 - r;\n    g = 255 - g;\n    b = 255 - b;\n  }\n  analogWrite(RED, r);\n  analogWrite(GREEN, g);\n  analogWrite(BLUE, b);\n}\n\nvoid setup() {\n  pinMode(RED, OUTPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(BLUE, OUTPUT);\n  setRGB(0, 0, 0);\n}\n\nvoid loop() {\n  int phase = map(analogRead(A0), 0, 1023, 0, 765);\n  if (phase < 255) {\n    setRGB(255 - phase, phase, 0);\n  } else if (phase < 510) {\n    int x = phase - 255;\n    setRGB(0, 255 - x, x);\n  } else {\n    int x = phase - 510;\n    setRGB(x, 0, 255 - x);\n  }\n  delay(10);\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "rgb",
+      "metadataId": "rgb-led",
+      "x": 600,
+      "y": 70,
+      "properties": {
+        "common": "cathode"
+      }
+    },
+    {
+      "id": "r-R",
+      "metadataId": "resistor",
+      "x": 510,
+      "y": 105,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "r-G",
+      "metadataId": "resistor",
+      "x": 510,
+      "y": 130,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "r-B",
+      "metadataId": "resistor",
+      "x": 510,
+      "y": 155,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "pot",
+      "metadataId": "potentiometer",
+      "x": 450,
+      "y": 230,
+      "properties": {
+        "value": 350,
+        "min": 0,
+        "max": 1023,
+        "step": 1
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-R",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "r-R",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "rgb",
+        "pinName": "R",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "uno",
+        "pinName": "10",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-G",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "r-G",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "rgb",
+        "pinName": "G",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "uno",
+        "pinName": "11",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-B",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#3b82f6",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "r-B",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "rgb",
+        "pinName": "B",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#3b82f6",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "rgb",
+        "pinName": "COM",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w9",
+      "start": {
+        "componentId": "pot",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+RÉFÉRENCE PHYSIQUE NON SIMULÉE — NE PAS LANCER.
+LDR nue : Uno 5V → LDR → nœud A1 → résistance 10kΩ → GND. Plus de lumière fait monter A1. Ce symbole ne remplace pas la LDR par un potentiomètre et ne représente pas un module LM393.
+Potentiomètre 10k : extrémités5V/GND, curseurA0. D8 →100Ω → piezo passif+ ; piezo−→GND. Masse commune.
+Le sketch .ino est identique au code réel sélectionné. Les composants custom-chip sont des symboles sans WASM : aucune mesure de lumière, simulation physique ou test de matériel n’est revendiqué. Pour observer la relation logicielle, ouvrir séparément HW2-3-PROXY-ADC-LDR.vlx.
+Brochage fondé sur le guide de câblage archivé et photo HW2_3_controls.png. Les résistances en photo ne permettent pas une relecture certaine de toutes les bagues ; les valeurs 10kΩ/100Ω proviennent du guide.
+
+Projet : 02 - HW2/04 - Velxio/HW2-3-REFERENCE-PHYSIQUE-LDR.vlx
+URL : http://127.0.0.1:5173/hw-rendus/HW2-3-REFERENCE-PHYSIQUE-LDR.vlx

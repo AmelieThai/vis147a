@@ -1,0 +1,5 @@
+Diagnostic provisoire HW3 montage 2.
+Compiler avec : --build-property compiler.cpp.extra_flags=-DDHT_DEBUG
+Cette option active les messages de diagnostic de la bibliothèque Adafruit.
+Le test de LED ne représente aucune mesure de température ou humidité.
+Le programme final reste dans HW3_2_VibeThermometer.

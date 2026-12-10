@@ -1,0 +1,3 @@
+PASS freshness, invalid tensors/configuration, neutral fallback, confidence boundary and buffer guards
+PASS 13 full-frame Pillow 12.3.0/NumPy input goldens (49152 bytes each), 13 clockwise90 np.rot90(k=-1) goldens, 73 seven-channel decoder goldens; model/source/license SHA verified
+PASS SNAP fragmented/CRLF/invalid/overflow command recovery, RFC4648 base64/padding/capacity, CRC32 standard vector, dequantization and payload limits

@@ -1,0 +1,480 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T03:04:18.622085+00:00",
+  "name": "HW3 · RÉFÉRENCE PHYSIQUE · NON SIMULÉE · PHYSIQUE-DHT11",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": [
+        "DHT sensor library",
+        "Adafruit Unified Sensor"
+      ],
+      "name": "Uno · SCHÉMA DE CÂBLAGE / NE PAS LANCER"
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW3_2_VibeThermometer.ino",
+        "content": "#include <DHT.h>\n\n// HW3 - Montage 2 : Vibe Thermometer, Arduino Uno.\n// DHT11 : DATA -> D2, VCC -> 5V, GND -> GND.\n// LED simples : D4 rouge, D5 verte, D6 bleue.\n// RGB : D9 rouge, D10 vert, D11 bleu ; commun -> GND.\n// Chaque couleur de LED a sa propre resistance de 220 ohms.\nconst byte DHT_PIN = 2;\nconst byte HUMIDITY_LOW_LED = 4;\nconst byte HUMIDITY_MEDIUM_LED = 5;\nconst byte HUMIDITY_HIGH_LED = 6;\nconst byte RGB_RED = 9;\nconst byte RGB_GREEN = 10;\nconst byte RGB_BLUE = 11;\nconst bool COMMON_ANODE = false;\n\n// Seuils de demonstration choisis autour des mesures observees dans la piece.\n// Ces categories sont propres au montage, pas des recommandations de confort.\nconst float COOL_C = 26.0;\nconst float HOT_C = 28.0;\nconst float LOW_HUMIDITY = 40.0;\nconst float HIGH_HUMIDITY = 57.0;\n\nDHT dht(DHT_PIN, DHT11);\n\nvoid setRgb(byte red, byte green, byte blue) {\n  analogWrite(RGB_RED, COMMON_ANODE ? 255 - red : red);\n  analogWrite(RGB_GREEN, COMMON_ANODE ? 255 - green : green);\n  analogWrite(RGB_BLUE, COMMON_ANODE ? 255 - blue : blue);\n}\n\nvoid setHumidityLeds(bool low, bool medium, bool high) {\n  digitalWrite(HUMIDITY_LOW_LED, low);\n  digitalWrite(HUMIDITY_MEDIUM_LED, medium);\n  digitalWrite(HUMIDITY_HIGH_LED, high);\n}\n\nvoid setup() {\n  pinMode(HUMIDITY_LOW_LED, OUTPUT);\n  pinMode(HUMIDITY_MEDIUM_LED, OUTPUT);\n  pinMode(HUMIDITY_HIGH_LED, OUTPUT);\n  pinMode(RGB_RED, OUTPUT);\n  pinMode(RGB_GREEN, OUTPUT);\n  pinMode(RGB_BLUE, OUTPUT);\n  setHumidityLeds(false, false, false);\n  setRgb(0, 0, 0);\n  Serial.begin(9600);\n  dht.begin();\n  Serial.println(F(\"HW3 montage 2 - DHT11 / RGB / humidite\"));\n  delay(2000);\n}\n\nvoid loop() {\n  float humidity = dht.readHumidity();\n  float temperature = dht.readTemperature();\n\n  if (isnan(humidity) || isnan(temperature)) {\n    setHumidityLeds(false, false, false);\n    setRgb(0, 0, 0);\n    Serial.println(F(\"Erreur DHT11 : verifier DATA sur D2, 5V et GND.\"));\n    delay(2000);\n    return;\n  }\n\n  // Degrade bleu -> violet -> rouge entre 26 et 28 degres Celsius.\n  float warmth = constrain((temperature - COOL_C) / (HOT_C - COOL_C), 0.0, 1.0);\n  byte red = (byte)(255.0 * warmth + 0.5);\n  setRgb(red, 0, 255 - red);\n\n  bool low = humidity < LOW_HUMIDITY;\n  bool high = humidity >= HIGH_HUMIDITY;\n  setHumidityLeds(low, !low && !high, high);\n\n  Serial.print(F(\"Temperature : \"));\n  Serial.print(temperature, 1);\n  Serial.print(F(\" C | Humidite : \"));\n  Serial.print(humidity, 1);\n  Serial.print(F(\" % | Niveau : \"));\n  if (low) Serial.println(F(\"faible (LED rouge)\"));\n  else if (high) Serial.println(F(\"eleve (LED bleue)\"));\n  else Serial.println(F(\"moyen (LED verte)\"));\n\n  // Le DHT11 ne doit pas etre interroge en continu.\n  delay(2000);\n}\n"
+      },
+      {
+        "name": "REFERENCE PHYSIQUE - NE PAS LANCER.txt",
+        "content": "RÉFÉRENCE PHYSIQUE NON SIMULÉE — NE PAS LANCER.\nLe capteur réel est un DHT11, représenté par un symbole à bornes fonctionnelles VCC5V, DATA D2 et GND. La position de ces bornes sur le symbole ne reproduit pas l’ordre mécanique des broches du capteur/module. Se référer aux inscriptions du matériel. Aucun capteur DHT22 n’est dessiné comme s’il était le capteur réel.\nRGB cathode commune : D9 rouge, D10 vert, D11 bleu, une résistance220Ω par couleur, COM→GND. Humidité : LED rouge D4, verte D5, bleue D6, chacune220Ω et cathodeGND.\nLe sketch conserve DHT dht(DHT_PIN, DHT11), strictement identique au code réel sélectionné. Le symbole custom-chip est sans WASM ; il ne fournit aucune température/humidité simulée. Pour observer la relation logicielle, ouvrir séparément HW3-2-PROXY-DHT22.vlx, dont l’adaptation DHT22 est explicitement signalée.\nLe code et les consignes archivées ne documentent pas une résistance externe DATA/VCC ; aucune nouvelle résistance n’est inventée ici. La présence éventuelle d’une résistance intégrée au module n’est pas attestée.\n"
+      }
+    ],
+    "group-chip-DHT11-REFERENCE": [
+      {
+        "name": "chip.json",
+        "content": "{\"schema\": \"velxio-chip/v1\", \"name\": \"DHT11 · SCHÉMA\", \"description\": \"DHT11 bleu du montage réel, bornes fonctionnelles nommées. Ordre physique des broches non représenté ; aucune émulation DHT22.\", \"pins\": [\"VCC_5V\", \"DATA_D2\", \"GND\"], \"attributes\": []}"
+      },
+      {
+        "name": "SCHEMA SEULEMENT.txt",
+        "content": "DHT11 bleu du montage réel, bornes fonctionnelles nommées. Ordre physique des broches non représenté ; aucune émulation DHT22.\nAucun modèle WASM ; ne pas lancer cette référence.\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "rgb",
+      "metadataId": "rgb-led",
+      "x": 730,
+      "y": 70,
+      "properties": {
+        "common": "cathode"
+      }
+    },
+    {
+      "id": "r-R",
+      "metadataId": "resistor",
+      "x": 640,
+      "y": 105,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "r-G",
+      "metadataId": "resistor",
+      "x": 640,
+      "y": 130,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "r-B",
+      "metadataId": "resistor",
+      "x": 640,
+      "y": 155,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "hum4",
+      "metadataId": "led",
+      "x": 430,
+      "y": 260,
+      "properties": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r-hum4",
+      "metadataId": "resistor",
+      "x": 360,
+      "y": 297,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "hum5",
+      "metadataId": "led",
+      "x": 580,
+      "y": 260,
+      "properties": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "r-hum5",
+      "metadataId": "resistor",
+      "x": 510,
+      "y": 297,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "hum6",
+      "metadataId": "led",
+      "x": 730,
+      "y": 260,
+      "properties": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r-hum6",
+      "metadataId": "resistor",
+      "x": 660,
+      "y": 297,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "DHT11-REFERENCE",
+      "metadataId": "custom-chip",
+      "x": 430,
+      "y": 70,
+      "properties": {
+        "chipName": "DHT11 · SCHÉMA",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"DHT11 · SCHÉMA\", \"description\": \"DHT11 bleu du montage réel, bornes fonctionnelles nommées. Ordre physique des broches non représenté ; aucune émulation DHT22.\", \"pins\": [\"VCC_5V\", \"DATA_D2\", \"GND\"], \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-R",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "r-R",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "rgb",
+        "pinName": "R",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "uno",
+        "pinName": "10",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-G",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "r-G",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "rgb",
+        "pinName": "G",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "uno",
+        "pinName": "11",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-B",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#3b82f6",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "r-B",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "rgb",
+        "pinName": "B",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#3b82f6",
+      "waypoints": []
+    },
+    {
+      "id": "w9",
+      "start": {
+        "componentId": "rgb",
+        "pinName": "COM",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w10",
+      "start": {
+        "componentId": "uno",
+        "pinName": "4",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-hum4",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w11",
+      "start": {
+        "componentId": "r-hum4",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hum4",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w12",
+      "start": {
+        "componentId": "hum4",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w13",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-hum5",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w14",
+      "start": {
+        "componentId": "r-hum5",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hum5",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w15",
+      "start": {
+        "componentId": "hum5",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w16",
+      "start": {
+        "componentId": "uno",
+        "pinName": "6",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-hum6",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w17",
+      "start": {
+        "componentId": "r-hum6",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "hum6",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w18",
+      "start": {
+        "componentId": "hum6",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-16",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "DHT11-REFERENCE",
+        "pinName": "VCC_5V",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-17",
+      "start": {
+        "componentId": "uno",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "DHT11-REFERENCE",
+        "pinName": "DATA_D2",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "ref-wire-18",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "DHT11-REFERENCE",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    }
+  ]
+}

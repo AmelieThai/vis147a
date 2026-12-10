@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "functions": { "api/entry.mjs": { "includeFiles": ["app/**", "vendor/velxio-dist/**"], "maxDuration": 30 } },
+  "rewrites": [ { "source": "/vis147a", "destination": "/api/entry" }, { "source": "/vis147a/:path*", "destination": "/api/entry" } ]
+}

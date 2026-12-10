@@ -1,0 +1,145 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.211708+00:00",
+  "name": "HW2 4 · Un appui, une bascule LED",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": []
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW2_4.ino",
+        "content": "// VIS 147A - HW2 4 - Reference sketch for Amelie Thai\nconst byte BUTTON = 2, LED = 8;\nconst unsigned long DEBOUNCE_MS = 30;\nbool ledOn = false;\nint lastRaw = HIGH;\nint stable = HIGH;\nunsigned long lastChange = 0;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  digitalWrite(LED, LOW);\n}\n\nvoid loop() {\n  int raw = digitalRead(BUTTON);\n  unsigned long now = millis();\n\n  if (raw != lastRaw) {\n    lastChange = now;\n  }\n  if (now - lastChange >= DEBOUNCE_MS && raw != stable) {\n    stable = raw;\n    // Toggle only on a debounced press, not on release.\n    if (stable == LOW) {\n      ledOn = !ledOn;\n      digitalWrite(LED, ledOn ? HIGH : LOW);\n    }\n  }\n  lastRaw = raw;\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "led",
+      "metadataId": "led",
+      "x": 620,
+      "y": 80,
+      "properties": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r-led",
+      "metadataId": "resistor",
+      "x": 550,
+      "y": 117,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "button",
+      "metadataId": "pushbutton",
+      "x": 440,
+      "y": 180,
+      "properties": {
+        "label": "Appui / bascule",
+        "color": "blue"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "8",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "r-led",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "led",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "uno",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "button",
+        "pinName": "1.l",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "button",
+        "pinName": "2.l",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    }
+  ]
+}

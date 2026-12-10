@@ -1,0 +1,11 @@
+Official source repository: https://github.com/espressif/esp-dl
+Tag: v3.3.14
+Commit: 5acd1c9992af4afb0fa80c221a676982b11381b8
+Copied without source modifications:
+  esp-dl/
+  models/hand_detect/
+  models/hand_gesture_recognition/
+  LICENSE
+Final firmware v2.0 links only the ESP32-S3 HandDetect model.
+The gesture-recognition source/model remain present for the v1.0 archive;
+the current CMake project does not select that component or link its weights.

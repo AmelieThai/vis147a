@@ -1,0 +1,128 @@
+{
+  "preparedAt": "2026-12-10T03:44:33.665Z",
+  "purpose": "Public integration source allowlist only; no private dossier assets, catalog or credentials.",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 363,
+      "sha256": "72a5634d1e8b66758287532d378ec2ef30e2cc0975dc609705c53f225bd4d992"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 89,
+      "sha256": "94c1ef0c0e01408c3fa20107232f2e13e7ddfd46b872982ba8aab87f9b3189c9"
+    },
+    {
+      "path": "LOCAL-VERIFICATION.json",
+      "bytes": 958,
+      "sha256": "a92852108cbf1d03c724208e801de8d0cda982d17f4a5653318da7d5ae55ef93"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7262,
+      "sha256": "2a0d584a80c79be661c6b80b2607937993966e1cbcb8c9efa65cf6a5d9d6012d"
+    },
+    {
+      "path": "VELXIO-LICENSE.txt",
+      "bytes": 34020,
+      "sha256": "43cadc830e2c90b4d20e938022168b1c2c51a14e32a3a5dccf4814e28e5fd236"
+    },
+    {
+      "path": "api/entry.mjs",
+      "bytes": 81,
+      "sha256": "0543bd1c9285e0a183eb861a7d27e8c1f5b31b96c4bc8ad02a761c6a84ac7243"
+    },
+    {
+      "path": "app/fonts/OFL.txt",
+      "bytes": 4392,
+      "sha256": "8e4ee42b2553e1e01504e61cb0d46d148cd8c9e5eacaa3622a7df2d4f2955b9f"
+    },
+    {
+      "path": "app/fonts/SpaceMono-Bold.ttf",
+      "bytes": 97256,
+      "sha256": "35da133403a96d2972f91744f4e8dd3f3d0155e6b9aedbaf14266efa58c12d2d"
+    },
+    {
+      "path": "app/fonts/SpaceMono-Regular.ttf",
+      "bytes": 98320,
+      "sha256": "508a2a382b46a55be24d9edb70ce7d59be695cd5808e641fda24c40864b0d5d2"
+    },
+    {
+      "path": "app/portal.css",
+      "bytes": 17582,
+      "sha256": "374dd80a603d2e8e407cae135a6ee853b1e46248ecd69528d6653979a8b1917c"
+    },
+    {
+      "path": "app/portal.html",
+      "bytes": 21634,
+      "sha256": "e5dc32400dd6b1a35914989d3b9f748f125ac09a8d2ee23ac491e7b0388cc681"
+    },
+    {
+      "path": "package.json",
+      "bytes": 397,
+      "sha256": "78ff9a5d1bb1dd795644a45ec35e184ff9cc2ca5273b006835a099d4bae10864"
+    },
+    {
+      "path": "patches/upstream-local-rgb.patch",
+      "bytes": 943,
+      "sha256": "552f0cd3cc9bea417f06d5caff921ec890e0e8d3e25faf481a19db331c8a4e81"
+    },
+    {
+      "path": "scripts/build-velxio.mjs",
+      "bytes": 4815,
+      "sha256": "bed8bc20d95a2d07efec43e555ac15a20eaafceee7ee39ea86cb46445ae330b6"
+    },
+    {
+      "path": "scripts/hash-password.mjs",
+      "bytes": 336,
+      "sha256": "e16a1e2e672323b8617f8498014ded8c372c2699910f87c7250f48c3ecc6654b"
+    },
+    {
+      "path": "scripts/prepare-data.mjs",
+      "bytes": 5915,
+      "sha256": "95389fd9aa219cb024babb9aa8d76e6da32cdc82a80e8b011d21c34bac3df5b2"
+    },
+    {
+      "path": "scripts/preview-local.mjs",
+      "bytes": 1161,
+      "sha256": "f247b06d5b14360341e1aa42a019a6de689d16c1db78d4a5ea86c3898e5e4f64"
+    },
+    {
+      "path": "server/app.mjs",
+      "bytes": 13984,
+      "sha256": "25366fc45f2b43748a68c95760bdb6e1fa5caf5c233ef1d44d6a0cce69d2f7bf"
+    },
+    {
+      "path": "server/local.mjs",
+      "bytes": 200,
+      "sha256": "c54193db57e946f6c40a4b6d820ad26aca8a47d04f55e2850fcf645c48375ed0"
+    },
+    {
+      "path": "test/access.test.mjs",
+      "bytes": 7376,
+      "sha256": "dbb2673b69f2c08e42bbfcc42b016bbdde99a65b69dbb9a165c486552372d76a"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 266,
+      "sha256": "29965ac4bbdbe96ba06f8bcb5554fbcdecdd24f2f0f64429aa01212b85c92ae8"
+    }
+  ],
+  "excluded": [
+    "vendor/",
+    ".cache/",
+    "node_modules/",
+    ".vercel/",
+    ".env* except .env.example",
+    "private-data/",
+    "sibling vis147a-private-runtime/"
+  ],
+  "notDeployed": true,
+  "upstream": {
+    "url": "https://github.com/davidmonterocrespo24/velxio",
+    "commit": "e19a166cd6d3a80f74857dc319a454f0b35e5804",
+    "license": "AGPL-3.0",
+    "patch": "patches/upstream-local-rgb.patch",
+    "rebuild": "scripts/build-velxio.mjs"
+  }
+}

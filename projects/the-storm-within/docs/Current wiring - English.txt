@@ -1,0 +1,63 @@
+THE STORM WITHIN — COMPLETE CURRENT WIRING
+Animated rainbow and clap-triggered storm, without MAX98357A.
+Faithful English translation of the current wiring record. Pin identifiers and component values are unchanged.
+
+BEFORE CHANGING CONNECTIONS
+Disconnect both USB cables and every battery. Remove the MAX98357A completely, including its speaker and I2S connections. Remove the previous Uno D9-to-C3 GPIO3 divider and wires to C3 GPIO0/3/4. Keep the LED series resistor and microphone pulse connection to Uno A0.
+
+POWER
+First test: only the Uno USB is connected. C3 USB and the 9 V battery remain disconnected.
+Uno 5V -> C3 5V terminal, LED-strip 5V and one outer potentiometer terminal.
+Uno GND -> C3 GND, microphone GND and L/R, LED-strip GND, potentiometer ground terminal and speaker return.
+Microphone VDD -> C3 3V3 ONLY, never 5V.
+
+A suitable 5 V USB battery may later power the Uno USB input after its rating, current capacity, endurance and mounting have been checked. Do not combine power sources. Nothing in this wiring receives 9 V directly.
+
+I2S MICROPHONE TO ESP32-C3
+VDD -> C3 3V3.
+GND -> C3 GND.
+L/R -> GND, selecting the left channel.
+SCK -> C3 GPIO6.
+WS -> C3 GPIO7.
+SD, data -> C3 GPIO20, marked RX.
+The exact microphone model is unconfirmed; the pin labels above are the observed labels. The current C3 program is the microphone-only interface already used in the hardware test.
+
+C3 CLAP SIGNAL TO UNO
+C3 GPIO10 -> R1, 1 kilohm -> Uno A0.
+Uno A0 -> R2, 10 kilohms -> common GND.
+The C3 sends a 50 ms pulse. Uno ADC thresholds are 410/200. There is no 5 V pull-up.
+
+P1: 10-KILOHM POTENTIOMETER
+Outer terminal 1 -> Uno 5V.
+Outer terminal 2 -> GND.
+Center terminal/wiper -> Uno A1.
+The ground end is the minimum/idle position. Above the minimum, knob position changes rainbow hue offset and animation speed. A clap triggers the temporary storm.
+
+EIGHT ADDRESSABLE LEDS
+Strip 5V -> Uno 5V.
+Strip GND -> common GND.
+Uno D6 -> R3, 330 ohms, near the strip -> DIN.
+DOUT is unused.
+Eight sections at 16.25 mm per section give 130 mm total length, 10 mm width. Each LED has a distinct moving color in the current program. Software brightness cap: 20/255.
+
+8-OHM SPEAKER: SERIES CIRCUIT
+Uno D9 -> R4, 330 ohms -> positive terminal of C1, 100 microfarads / 50 V.
+C1 negative terminal, stripe side -> speaker positive terminal.
+Other speaker terminal -> Uno common GND.
+These parts are all IN SERIES. C1 is not connected across 5V and GND. Do not connect the speaker directly to D9 or remove R4. The sound is quiet without amplification. The capacitor’s “50 V” marking is its maximum voltage rating, not the voltage to apply.
+
+COMPONENT SUMMARY
+R1: 1 kilohm.
+R2: 10 kilohms.
+R3: 330 ohms for LED data.
+R4: 330 ohms for the speaker.
+P1: separate 10-kilohm potentiometer.
+C1: existing 100-microfarad, 50 V electrolytic capacitor.
+
+PROGRAMMING AND SERVICE
+Before uploading to the Uno, disconnect all batteries and isolate all THREE C3–Uno links: 5V, GND and A0 signal. Connect only Uno USB. Uploading resets the board and requires moving the potentiometer to minimum before effects can resume.
+For C3 programming, use the same isolation and connect only C3 USB; the microphone remains on C3 3V3.
+After programming, remove USB, restore the three inter-board links with power off, set the knob to minimum, then reconnect only Uno USB for the first test.
+
+STATUS
+Earlier compilation, 18 Uno host tests and upload were verified. The user confirmed the moving rainbow, clap-triggered storm and automatic return. Endurance, temperature and final audibility are not established by this wiring document.

@@ -1,0 +1,4 @@
+2026-12-02 etats marques — compte rendu des commandes executees
+clang++ -std=c++17 -Wall -Wextra -Werror tests/test_logic.cpp : PASS(exit0). Execution : PASS(exit0), hysteresis40/60, egalites, invalides etgrace499/500ms/rollover; accent255/80/255 ettramesrepetees; intensite0/255 etLDR3paliers; anciennes couvertures.
+clang++ -std=c++17 -Wall -Wextra -Werror -Itests/stubs tests/test_runtime.cpp : PASS(exit0). Execution : PASS(exit0), vrai sketch aveccapteur20/50/61cm, absenceecho, DISTOFFcentre,rampe6deg/20ms,accentUARTnonrelance, arrets persistants et10IA6locaux/48LED.
+Auditlecture independant : aucunbugbloquant. Pas une mesurephysique.

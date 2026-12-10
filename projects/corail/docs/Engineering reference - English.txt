@@ -1,0 +1,41 @@
+CORAIL — ENGINEERING INDEX
+System:16 sculptural coral sections /48 addressable pixels.
+Controllers:Freenove ESP32-WROVER-E v3.0 and Freenove ESP32-S3 with GC0308 camera.
+
+INPUTS / OUTPUTS
+Inputs:camera hand state, ultrasonic distance,3linear10k potentiometers, LDR and built-in BOOT button.
+Outputs:RGB LED strip,2SG90servos, passive piezo and I2C OLED.
+Solo Final technical requirement:at least2inputs and3outputs. The controller architecture and recorded files document these channels; exhibition performance and artistic assessment are separate from numerical channel counts.
+
+BILL OF MATERIALS — DOCUMENTED CONFIGURATION
+1WROVER-E board;1S3camera board;48addressable pixels in16groups of3;2SG90servos;3B10Klinear potentiometers;1LDR;1HC-SR04;1I2COLED;1passive piezo.
+Fixed resistors:330ohms LEDdata,100ohms piezo,1k+2k ultrasonic ECHO divider,10k LDR divider.
+Power:two board USB supplies plus external5Vrail, common ground and separate positive rails as detailed in Current wiring - English.txt.
+16active STL files and editable CAO sources are in04 - Impression 3D et CAO. STL file count is not the number of all printed parts; quantity labels and assembly records govern repeated pieces.
+
+FIRMWARE AND LOCAL VISION
+WROVER uses the Arduino application in03 - Code/CorailWrover.
+S3application3.0.2 uses pretrained TinyGestureSSD QAT1.0. Input128x128 is rotated90degrees clockwise before inference; confidence threshold0.60 and model weights remain unchanged. GC0308 captures RGB565 QVGA. No camera image or inference is sent to a Mac/cloud for the interaction.
+WROVER application:392672bytes, archived SHA256 f3c7c2a868fe4b0546f46f4530eb0e156f2092d64a1129fa0ba57a38a9aa410f.
+S3application:1946608bytes, archived SHA25661b9742eec91ff4e3545d6ed6697157ce1a0308de3c6555c70318010d12d4126.
+These describe archived installed builds, not a new upload by this package. Dependency/model licenses are retained with their sources. The pretrained model is not claimed as original training.
+
+RECORDED VERIFICATION
+•21current source hashes matched the installed manifests.
+•16Final STL bounds/triangle counts matched their archived numerical checks.
+•The recorded palm/fist/neutral test was confirmed by the user under the documented framing and lighting. No general accuracy statistic is claimed.
+•All16LEDblocks were reported stable at255/255 in DEMO. Prolonged combined motor/audio/LED load at this limit remains unverified.
+•An initial missing OLED was recovered with OLED ON at0x3C; this does not establish prolonged I2Creliability.
+
+READING ORDER
+Current wiring - English.txt:power domains, pin table, dividers, chain and modes.
+01 - Photos et film:three original photos and49second film.
+02 - Dossier et presentation:existing English8page paper, pitch/presentation and self-evaluation excerpt.
+03 - Code:current application sources, tests, build scripts and attributed dependencies.
+04 - Impression 3D et CAO:16active STL types and editable CAD.
+05 - Preuves et provenance:archived real tests and documentation receipt.
+07 - Velxio:static wiring reference, explicitly not simulated; no IA/vision behavior is proved by that diagram.
+
+SUBMISSION STATUS
+An archived receipt records the three photos and film in Green_FinalDocumentation, slide5. Separate pitch/self-evaluation uploads and critique attendance are not proved by that receipt. Use the official English forms in07 - Suivi administratif and check your own responses.
+The paper and existing English personal writing are preserved without a new invented reflection. Check the AI-use disclosure required for AI-assisted code/project work.

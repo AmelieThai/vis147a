@@ -1,0 +1,37 @@
+VIS 147A Homework 2 - Software validation
+Target: arduino:avr:uno / AVR core 1.8.8
+No physical hardware or videos were tested.
+
+Uno compilation:
+HW2_1A : Uno compilation PASS
+Sketch uses 988 bytes (3%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+
+HW2_1B : Uno compilation PASS
+Sketch uses 1194 bytes (3%) of program storage space. Maximum is 32256 bytes.
+Global variables use 15 bytes (0%) of dynamic memory, leaving 2033 bytes for local variables. Maximum is 2048 bytes.
+
+HW2_2 : Uno compilation PASS
+Sketch uses 1478 bytes (4%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+
+HW2_3 : Uno compilation PASS
+Sketch uses 3810 bytes (11%) of program storage space. Maximum is 32256 bytes.
+Global variables use 229 bytes (11%) of dynamic memory, leaving 1819 bytes for local variables. Maximum is 2048 bytes.
+
+HW2_4 : Uno compilation PASS
+Sketch uses 1074 bytes (3%) of program storage space. Maximum is 32256 bytes.
+Global variables use 18 bytes (0%) of dynamic memory, leaving 2030 bytes for local variables. Maximum is 2048 bytes.
+
+Host-side behavior checks on the actual .ino sources:
+HW2_1A behavior checks: PASS
+HW2_1B behavior checks: PASS
+HW2_2 behavior checks: PASS
+HW2_3 behavior checks: PASS
+HW2_4 behavior checks: PASS
+
+Checks: LED mutual exclusion, fixed timing, potentiometer timing endpoints,
+all 1024 RGB inputs, sensor-frequency endpoints and monotonicity,
+button bounce, press, hold, release, and second press.
+PDF listings exactly match all five supplied sketches.
+Six-page PDF compiled with Tectonic and visually inspected.

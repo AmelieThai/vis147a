@@ -1,0 +1,27 @@
+HW2 — projets Velxio de complément
+
+Ouvrir http://127.0.0.1:5173/editor, menu du projet > Import .vlx, choisir un des fichiers ci-dessous, puis Run. Les URL locales ci-dessous servent à télécharger les mêmes fichiers.
+Ce sont des simulations ; les vidéos réelles remises restent dans le dossier de vidéos. Aucune nouvelle capture UI n’a été fabriquée. Le dossier Captures est réservé aux captures réelles de l’interface prises ensuite.
+
+HW2-1A.vlx
+http://127.0.0.1:5173/hw-rendus/HW2-1A.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+HW2-1B.vlx
+http://127.0.0.1:5173/hw-rendus/HW2-1B.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+HW2-2.vlx
+http://127.0.0.1:5173/hw-rendus/HW2-2.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+HW2-3-PROXY-ADC-LDR.vlx
+http://127.0.0.1:5173/hw-rendus/HW2-3-PROXY-ADC-LDR.vlx
+Code : copie strictement identique au sketch sélectionné.
+Limite : A1 est piloté par un second potentiomètre virtuel comme proxy ADC de la photorésistance nue. Le modèle LM393 disponible inverse la polarité du diviseur physique ; il n’est pas utilisé. Ce proxy ne mesure pas la lumière et ne modifie pas le sketch.
+
+HW2-4.vlx
+http://127.0.0.1:5173/hw-rendus/HW2-4.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+Essais UI suggérés : 1A regarder plusieurs cycles ; 1B potentiomètre 100 puis 900 ; 2 potentiomètre 0/341/682 pour les primaires ; 3 faire varier A0 puis le proxy A1 séparément, audio autorisé dans le navigateur ; 4 deux appuis séparés et un appui maintenu.

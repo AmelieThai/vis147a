@@ -1,0 +1,321 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.214507+00:00",
+  "name": "HW4 1 · LCD1602 parallèle 16 broches",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": [
+        "LiquidCrystal"
+      ]
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW4-1-LCD.ino",
+        "content": "#include <LiquidCrystal.h>\n\n// VIS 147A - HW4 - Premier tutoriel : LCD1602 a 16 broches.\n// LCD RS (4) -> D7 ; E (6) -> D8.\n// LCD DB4 (11) -> D9 ; DB5 (12) -> D10 ; DB6 (13) -> D11 ; DB7 (14) -> D12.\n// LCD VSS (1) et RW (5) -> GND ; VDD (2) -> 5V.\n// LCD VO (3) -> patte centrale du potentiometre 10 kohms.\n// Pattes exterieures du potentiometre -> 5V et GND.\n// LCD A (15) -> 5V via 220 ohms ; K (16) -> GND.\n// LCD DB0 a DB3 (7 a 10) : sans connexion.\nLiquidCrystal lcd(7, 8, 9, 10, 11, 12);\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.begin(16, 2);\n  lcd.setCursor(0, 0);\n  lcd.print(\"Hello, world!\");\n  Serial.println(F(\"HW4 - LCD initialise. Regler le contraste si le texte est invisible.\"));\n}\n\nvoid loop() {\n  unsigned long seconds = millis() / 1000UL;\n  lcd.setCursor(0, 1);\n  lcd.print(\"Temps: \");\n  lcd.print(seconds);\n  lcd.print(\" s\");\n  Serial.print(F(\"Temps: \"));\n  Serial.print(seconds);\n  Serial.println(F(\" s\"));\n  delay(1000);\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "lcd",
+      "metadataId": "lcd1602",
+      "x": 440,
+      "y": 40,
+      "properties": {
+        "pins": "full",
+        "background": "green",
+        "backlight": true,
+        "color": "black"
+      }
+    },
+    {
+      "id": "contrast",
+      "metadataId": "potentiometer",
+      "x": 440,
+      "y": 280,
+      "properties": {
+        "value": 100,
+        "min": 0,
+        "max": 1023
+      }
+    },
+    {
+      "id": "r-backlight",
+      "metadataId": "resistor",
+      "x": 690,
+      "y": 270,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "VDD",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "VSS",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "lcd",
+        "pinName": "RW",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "lcd",
+        "pinName": "K",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "uno",
+        "pinName": "7",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "RS",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "uno",
+        "pinName": "8",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "E",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "D4",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "uno",
+        "pinName": "10",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "D5",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "uno",
+        "pinName": "11",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "D6",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w9",
+      "start": {
+        "componentId": "uno",
+        "pinName": "12",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "D7",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w10",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "contrast",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w11",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "contrast",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w12",
+      "start": {
+        "componentId": "contrast",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "V0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    },
+    {
+      "id": "w13",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-backlight",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w14",
+      "start": {
+        "componentId": "r-backlight",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    }
+  ]
+}

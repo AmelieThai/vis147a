@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-10T03:42:55.339Z",
+  "build": "PASS actual production Velxio bundle",
+  "serverTests": 13,
+  "domContractChecksReported": 15,
+  "protectedRouteChecks": [
+    {
+      "path": "/vis147a",
+      "status": 200
+    },
+    {
+      "path": "/vis147a/ui/portal.css",
+      "status": 200
+    },
+    {
+      "path": "/vis147a/ui/fonts/SpaceMono-Regular.ttf",
+      "status": 200
+    },
+    {
+      "path": "/vis147a/simulator/",
+      "status": 200
+    },
+    {
+      "path": "/vis147a/simulator/components-metadata.json",
+      "status": 200
+    },
+    {
+      "path": "/vis147a/simulator/wasm/ngspice-interactive/ngspice-lib.wasm",
+      "status": 200
+    }
+  ],
+  "exactUnoFirmwaresVerified": 11,
+  "oneBoardReferencesBlocked": 2,
+  "unauthenticatedWasmStatus": 401,
+  "privateCatalogAssignments": 7,
+  "privateCatalogProjects": 14,
+  "integratedBrowserRunObserved": false,
+  "productionDeployment": false,
+  "credentialsIncluded": false
+}

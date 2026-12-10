@@ -1,0 +1,18 @@
+HW4 — projets Velxio de complément
+
+Ouvrir http://127.0.0.1:5173/editor, menu du projet > Import .vlx, choisir un des fichiers ci-dessous, puis Run. Les URL locales ci-dessous servent à télécharger les mêmes fichiers.
+Ce sont des simulations ; les vidéos réelles remises restent dans le dossier de vidéos. Aucune nouvelle capture UI n’a été fabriquée. Le dossier Captures est réservé aux captures réelles de l’interface prises ensuite.
+
+HW4-1-LCD.vlx
+http://127.0.0.1:5173/hw-rendus/HW4-1-LCD.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+HW4-2-LED.vlx
+http://127.0.0.1:5173/hw-rendus/HW4-2-LED.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+HW4-3-Pression.vlx
+http://127.0.0.1:5173/hw-rendus/HW4-3-Pression.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+Essais UI suggérés : LCD lire le texte et le compteur ; séquence LED au moins un cycle complet ; Pression intérieure potentiomètre 100/500/900.

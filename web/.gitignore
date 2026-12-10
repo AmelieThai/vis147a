@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+vendor/
+.vercel/
+.env*
+!.env.example
+private-data/
+*.log
+coverage/

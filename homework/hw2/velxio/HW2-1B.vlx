@@ -1,0 +1,234 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:56:01.209342+00:00",
+  "name": "HW2 1B · Alternance de deux LED",
+  "boards": [
+    {
+      "id": "uno",
+      "boardKind": "arduino-uno",
+      "x": 70,
+      "y": 290,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 9600,
+      "libraries": []
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "HW2_1B.ino",
+        "content": "// VIS 147A - HW2 1B - Reference sketch for Amelie Thai\nconst byte LED1 = 8;\nconst byte LED2 = 12;\nbool first = true;\nunsigned long lastChange = 0;\n\nvoid showLED(bool state) {\n  digitalWrite(LED1, LOW);\n  digitalWrite(LED2, LOW);\n  digitalWrite(state ? LED1 : LED2, HIGH);\n}\n\nvoid setup() {\n  pinMode(LED1, OUTPUT);\n  pinMode(LED2, OUTPUT);\n  showLED(first);\n  lastChange = millis();\n}\n\nvoid loop() {\n  int pot = analogRead(A0);\n  unsigned long interval = map(pot, 0, 1023, 50, 1000);\n  unsigned long now = millis();\n  if (now - lastChange >= interval) {\n    first = !first;\n    showLED(first);\n    lastChange = now;\n  }\n}\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "led1",
+      "metadataId": "led",
+      "x": 500,
+      "y": 80,
+      "properties": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r-led1",
+      "metadataId": "resistor",
+      "x": 430,
+      "y": 117,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "led2",
+      "metadataId": "led",
+      "x": 650,
+      "y": 80,
+      "properties": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "r-led2",
+      "metadataId": "resistor",
+      "x": 580,
+      "y": 117,
+      "properties": {
+        "value": "220",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "pot",
+      "metadataId": "potentiometer",
+      "x": 450,
+      "y": 230,
+      "properties": {
+        "value": 500,
+        "min": 0,
+        "max": 1023,
+        "step": 1
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "start": {
+        "componentId": "uno",
+        "pinName": "8",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led1",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w1",
+      "start": {
+        "componentId": "r-led1",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led1",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w2",
+      "start": {
+        "componentId": "led1",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w3",
+      "start": {
+        "componentId": "uno",
+        "pinName": "12",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led2",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w4",
+      "start": {
+        "componentId": "r-led2",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led2",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#22c55e",
+      "waypoints": []
+    },
+    {
+      "id": "w5",
+      "start": {
+        "componentId": "led2",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w6",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": []
+    },
+    {
+      "id": "w7",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#333333",
+      "waypoints": []
+    },
+    {
+      "id": "w8",
+      "start": {
+        "componentId": "pot",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#a855f7",
+      "waypoints": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+RÉFÉRENCE PHYSIQUE NON SIMULÉE — NE PAS LANCER.
+Le capteur réel est un DHT11, représenté par un symbole à bornes fonctionnelles VCC5V, DATA D2 et GND. La position de ces bornes sur le symbole ne reproduit pas l’ordre mécanique des broches du capteur/module. Se référer aux inscriptions du matériel. Aucun capteur DHT22 n’est dessiné comme s’il était le capteur réel.
+RGB cathode commune : D9 rouge, D10 vert, D11 bleu, une résistance220Ω par couleur, COM→GND. Humidité : LED rouge D4, verte D5, bleue D6, chacune220Ω et cathodeGND.
+Le sketch conserve DHT dht(DHT_PIN, DHT11), strictement identique au code réel sélectionné. Le symbole custom-chip est sans WASM ; il ne fournit aucune température/humidité simulée. Pour observer la relation logicielle, ouvrir séparément HW3-2-PROXY-DHT22.vlx, dont l’adaptation DHT22 est explicitement signalée.
+Le code et les consignes archivées ne documentent pas une résistance externe DATA/VCC ; aucune nouvelle résistance n’est inventée ici. La présence éventuelle d’une résistance intégrée au module n’est pas attestée.
+
+Projet : 03 - HW3/04 - Velxio/HW3-2-REFERENCE-PHYSIQUE-DHT11.vlx
+URL : http://127.0.0.1:5173/hw-rendus/HW3-2-REFERENCE-PHYSIQUE-DHT11.vlx

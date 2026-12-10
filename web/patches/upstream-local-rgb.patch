@@ -1,0 +1,22 @@
+diff --git a/frontend/src/simulation/parts/SensorParts.ts b/frontend/src/simulation/parts/SensorParts.ts
+index 979c91c..bf085cc 100644
+--- a/frontend/src/simulation/parts/SensorParts.ts
++++ b/frontend/src/simulation/parts/SensorParts.ts
+@@ -1046,7 +1046,7 @@ PartSimulationRegistry.register('led-ring', {
+ 
+     const unsub = attachWs2812Part(simulator, pinDIN, (index, r, g, b) => {
+       try {
+-        el.setPixel(index, { r, g, b });
++        el.setPixel(index, { r: r / 255, g: g / 255, b: b / 255 });
+       } catch (_) {
+         // setPixel not yet available (element not upgraded) — ignore
+       }
+@@ -1070,7 +1070,7 @@ PartSimulationRegistry.register('neopixel-matrix', {
+       const row = Math.floor(index / cols);
+       const col = index % cols;
+       try {
+-        el.setPixel(row, col, { r, g, b });
++        el.setPixel(row, col, { r: r / 255, g: g / 255, b: b / 255 });
+       } catch (_) {
+         // ignore
+       }

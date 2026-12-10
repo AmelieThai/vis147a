@@ -1,0 +1,48 @@
+Activating ESP-IDF 5.5
+Setting IDF_PATH to '/Users/thai_amelie/.cache/corail/esp-idf-v5.5.2'.
+* Checking python version ... 3.11.18
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... bash
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+Executing action: size
+Running ninja in directory /private/tmp/corail_s3_palm_fist_build
+Executing "ninja all"...
+[1/4] cd /tmp/corail_s3_palm_fist_build/esp-idf/esptool_py && /Users/thai_amelie/.cache/corail/esp-tools-5.5.2/python_env/idf5.5_py3.11_env/bin/python /Users/thai_amelie/.cache/corail/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x9000 partition --type app /tmp/corail_s3_palm_fist_build/partition_table/partition-table.bin /tmp/corail_s3_palm_fist_build/CorailS3IA.bin
+CorailS3IA.bin binary size 0x1db3f0 bytes. Smallest app partition is 0x7e0000 bytes. 0x604c10 bytes (76%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /tmp/corail_s3_palm_fist_build/bootloader/esp-idf/esptool_py && /Users/thai_amelie/.cache/corail/esp-tools-5.5.2/python_env/idf5.5_py3.11_env/bin/python /Users/thai_amelie/.cache/corail/esp-idf-v5.5.2/components/partition_table/check_sizes.py --offset 0x9000 bootloader 0x0 /tmp/corail_s3_palm_fist_build/bootloader/bootloader.bin
+Bootloader binary size 0x57e0 bytes. 0x3820 bytes (39%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+Running ninja in directory /private/tmp/corail_s3_palm_fist_build
+Executing "ninja size"...
+[0/1] cd /tmp/corail_s3_palm_fist_build && /Users/thai_amelie/.cache/corail/esp-tools-5.5.2/tools/cmake/3.30.2/CMake.app/Contents/bin/cmake -D "IDF_SIZE_TOOL=/Users/thai_amelie/.cache/corail/esp-tools-5.5.2/python_env/idf5.5_py3.11_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/tmp/corail_s3_palm_fist_build/CorailS3IA.map -D OUTPUT_JSON= -P /Users/thai_amelie/.cache/corail/esp-idf-v5.5.2/tools/cmake/run_size_tool.cmake
+                           Memory Type Usage Summary                            
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory            ┃              ┃          ┃                ┃               ┃
+┃ Type/Section      ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code        │      1077684 │          │                │               │
+│    .text          │      1077684 │          │                │               │
+│ Flash Data        │       769376 │          │                │               │
+│    .rodata        │       769120 │          │                │               │
+│    .appdesc       │          256 │          │                │               │
+│ DIRAM             │       119903 │    35.08 │         221857 │        341760 │
+│    .text          │        76291 │    22.32 │                │               │
+│    .data          │        22080 │     6.46 │                │               │
+│    .bss           │        20504 │      6.0 │                │               │
+│    .vectors       │         1028 │      0.3 │                │               │
+│ RTC SLOW          │           32 │     0.39 │           8160 │          8192 │
+│    .force_slow    │           32 │     0.39 │                │               │
+│ RTC FAST          │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_reserved  │           24 │     0.29 │                │               │
+└───────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1946491 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical 
+reference manual due to reserved memory and application configuration. The total
+flash size available for the application is not included by default, as it 
+cannot be reliably determined due to the presence of other data like the 
+bootloader, partition table, and application partition size.

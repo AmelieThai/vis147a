@@ -1,0 +1,63 @@
+CORAIL — CURRENT WIRING / ENGINEERING REFERENCE
+Revision: December 2, 2026 hardware record; English reference prepared December 9.
+Source: 05 - Preuves et provenance/Montage courant/SANS ACHAT - montage actuel.md and current CorailWrover/config.h. Original records are preserved. Functional GPIO names are not physical connector positions.
+
+POWER DOMAINS
+Common ground: WROVER GND, S3 GND, external-supply negative, LED GND, both servo grounds and sensor grounds.
+WROVER 3V3: three B10K potentiometers, LDR divider and OLED VCC.
+External +5 V: 48-pixel strip, both SG90 red wires and HC-SR04 VCC.
+Board USB: each Freenove board has its own USB supply. Do not join their USB-powered +5 V pins to the external +5 V rail. Grounds remain common.
+The external supply was declared 5 V / at least 3 A. Actual current, combined maximum-load behavior and endurance were not measured. Disconnect USB and external power before changing any wire.
+
+WROVER MODULE CONNECTION TABLE
+LED strip: GPIO18 -> 330-ohm resistor -> DIN of C01. Strip +5V -> external rail; GND -> common ground.
+Servo C04: signal -> GPIO13; red -> external +5V; brown/black -> GND.
+Servo C11: signal -> GPIO14; red -> external +5V; brown/black -> GND.
+Potentiometer C02, linear 10k: outer terminals -> 3V3/GND; wiper -> GPIO34.
+Potentiometer C09, linear 10k: outer terminals -> 3V3/GND; wiper -> GPIO35.
+Potentiometer C15, linear 10k: outer terminals -> 3V3/GND; wiper -> GPIO36, marked VP.
+HC-SR04: VCC -> external +5V; GND -> common; TRIG -> GPIO27; ECHO through divider to GPIO26 as specified below.
+OLED: VCC -> 3V3; GND -> common; SDA -> GPIO21; SCL -> GPIO22. Follow the module labels, not an assumed connector order.
+Passive piezo: GPIO25 -> 100-ohm resistor -> positive terminal; other terminal -> GND.
+BOOT: already connected to GPIO0 on the WROVER. No external wire is added.
+
+ECHO LEVEL DIVIDER
+HC-SR04 ECHO -> 1-kilohm resistor -> junction -> GPIO26.
+The same junction -> 2-kilohm resistor -> GND.
+Do not connect the 5 V ECHO output directly to the ESP32 input. Preserve 1k on the ECHO side and 2k on the ground side.
+
+LDR DIVIDER
+WROVER 3V3 -> LDR -> junction -> GPIO39, marked VN.
+The same junction -> 10-kilohm resistor -> GND.
+
+S3 CAMERA AND UART
+Keep the GC0308 camera connected to the Freenove ESP32-S3.
+S3 GPIO1 TX -> WROVER GPIO19 RX.
+WROVER GPIO23 TX -> S3 GPIO14 RX.
+S3 GND -> common GND.
+The WROVER camera is physically disconnected and its microSD card removed for this configuration. GPIO16/17 remain reserved for PSRAM. GPIO4/32/33 are unused. The removed SN74HC595, encoder and older level-shifter components are not part of the current wiring.
+
+LED CHAIN
+C01 -> C02 -> C03 -> C04 -> C05 -> C06 -> C07 -> C08 -> C09 -> C10 -> C11 -> C12 -> C13 -> C14 -> C15 -> C16.
+Each block has three pixels. DOUT of each block goes to DIN of the next. C16 DOUT is unused. +5V and GND are shared power rails, not serial signals.
+For coral Cnn (1–16), zero-based software pixel indices are 3*(nn-1) through 3*nn-1; physical LED numbers from DIN are 3*nn-2 through 3*nn. Total: indices0–47 / LEDs1–48.
+
+CURRENT BEHAVIOR
+Ten AI corals: C01,C03,C05,C07,C08,C10,C12,C13,C14,C16.
+No recognized hand -> multicolor; PALM -> blue; FIST -> red. A new blue/red state receives one 500 ms intensity accent; repeated frames do not restart it.
+C02 pot/GPIO34 -> C04 light intensity, black to orange.
+C09 pot/GPIO35 -> piezo pitch150–2000Hz; ADC0–100 is silent.
+C15 pot/GPIO36 -> C15 HSV color.
+C06 LDR/GPIO39 -> C06 blue/amber/white bands and the existing N calculation.
+HC-SR04 -> software servo targets135/45 degrees below40cm and90/90 above60cm; between40–60cm retain state. Missing echo grace500ms. C11 is green far/pink near. Physical angles are not calibrated measurements.
+
+OPERATING MODES
+After reset: REPOS (idle), LED/motor/sound outputs off.
+After startup and BOOT release: short presses cycle REPOS -> DEMO LED -> INTERACTIF -> REPOS. Long press approximately1.2s returns to REPOS.
+DEMO LED animates48pixels with motors and sound off.
+INTERACTIF uses the camera and local inputs and arms the servos and piezo. OLED NORMAL shows mode/distance/AI/N; OLED POTS shows raw inputs.
+Current global LED limit:255/255. Stability at255 was confirmed in DEMO only. The earlier overall response/no-heating confirmation was at20/255; no new prolonged combined-load thermal test at255 is claimed.
+
+EVIDENCE LIMITS
+The physical palm/fist/neutral sequence was confirmed in the recorded December2 test. Three original photographs and a49second video are preserved. The older note that final media remained pending is superseded by the later media and archived documentation receipt.
+Extended combined load, calibrated servo angles, final mechanical loading and endurance remain unverified. This document does not establish critique attendance or separate pitch/self-evaluation submission.

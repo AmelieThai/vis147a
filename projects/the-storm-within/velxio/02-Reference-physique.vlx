@@ -1,0 +1,576 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:08:32.045666+00:00",
+  "name": "The Storm Within · Arc-en-ciel sans ampli · SCHÉMA / C3 non simulé",
+  "boards": [
+    {
+      "id": "uno",
+      "name": "Nuage portable · Arduino Uno",
+      "boardKind": "arduino-uno",
+      "x": 80,
+      "y": 270,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200,
+      "libraries": [
+        "Adafruit NeoPixel"
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "C3 interface I2S · SCHÉMA NON SIMULÉ",
+      "boardKind": "aitewinrobot-esp32c3-supermini",
+      "x": 650,
+      "y": 500,
+      "activeFileGroupId": "group-c3",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "StormWithinUno.ino",
+        "content": "/*\n  The Storm Within - Uno principal,8 LED arc-en-ciel et HP8Ohm sans ampli.\n  Le potentiometre pilote la couleur de base ET la vitesse de l'arc-en-ciel.\n  Un clap lance un orage3s :3lueurs fondues240ms espacees1s, puis arc-en-ciel.\n  Le minimum physique et la commandeS coupent immediatement les effets.\n\n  BRANCHER HORS TENSION :\n  A0 : GPIO10 du pont micro C3 ->1kOhm ->A0 ; rappel10kOhm A0 ->GND.\n  A1 : curseur potentiometre10k ; extremites5V/GND.\n  D6 ->330Ohm ->DIN des8LED ;5V/GND communs, luminosite20/255 maximum.\n  D9 ->330Ohm -> + condensateur100uF (>=6,3V) -> - condensateur\n  ->HP8Ohm ->GND. La resistance et le condensateur restent obligatoires.\n  Son discret sans amplificateur ; les frequences650-1090Hz ne garantissent pas\n  un volume suffisant pour une salle. Aucun branchement audio de D9 vers C3.\n  MicroC3 : SCK6/WS7/SD20, VDD3V3, L/RGND ; firmware MicroI2SBridgeC3 micro seul.\n  C3 alimente par entree5V depuis Uno5V REGULE, apres verification de la carte.\n  Pour programmer C3 seul : debrancher les3liaisons Uno (5V/GND/A0), USB C3 seul.\n\n  Premier test : USB Uno SEUL, pile9V et USB C3 debranches.\n  Pile9V uniquement sur entree d'alimentation Uno ; courant/temperature et\n  ventilation sous coton restent a verifier avant usage porte.\n  Boot/apresS : passer d'abord le potentiometre au minimum coteGND, puis monter.\n  Serie115200 optionnelle :S arret, H aide, ? etat. Aucun ordinateur requis.\n*/\n#include <Arduino.h>\n#include <Adafruit_NeoPixel.h>\n#include <stdio.h>\n#include \"StormLogicUno.h\"\n\nconst uint8_t MIC_PULSE_PIN = A0, POT_PIN = A1;\nconst uint8_t PIXEL_PIN = 6, SPEAKER_PIN = 9;\nconst uint8_t PIXEL_COUNT = 8, MAX_BRIGHTNESS = 20;\nAdafruit_NeoPixel pixels(PIXEL_COUNT, PIXEL_PIN, NEO_GRB + NEO_KHZ800);\nstorm_uno::Controller controller;\nstorm_uno::Outputs written = {};\nbool outputsInitialized = false, helpPending = false, statusPending = false;\nuint32_t pixelAt = 0;\n\nconst char *modeName() {\n  switch (controller.mode) {\n    case storm_uno::ARC_EN_CIEL: return \"ARC_EN_CIEL\";\n    case storm_uno::ORAGE: return \"ORAGE\";\n    default: return \"REPOS\";\n  }\n}\n\nbool colorsChanged(const storm_uno::Outputs &a, const storm_uno::Outputs &b) {\n  for (uint8_t index = 0; index < PIXEL_COUNT; ++index)\n    if (a.pixels[index].r != b.pixels[index].r || a.pixels[index].g != b.pixels[index].g ||\n        a.pixels[index].b != b.pixels[index].b) return true;\n  return false;\n}\n\nvoid writeOutputs(uint32_t now, bool force = false) {\n  const storm_uno::Outputs &next = controller.out;\n  if (!outputsInitialized || next.soundHz != written.soundHz) {\n    if (next.soundHz) tone(SPEAKER_PIN, next.soundHz);\n    else { noTone(SPEAKER_PIN); digitalWrite(SPEAKER_PIN, LOW); }\n    written.soundHz = next.soundHz;\n  }\n  if ((force || !outputsInitialized || now - pixelAt >= 20) &&\n      (force || !outputsInitialized || colorsChanged(next, written))) {\n    pixels.setBrightness(MAX_BRIGHTNESS);\n    for (uint8_t index = 0; index < PIXEL_COUNT; ++index) {\n      const storm_uno::Pixel &color = next.pixels[index];\n      pixels.setPixelColor(index, color.r, color.g, color.b);\n      written.pixels[index] = color;\n    }\n    pixels.show();  //8pixels~240us, au plus50fois/s sauf arret prioritaire.\n    pixelAt = now;\n  }\n  outputsInitialized = true;\n}\n\nbool readSerial(uint32_t now) {\n  bool stopped = false;\n  for (uint8_t count = 0; count < 32 && Serial.available() > 0; ++count) {\n    char command = static_cast<char>(Serial.read());\n    if (command >= 'a' && command <= 'z') command -= 'a' - 'A';\n    if (command == 'S') {\n      controller.stop(now);\n      writeOutputs(now, true);\n      stopped = true;\n      statusPending = true;\n    } else if (command == 'H') helpPending = true;\n    else if (command == '?') statusPending = true;\n  }\n  return stopped;\n}\n\nvoid writeSerial() {\n  if (helpPending && Serial.availableForWrite() >= 53) {\n    Serial.println(F(\"S=arret; puis pot REPOS pour reprendre; ?=etat\"));\n    helpPending = false;\n  }\n  if (statusPending) {\n    char line[64];\n    const int length = snprintf(line, sizeof(line), \"P=%u MIC=%u MODE=%s PRET=%u SON=%u MH=%u\",\n      controller.potFiltered, controller.micRaw, modeName(), controller.armed ? 1U : 0U,\n      controller.out.soundHz ? 1U : 0U, controller.micHigh ? 1U : 0U);\n    if (length > 0 && length < static_cast<int>(sizeof(line)) && Serial.availableForWrite() >= length + 2) {\n      Serial.println(line);\n      statusPending = false;\n    }\n  }\n}\n\nvoid setup() {\n  digitalWrite(SPEAKER_PIN, LOW);\n  pinMode(SPEAKER_PIN, OUTPUT);\n  pinMode(MIC_PULSE_PIN, INPUT);\n  pinMode(POT_PIN, INPUT);\n  pixels.begin();\n  pixels.setBrightness(MAX_BRIGHTNESS);\n  pixels.clear(); pixels.show();\n  const uint32_t now = millis();\n  controller.begin(now, analogRead(POT_PIN), analogRead(MIC_PULSE_PIN));\n  writeOutputs(now, true);\n  Serial.begin(115200);\n  helpPending = true;\n}\n\nvoid loop() {\n  const uint32_t now = millis();\n  const bool stopped = readSerial(now);\n  if (!stopped) controller.update(now, analogRead(POT_PIN), analogRead(MIC_PULSE_PIN));\n  const bool stopColors = controller.mode == storm_uno::REPOS && outputsInitialized &&\n    colorsChanged(controller.out, written);\n  writeOutputs(now, stopColors);\n  writeSerial();\n}\n"
+      },
+      {
+        "name": "StormLogicUno.h",
+        "content": "#ifndef STORM_LOGIC_UNO_H\n#define STORM_LOGIC_UNO_H\n#include <stdint.h>\n\nnamespace storm_uno {\n\nenum Mode : uint8_t { REPOS = 0, ARC_EN_CIEL = 1, ORAGE = 2 };\nstruct Pixel { uint8_t r, g, b; };\nstruct Outputs { Pixel pixels[8]; uint16_t soundHz; };\n\nclass Controller {\n public:\n  Mode mode = REPOS;\n  bool armed = false, micHigh = false;\n  uint16_t potFiltered = 0, micRaw = 0;\n  Outputs out = {};\n\n  void begin(uint32_t now, uint16_t pot, uint16_t microphone) {\n    potFiltered = limit(pot);\n    micRaw = limit(microphone);\n    micHigh = micRaw >= 410;\n    sampledAt = animationAt = now;\n    huePhase = 0;\n    hasClap = audioTailActive = false;\n    stop(now);\n  }\n\n  void stop(uint32_t now) {\n    const bool sounded = out.soundHz != 0;\n    armed = false;\n    mode = REPOS;\n    animationAt = now;\n    micReadyForEdge = false;\n    quiet();\n    trackAudioEnd(sounded, now);\n  }\n\n  bool flashActive() const { return glow; }\n\n  void update(uint32_t now, uint16_t potRaw, uint16_t microphoneRaw) {\n    if (now - sampledAt < 10) return;\n    sampledAt = now;\n    const bool sounded = out.soundHz != 0;\n    potRaw = limit(potRaw);\n    micRaw = limit(microphoneRaw);\n    potFiltered = smooth(potFiltered, potRaw);\n    if (audioTailActive && now - audioStoppedAt >= 200U) audioTailActive = false;\n    if (hasClap && now - clapAt >= 1500U) hasClap = false;\n\n    // No microphone filter: the C3's50ms pulse is sampled every10ms.\n    const bool previouslyHigh = micHigh;\n    if (micRaw >= 410) micHigh = true;\n    else if (micRaw <= 200) micHigh = false;\n    if (!micHigh) micReadyForEdge = true;\n    bool micEdge = false;\n    if (micHigh && !previouslyHigh) {\n      micEdge = micReadyForEdge;\n      micReadyForEdge = false;  // Consume rejected/busy edges, never queue one.\n    }\n\n    if (!armed) {\n      if (potRaw <= 64 && potFiltered <= 96) armed = true;\n      animationAt = now;\n      quiet();\n      trackAudioEnd(sounded, now);\n      return;\n    }\n\n    // The physical GND end always wins, even during a storm or a clap edge.\n    if (potRaw <= 48) {\n      mode = REPOS;\n      animationAt = now;\n      micReadyForEdge = false;\n      quiet();\n      trackAudioEnd(sounded, now);\n      return;\n    }\n    bool enteredRainbow = false;\n    if (mode == REPOS) {\n      if (potRaw >= 80 && potFiltered >= 80) {\n        mode = ARC_EN_CIEL;\n        animationAt = now;\n        micReadyForEdge = false;\n        enteredRainbow = true;\n      } else {\n        animationAt = now;\n        quiet();\n        trackAudioEnd(sounded, now);\n        return;\n      }\n    }\n    if (mode == ORAGE && now - stormAt >= 3000U) mode = ARC_EN_CIEL;\n    if (micEdge && !enteredRainbow && mode == ARC_EN_CIEL && !sounded &&\n        !audioTailActive && !hasClap) {\n      mode = ORAGE;\n      stormAt = clapAt = now;\n      hasClap = true;\n    }\n\n    const uint16_t interval = static_cast<uint16_t>(80UL - 72UL * potFiltered / 1023UL);\n    const uint32_t steps = (now - animationAt) / interval;\n    if (steps) {\n      huePhase = static_cast<uint8_t>(huePhase + static_cast<uint8_t>(steps));\n      animationAt += steps * interval;\n    }\n    render(now);\n    trackAudioEnd(sounded, now);\n  }\n\n private:\n  uint32_t sampledAt = 0, animationAt = 0, stormAt = 0, clapAt = 0, audioStoppedAt = 0;\n  uint8_t huePhase = 0;\n  bool micReadyForEdge = false, hasClap = false, audioTailActive = false, glow = false;\n\n  static uint16_t limit(uint16_t value) { return value > 1023 ? 1023 : value; }\n  static uint16_t smooth(uint16_t previous, uint16_t raw) {\n    const int16_t delta = static_cast<int16_t>(raw) - static_cast<int16_t>(previous);\n    return static_cast<uint16_t>(static_cast<int16_t>(previous) +\n      (delta >= 0 ? (delta + 3) / 4 : (delta - 3) / 4));\n  }\n  static Pixel wheel(uint8_t hue) {\n    const uint16_t position = static_cast<uint16_t>(hue) * 6U;\n    const uint8_t rising = static_cast<uint8_t>(position);\n    const uint8_t falling = 255U - rising;\n    switch (position >> 8) {\n      case 0: return Pixel{255, rising, 0};\n      case 1: return Pixel{falling, 255, 0};\n      case 2: return Pixel{0, 255, rising};\n      case 3: return Pixel{0, falling, 255};\n      case 4: return Pixel{rising, 0, 255};\n      default: return Pixel{255, 0, falling};\n    }\n  }\n  static uint8_t whiten(uint8_t color, uint8_t alpha) {\n    return static_cast<uint8_t>((static_cast<uint32_t>(color) * (255U - alpha) +\n      255UL * alpha) / 255U);\n  }\n  void quiet() { out = Outputs{}; glow = false; }\n  void trackAudioEnd(bool sounded, uint32_t now) {\n    if (sounded && !out.soundHz) { audioStoppedAt = now; audioTailActive = true; }\n  }\n  void render(uint32_t now) {\n    out.soundHz = 0;\n    glow = false;\n    const uint8_t baseHue = static_cast<uint8_t>(255UL * potFiltered / 1023UL + huePhase);\n    for (uint8_t index = 0; index < 8; ++index)\n      out.pixels[index] = wheel(static_cast<uint8_t>(baseHue + index * 32U));\n    if (mode != ORAGE) return;\n    const uint16_t phase = static_cast<uint16_t>((now - stormAt) % 1000UL);\n    glow = phase < 240U;\n    if (glow) {\n      const uint8_t alpha = static_cast<uint8_t>((240U - phase) * 255U / 240U);\n      for (uint8_t index = 0; index < 8; ++index) {\n        Pixel &pixel = out.pixels[index];\n        pixel.r = whiten(pixel.r, alpha);\n        pixel.g = whiten(pixel.g, alpha);\n        pixel.b = whiten(pixel.b, alpha);\n      }\n      if (phase < 160U) out.soundHz = 650U + (phase % 45U) * 10U;\n    }\n  }\n};\n\n}  // namespace storm_uno\n#endif\n"
+      },
+      {
+        "name": "LIRE - Reference physique.txt",
+        "content": "RÉFÉRENCE PHYSIQUE SANS AMPLIFICATEUR — le C3 et le micro I2S ne sont pas émulés ici.\nPremier test : USB Uno seul ; pile9V et USB C3 débranchés. Uno5V→C3entrée5V, pixels et potentiomètre ; masses communes. MicroVDD→C3 3V3, GND/LR→GND ; SCK6, WS7, SD20(RX).\nGPIO10 C3→R1 1kΩ→A0 ; R2 10kΩ A0→GND. Pot10kΩ curseurA1, autrespattes5V/GND. D6→R3 330Ω→DIN8pixels.\nD9→R4 330Ω→C1+100µF50V→C1−→HP8Ω→GND. Le symbole8Ω représente uniquement la charge du HP : pas d’acoustique. Pas de MAX, pas de D9 versC3.\nPour programmer C3 seul : pilecoupée, isoler3liaisonsUno/C3 (5V,GND,A0), puis USB C3 seul ; reconnecter hors tension.\nLe programme Uno final anime8couleurs distinctes ; potvitesse/couleur ; clap→orage3s avec3lueurs puis retourarc.\nPour voir ce comportement, importer01-Simulation-fonctionnelle.vlx (Uno seule etproxyADC0→615→0). Ce fichier02 reste un schéma ; nepaslancerC3/QEMU.\n"
+      }
+    ],
+    "group-c3": [
+      {
+        "name": "MicroI2SBridgeC3.ino",
+        "content": "/*\n  Micro I2S -> ESP32-C3 SuperMini -> impulsion vers Arduino Uno.\n  Ce micro a les broches L/R, WS, SCK, SD, VDD, GND : ce n'est pas un micro AO.\n  Compatible I2S type INMP441 ; modele exact non confirme. Aucun emotion reconnue.\n\n  HORS TENSION : micro VDD -> C3 3V3, GND -> GND, L/R -> GND (gauche),\n  SCK -> GPIO6, WS -> GPIO7, SD -> GPIO20/RX.\n  C3 GPIO10 -> resistance1kOhm -> Uno A0 ; resistance10k A0 -> GND ; masses communes.\n  L'Uno lit cette impulsion 3,3V avec son ADC, pas comme un HIGH5V garanti.\n  Alimentation autonome : Uno5V REGULE -> entree5V du C3, apres verification\n  du regulateur/de la carte SuperMini. Jamais9V, ni sortie3V3 de l'Uno vers C3.\n  USB C3 et Uno/pile debranches pour cabler ; aucune double alimentation lors\n  de l'usage. Pour programmer C3 seul : debrancher TROIS liaisons vers Uno\n  (5V/GND/A0), puis USB C3 seul ; eviter toute alimentation par un GPIO.\n  Micro alimente en3,3V uniquement ; aucun signal5V vers les GPIO C3.\n\n  Sortie LOW au demarrage, pendant2s de calibration, ou sans donnees valides.\n  Un pic sonore produit50ms HIGH ; retour au calme et delai1,5s obligatoires.\n  WiFi/Bluetooth jamais initialises ; CPU80MHz. Serie115200 facultative.\n  Courant et temperature du montage9V sous coton restent a verifier physiquement.\n*/\n#include <Arduino.h>\n#include <ESP_I2S.h>\n#include <driver/i2s_std.h>\n#include <math.h>\n#include <stdio.h>\n#include <string.h>\n#include \"MicBridgeLogic.h\"\n\nconst uint8_t MIC_SCK_PIN = 6, MIC_WS_PIN = 7, MIC_DATA_PIN = 20;\nconst uint8_t CLAP_PIN = 10;\nI2SClass microphone;\nmic_bridge::StereoFrameDecoder frames;\nmic_bridge::Detector detector;\nbool microphoneReady = false, collecting = false;\nuint32_t windowAt = 0, statusAt = 0;\nint16_t minimumSample = 32767, maximumSample = -32768;\nuint16_t windowSamples = 0;\nint32_t lastError = 0;\nuint32_t diagnosticSamples = 0;\nuint64_t diagnosticSquares = 0;\nint16_t diagnosticMinimum = 32767, diagnosticMaximum = -32768;\nchar tx[256];\nuint16_t txRead = 0, txWrite = 0, txUsed = 0;\n\nvoid resetWindow() {\n  collecting = false;\n  windowSamples = 0;\n  minimumSample = 32767;\n  maximumSample = -32768;\n}\n\nvoid consumeSample(int16_t sample, uint32_t now) {\n  ++diagnosticSamples;\n  diagnosticSquares += static_cast<int64_t>(sample) * sample;\n  if (sample < diagnosticMinimum) diagnosticMinimum = sample;\n  if (sample > diagnosticMaximum) diagnosticMaximum = sample;\n  if (!collecting) {\n    collecting = true;\n    windowAt = now;\n    minimumSample = maximumSample = sample;\n    windowSamples = 1;\n  } else {\n    if (sample < minimumSample) minimumSample = sample;\n    if (sample > maximumSample) maximumSample = sample;\n    if (windowSamples < 65535) ++windowSamples;\n  }\n  if (now - windowAt >= 20) {\n    const uint32_t rawPeak = static_cast<int32_t>(maximumSample) - minimumSample;\n    const uint16_t normalized = rawPeak / 64 > 1023 ? 1023 : rawPeak / 64;\n    detector.window(normalized, windowSamples, now);\n    resetWindow();\n  }\n}\n\nvoid readMicrophone(uint32_t now) {\n  if (!microphoneReady) return;\n  uint8_t bytes[512];  // Une lecture bornee ; aucune attente des echantillons.\n  size_t received = 0;\n  const esp_err_t result = i2s_channel_read(microphone.rxChan(), bytes, sizeof(bytes), &received, 0);\n  if (result != ESP_OK && result != ESP_ERR_TIMEOUT) {\n    lastError = result;\n    microphoneReady = false;\n    detector.fail(now);\n    resetWindow();\n    frames.reset();\n    return;\n  }\n  if (received > sizeof(bytes)) received = sizeof(bytes);\n  // ESP_ERR_TIMEOUT peut contenir une lecture partielle exploitable.\n  for (size_t n = 0; n < received; ++n) {\n    int16_t left;\n    if (frames.append(bytes[n], left)) consumeSample(left, now);\n  }\n}\n\nvoid queueStatus(uint32_t now) {\n  if (now - statusAt < 500) return;\n  statusAt = now;\n  const uint32_t rawPeak = diagnosticSamples\n    ? static_cast<int32_t>(diagnosticMaximum) - diagnosticMinimum : 0;\n  const uint32_t rms = diagnosticSamples\n    ? static_cast<uint32_t>(sqrt(static_cast<double>(diagnosticSquares) / diagnosticSamples)) : 0;\n  const char *state = !microphoneReady ? \"ERREUR_I2S\" : !detector.healthy ? \"SANS_DONNEES\"\n    : diagnosticSamples && diagnosticMinimum == diagnosticMaximum ? \"CONSTANT\"\n    : detector.calibrating ? \"CALIBRATION\" : \"OK\";\n  char line[180];\n  const int length = snprintf(line, sizeof(line),\n    \"MICBRIDGE MIC=%u SEUIL=%u BRUIT=%u CAL=%u PULSE=%u N=%lu RAW=%lu RMS=%lu ETAT=%s ERR=%ld\\r\\n\",\n    detector.peak, detector.threshold, detector.noise, detector.calibrating ? 1U : 0U,\n    detector.pulse ? 1U : 0U, static_cast<unsigned long>(diagnosticSamples),\n    static_cast<unsigned long>(rawPeak), static_cast<unsigned long>(rms), state,\n    static_cast<long>(lastError));\n  if (length > 0 && length < static_cast<int>(sizeof(line)) && length <= sizeof(tx) - txUsed) {\n    for (int n = 0; n < length; ++n) {\n      tx[txWrite] = line[n];\n      txWrite = (txWrite + 1) % sizeof(tx);\n      ++txUsed;\n    }\n  }\n  diagnosticSamples = 0;\n  diagnosticSquares = 0;\n  diagnosticMinimum = 32767;\n  diagnosticMaximum = -32768;\n}\n\nvoid writeSerial() {\n  int room = Serial.availableForWrite();\n  while (room-- > 0 && txUsed) {\n    Serial.write(static_cast<uint8_t>(tx[txRead]));\n    txRead = (txRead + 1) % sizeof(tx);\n    --txUsed;\n  }\n}\n\nvoid setup() {\n  digitalWrite(CLAP_PIN, LOW);\n  pinMode(CLAP_PIN, OUTPUT);\n  setCpuFrequencyMhz(80);\n  Serial.begin(115200);  // Aucun while(!Serial), fonctionnement sans ordinateur.\n  detector.begin(static_cast<uint32_t>(millis()));\n  microphone.setPins(MIC_SCK_PIN, MIC_WS_PIN, -1, MIC_DATA_PIN);\n  // Deux slots32bits =64BCLK/fs, avec L/R=GND dans le slot gauche.\n  microphoneReady = microphone.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT,\n                                    I2S_SLOT_MODE_STEREO);\n  if (!microphoneReady) detector.fail(static_cast<uint32_t>(millis()));\n}\n\nvoid loop() {\n  const uint32_t now = static_cast<uint32_t>(millis());\n  const bool wasHealthy = detector.healthy;\n  detector.tick(now);\n  if (wasHealthy && !detector.healthy) { resetWindow(); frames.reset(); }\n  readMicrophone(now);\n  detector.tick(now);\n  digitalWrite(CLAP_PIN, detector.pulse ? HIGH : LOW);\n  queueStatus(now);\n  writeSerial();\n}\n"
+      },
+      {
+        "name": "MicBridgeLogic.h",
+        "content": "#ifndef MIC_BRIDGE_LOGIC_H\n#define MIC_BRIDGE_LOGIC_H\n\n#include <stdint.h>\n#include <string.h>\n\nnamespace mic_bridge {\n\n// One complete I2S stereo frame is eight bytes, even after a partial DMA read.\nclass StereoFrameDecoder {\n public:\n  void reset() { used = 0; }\n  bool append(uint8_t byte, int16_t &left) {\n    frame[used++] = byte;\n    if (used != sizeof(frame)) return false;\n    int32_t sample;\n    memcpy(&sample, frame, sizeof(sample));\n    left = static_cast<int16_t>(sample >> 16);\n    used = 0;\n    return true;\n  }\n private:\n  uint8_t frame[8] = {};\n  uint8_t used = 0;\n};\n\nclass Detector {\n public:\n  static const uint16_t CALIBRATION_MS = 2000;\n  static const uint16_t PULSE_MS = 50;\n  static const uint16_t COOLDOWN_MS = 1500;\n  static const uint16_t STALE_MS = 100;\n\n  bool pulse = false;\n  bool healthy = false;\n  bool calibrating = true;\n  uint16_t peak = 0, noise = 0, threshold = 30;\n  uint32_t events = 0;\n\n  void begin(uint32_t now) {\n    events = 0;\n    healthy = false;\n    startCalibration(now);\n    lastWindowAt = now;\n  }\n\n  void fail(uint32_t now) {\n    healthy = false;\n    startCalibration(now);\n  }\n\n  void tick(uint32_t now) {\n    if (pulse && now - pulseAt >= PULSE_MS) pulse = false;\n    if (healthy && now - lastWindowAt >= STALE_MS) fail(now);\n  }\n\n  // Driver supplies a fresh 20 ms peak-to-peak window, normalized to 0..1023.\n  // Missing/short windows cannot calibrate the detector or generate a pulse.\n  void window(uint16_t normalizedPeak, uint16_t samples, uint32_t now) {\n    tick(now);\n    if (samples < 128) return;\n    if (!healthy) { startCalibration(now); healthy = true; }\n    lastWindowAt = now;\n    peak = normalizedPeak > 1023 ? 1023 : normalizedPeak;\n    if (calibrating) {\n      if (histogram[peak] < 65535) ++histogram[peak];\n      if (calibrationWindows < 65535) ++calibrationWindows;\n      if (now - calibrationAt >= CALIBRATION_MS && calibrationWindows >= 20) {\n        // Quiet quartile rejects isolated claps during the ambient calibration.\n        uint16_t rank = (calibrationWindows + 3) / 4;\n        uint32_t total = 0;\n        for (uint16_t n = 0; n < 1024; ++n) {\n          total += histogram[n];\n          if (total >= rank) { noiseQ8 = static_cast<uint32_t>(n) << 8; break; }\n        }\n        updateThreshold();\n        calibrating = false;\n        readyForEdge = peak < threshold * 3U / 4U;\n      }\n      return;\n    }\n\n    if (peak < threshold) {\n      // Never learn an above-threshold transient as the new ambient baseline.\n      const int32_t difference = (static_cast<int32_t>(peak) << 8) - static_cast<int32_t>(noiseQ8);\n      noiseQ8 = static_cast<uint32_t>(static_cast<int32_t>(noiseQ8) + difference / 64);\n      updateThreshold();\n    }\n    if (peak < threshold * 3U / 4U) readyForEdge = true;\n    if (peak >= threshold) {\n      const bool edge = readyForEdge;\n      readyForEdge = false;  // Rejected claps are consumed, never queued.\n      if (edge && !pulse && (!hasEvent || now - eventAt >= COOLDOWN_MS)) {\n        pulse = true;\n        pulseAt = eventAt = now;\n        hasEvent = true;\n        ++events;\n      }\n    }\n  }\n\n private:\n  uint16_t histogram[1024] = {};\n  uint16_t calibrationWindows = 0;\n  uint32_t calibrationAt = 0, lastWindowAt = 0, pulseAt = 0, eventAt = 0;\n  uint32_t noiseQ8 = 0;\n  bool readyForEdge = false, hasEvent = false;\n\n  void startCalibration(uint32_t now) {\n    pulse = false;\n    calibrating = true;\n    readyForEdge = false;\n    hasEvent = false;\n    peak = noise = 0;\n    threshold = 30;\n    noiseQ8 = 0;\n    calibrationWindows = 0;\n    calibrationAt = now;\n    memset(histogram, 0, sizeof(histogram));\n  }\n  void updateThreshold() {\n    noise = static_cast<uint16_t>(noiseQ8 >> 8);\n    const uint32_t value = 4UL * noise + 10;\n    threshold = value > 1023 ? 1023 : value < 30 ? 30 : static_cast<uint16_t>(value);\n  }\n};\n\n}  // namespace mic_bridge\n#endif\n"
+      },
+      {
+        "name": "NON SIMULE.txt",
+        "content": "RÉFÉRENCE PHYSIQUE SANS AMPLIFICATEUR — le C3 et le micro I2S ne sont pas émulés ici.\nPremier test : USB Uno seul ; pile9V et USB C3 débranchés. Uno5V→C3entrée5V, pixels et potentiomètre ; masses communes. MicroVDD→C3 3V3, GND/LR→GND ; SCK6, WS7, SD20(RX).\nGPIO10 C3→R1 1kΩ→A0 ; R2 10kΩ A0→GND. Pot10kΩ curseurA1, autrespattes5V/GND. D6→R3 330Ω→DIN8pixels.\nD9→R4 330Ω→C1+100µF50V→C1−→HP8Ω→GND. Le symbole8Ω représente uniquement la charge du HP : pas d’acoustique. Pas de MAX, pas de D9 versC3.\nPour programmer C3 seul : pilecoupée, isoler3liaisonsUno/C3 (5V,GND,A0), puis USB C3 seul ; reconnecter hors tension.\nLe programme Uno final anime8couleurs distinctes ; potvitesse/couleur ; clap→orage3s avec3lueurs puis retourarc.\nPour voir ce comportement, importer01-Simulation-fonctionnelle.vlx (Uno seule etproxyADC0→615→0). Ce fichier02 reste un schéma ; nepaslancerC3/QEMU.\n"
+      }
+    ],
+    "group-chip-mic-i2s-schema": [
+      {
+        "name": "chip.json",
+        "content": "{\n  \"schema\": \"velxio-chip/v1\",\n  \"name\": \"MIC I2S — SCHEMA\",\n  \"description\": \"Symbolic I2S microphone only. No acoustic model, WASM or emulation. Actual module reference unconfirmed.\",\n  \"pins\": [\n    \"VDD\",\n    \"GND\",\n    \"L/R\",\n    \"SCK\",\n    \"WS\",\n    \"SD\"\n  ],\n  \"attributes\": []\n}"
+      },
+      {
+        "name": "SCHEMA SEULEMENT.txt",
+        "content": "Symbole de câblage du micro I2S, aucun modèle acoustique ou programme WASM."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "led8",
+      "metadataId": "neopixel-matrix",
+      "x": 600,
+      "y": 65,
+      "properties": {
+        "rows": 1,
+        "cols": 8,
+        "animation": false
+      }
+    },
+    {
+      "id": "r-led330",
+      "metadataId": "resistor-330",
+      "x": 440,
+      "y": 90,
+      "properties": {
+        "value": "330",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "pot-mode-A1",
+      "metadataId": "potentiometer",
+      "x": 470,
+      "y": 275,
+      "properties": {
+        "value": 0,
+        "min": 0,
+        "max": 1023,
+        "pin": "A1 · MODES"
+      }
+    },
+    {
+      "id": "r-mic10k-pulldown",
+      "metadataId": "resistor-10k",
+      "x": 475,
+      "y": 570,
+      "properties": {
+        "value": "10000",
+        "power": "0.25",
+        "pin": "A0 · PULLDOWN"
+      }
+    },
+    {
+      "id": "r-audio330",
+      "metadataId": "resistor-330",
+      "x": 810,
+      "y": 300,
+      "properties": {
+        "value": "330",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "c-audio100u",
+      "metadataId": "cap-elec-100u",
+      "x": 950,
+      "y": 300,
+      "properties": {
+        "value": "100u",
+        "voltage": "50"
+      }
+    },
+    {
+      "id": "HP8ohm-charge-schema-seulement",
+      "metadataId": "resistor",
+      "x": 1080,
+      "y": 300,
+      "properties": {
+        "value": "8",
+        "power": "0.25",
+        "pin": "HP8Ω · CHARGE SCHÉMATIQUE"
+      }
+    },
+    {
+      "id": "r-mic1k",
+      "metadataId": "resistor",
+      "x": 510,
+      "y": 440,
+      "properties": {
+        "value": "1000",
+        "power": "0.25",
+        "pin": "GPIO10 → A0"
+      }
+    },
+    {
+      "id": "mic-i2s-schema",
+      "metadataId": "custom-chip",
+      "x": 895,
+      "y": 510,
+      "properties": {
+        "chipName": "MIC I2S · SCHEMA",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"MIC I2S — SCHEMA\", \"description\": \"Symbolic I2S microphone only. No acoustic model, WASM or emulation. Actual module reference unconfirmed.\", \"pins\": [\"VDD\", \"GND\", \"L/R\", \"SCK\", \"WS\", \"SD\"], \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": ""
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w-led-data1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "6",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led330",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#16a34a",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-led-data2",
+      "start": {
+        "componentId": "r-led330",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "DIN",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#16a34a",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-led-vcc",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-led-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-pot-vcc",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-mode-A1",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-pot-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-mode-A1",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-pot-sig",
+      "start": {
+        "componentId": "uno",
+        "pinName": "A1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-mode-A1",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ea580c",
+      "signalType": "analog",
+      "waypoints": []
+    },
+    {
+      "id": "w-sound-r",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-audio330",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#9333ea",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-sound-c",
+      "start": {
+        "componentId": "r-audio330",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "c-audio100u",
+        "pinName": "+",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#9333ea",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-sound-hp",
+      "start": {
+        "componentId": "c-audio100u",
+        "pinName": "−",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "HP8ohm-charge-schema-seulement",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#9333ea",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-sound-gnd",
+      "start": {
+        "componentId": "HP8ohm-charge-schema-seulement",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "mic-5v",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "c3",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "waypoints": []
+    },
+    {
+      "id": "mic-common-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "c3",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "waypoints": []
+    },
+    {
+      "id": "mic-vdd3v3",
+      "start": {
+        "componentId": "c3",
+        "pinName": "3V3",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mic-i2s-schema",
+        "pinName": "VDD",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "waypoints": []
+    },
+    {
+      "id": "mic-gnd",
+      "start": {
+        "componentId": "c3",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mic-i2s-schema",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "waypoints": []
+    },
+    {
+      "id": "mic-leftslot",
+      "start": {
+        "componentId": "c3",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mic-i2s-schema",
+        "pinName": "L/R",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "waypoints": []
+    },
+    {
+      "id": "mic-sck",
+      "start": {
+        "componentId": "c3",
+        "pinName": "6",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mic-i2s-schema",
+        "pinName": "SCK",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#16a34a",
+      "waypoints": []
+    },
+    {
+      "id": "mic-ws",
+      "start": {
+        "componentId": "c3",
+        "pinName": "7",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mic-i2s-schema",
+        "pinName": "WS",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#2563eb",
+      "waypoints": []
+    },
+    {
+      "id": "mic-sd",
+      "start": {
+        "componentId": "c3",
+        "pinName": "RX",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mic-i2s-schema",
+        "pinName": "SD",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#9333ea",
+      "waypoints": []
+    },
+    {
+      "id": "mic-pulse-r",
+      "start": {
+        "componentId": "c3",
+        "pinName": "10",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-mic1k",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#2563eb",
+      "waypoints": []
+    },
+    {
+      "id": "mic-r-a0",
+      "start": {
+        "componentId": "r-mic1k",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#2563eb",
+      "waypoints": []
+    },
+    {
+      "id": "mic-pulldown1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-mic10k-pulldown",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#2563eb",
+      "waypoints": []
+    },
+    {
+      "id": "mic-pulldown2",
+      "start": {
+        "componentId": "r-mic10k-pulldown",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "waypoints": []
+    }
+  ]
+}

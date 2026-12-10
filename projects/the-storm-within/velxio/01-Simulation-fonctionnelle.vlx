@@ -1,0 +1,314 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-10T02:04:10.835159+00:00",
+  "name": "The Storm Within · Arc-en-ciel animé → Orage3s",
+  "boards": [
+    {
+      "id": "uno",
+      "name": "Uno ·8couleurs animées / orage3s",
+      "boardKind": "arduino-uno",
+      "x": 80,
+      "y": 270,
+      "activeFileGroupId": "group-uno",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200,
+      "libraries": [
+        "Adafruit NeoPixel"
+      ]
+    }
+  ],
+  "activeBoardId": "uno",
+  "fileGroups": {
+    "group-uno": [
+      {
+        "name": "StormWithinUno.ino",
+        "content": "/*\n  The Storm Within - Uno principal,8 LED arc-en-ciel et HP8Ohm sans ampli.\n  Le potentiometre pilote la couleur de base ET la vitesse de l'arc-en-ciel.\n  Un clap lance un orage3s :3lueurs fondues240ms espacees1s, puis arc-en-ciel.\n  Le minimum physique et la commandeS coupent immediatement les effets.\n\n  BRANCHER HORS TENSION :\n  A0 : GPIO10 du pont micro C3 ->1kOhm ->A0 ; rappel10kOhm A0 ->GND.\n  A1 : curseur potentiometre10k ; extremites5V/GND.\n  D6 ->330Ohm ->DIN des8LED ;5V/GND communs, luminosite20/255 maximum.\n  D9 ->330Ohm -> + condensateur100uF (>=6,3V) -> - condensateur\n  ->HP8Ohm ->GND. La resistance et le condensateur restent obligatoires.\n  Son discret sans amplificateur ; les frequences650-1090Hz ne garantissent pas\n  un volume suffisant pour une salle. Aucun branchement audio de D9 vers C3.\n  MicroC3 : SCK6/WS7/SD20, VDD3V3, L/RGND ; firmware MicroI2SBridgeC3 micro seul.\n  C3 alimente par entree5V depuis Uno5V REGULE, apres verification de la carte.\n  Pour programmer C3 seul : debrancher les3liaisons Uno (5V/GND/A0), USB C3 seul.\n\n  Premier test : USB Uno SEUL, pile9V et USB C3 debranches.\n  Pile9V uniquement sur entree d'alimentation Uno ; courant/temperature et\n  ventilation sous coton restent a verifier avant usage porte.\n  Boot/apresS : passer d'abord le potentiometre au minimum coteGND, puis monter.\n  Serie115200 optionnelle :S arret, H aide, ? etat. Aucun ordinateur requis.\n*/\n#include <Arduino.h>\n#include <Adafruit_NeoPixel.h>\n#include <stdio.h>\n#include \"StormLogicUno.h\"\n\nconst uint8_t MIC_PULSE_PIN = A0, POT_PIN = A1;\nconst uint8_t PIXEL_PIN = 6, SPEAKER_PIN = 9;\nconst uint8_t PIXEL_COUNT = 8, MAX_BRIGHTNESS = 20;\nAdafruit_NeoPixel pixels(PIXEL_COUNT, PIXEL_PIN, NEO_GRB + NEO_KHZ800);\nstorm_uno::Controller controller;\nstorm_uno::Outputs written = {};\nbool outputsInitialized = false, helpPending = false, statusPending = false;\nuint32_t pixelAt = 0;\n\nconst char *modeName() {\n  switch (controller.mode) {\n    case storm_uno::ARC_EN_CIEL: return \"ARC_EN_CIEL\";\n    case storm_uno::ORAGE: return \"ORAGE\";\n    default: return \"REPOS\";\n  }\n}\n\nbool colorsChanged(const storm_uno::Outputs &a, const storm_uno::Outputs &b) {\n  for (uint8_t index = 0; index < PIXEL_COUNT; ++index)\n    if (a.pixels[index].r != b.pixels[index].r || a.pixels[index].g != b.pixels[index].g ||\n        a.pixels[index].b != b.pixels[index].b) return true;\n  return false;\n}\n\nvoid writeOutputs(uint32_t now, bool force = false) {\n  const storm_uno::Outputs &next = controller.out;\n  if (!outputsInitialized || next.soundHz != written.soundHz) {\n    if (next.soundHz) tone(SPEAKER_PIN, next.soundHz);\n    else { noTone(SPEAKER_PIN); digitalWrite(SPEAKER_PIN, LOW); }\n    written.soundHz = next.soundHz;\n  }\n  if ((force || !outputsInitialized || now - pixelAt >= 20) &&\n      (force || !outputsInitialized || colorsChanged(next, written))) {\n    pixels.setBrightness(MAX_BRIGHTNESS);\n    for (uint8_t index = 0; index < PIXEL_COUNT; ++index) {\n      const storm_uno::Pixel &color = next.pixels[index];\n      pixels.setPixelColor(index, color.r, color.g, color.b);\n      written.pixels[index] = color;\n    }\n    pixels.show();  //8pixels~240us, au plus50fois/s sauf arret prioritaire.\n    pixelAt = now;\n  }\n  outputsInitialized = true;\n}\n\nbool readSerial(uint32_t now) {\n  bool stopped = false;\n  for (uint8_t count = 0; count < 32 && Serial.available() > 0; ++count) {\n    char command = static_cast<char>(Serial.read());\n    if (command >= 'a' && command <= 'z') command -= 'a' - 'A';\n    if (command == 'S') {\n      controller.stop(now);\n      writeOutputs(now, true);\n      stopped = true;\n      statusPending = true;\n    } else if (command == 'H') helpPending = true;\n    else if (command == '?') statusPending = true;\n  }\n  return stopped;\n}\n\nvoid writeSerial() {\n  if (helpPending && Serial.availableForWrite() >= 53) {\n    Serial.println(F(\"S=arret; puis pot REPOS pour reprendre; ?=etat\"));\n    helpPending = false;\n  }\n  if (statusPending) {\n    char line[64];\n    const int length = snprintf(line, sizeof(line), \"P=%u MIC=%u MODE=%s PRET=%u SON=%u MH=%u\",\n      controller.potFiltered, controller.micRaw, modeName(), controller.armed ? 1U : 0U,\n      controller.out.soundHz ? 1U : 0U, controller.micHigh ? 1U : 0U);\n    if (length > 0 && length < static_cast<int>(sizeof(line)) && Serial.availableForWrite() >= length + 2) {\n      Serial.println(line);\n      statusPending = false;\n    }\n  }\n}\n\nvoid setup() {\n  digitalWrite(SPEAKER_PIN, LOW);\n  pinMode(SPEAKER_PIN, OUTPUT);\n  pinMode(MIC_PULSE_PIN, INPUT);\n  pinMode(POT_PIN, INPUT);\n  pixels.begin();\n  pixels.setBrightness(MAX_BRIGHTNESS);\n  pixels.clear(); pixels.show();\n  const uint32_t now = millis();\n  controller.begin(now, analogRead(POT_PIN), analogRead(MIC_PULSE_PIN));\n  writeOutputs(now, true);\n  Serial.begin(115200);\n  helpPending = true;\n}\n\nvoid loop() {\n  const uint32_t now = millis();\n  const bool stopped = readSerial(now);\n  if (!stopped) controller.update(now, analogRead(POT_PIN), analogRead(MIC_PULSE_PIN));\n  const bool stopColors = controller.mode == storm_uno::REPOS && outputsInitialized &&\n    colorsChanged(controller.out, written);\n  writeOutputs(now, stopColors);\n  writeSerial();\n}\n"
+      },
+      {
+        "name": "StormLogicUno.h",
+        "content": "#ifndef STORM_LOGIC_UNO_H\n#define STORM_LOGIC_UNO_H\n#include <stdint.h>\n\nnamespace storm_uno {\n\nenum Mode : uint8_t { REPOS = 0, ARC_EN_CIEL = 1, ORAGE = 2 };\nstruct Pixel { uint8_t r, g, b; };\nstruct Outputs { Pixel pixels[8]; uint16_t soundHz; };\n\nclass Controller {\n public:\n  Mode mode = REPOS;\n  bool armed = false, micHigh = false;\n  uint16_t potFiltered = 0, micRaw = 0;\n  Outputs out = {};\n\n  void begin(uint32_t now, uint16_t pot, uint16_t microphone) {\n    potFiltered = limit(pot);\n    micRaw = limit(microphone);\n    micHigh = micRaw >= 410;\n    sampledAt = animationAt = now;\n    huePhase = 0;\n    hasClap = audioTailActive = false;\n    stop(now);\n  }\n\n  void stop(uint32_t now) {\n    const bool sounded = out.soundHz != 0;\n    armed = false;\n    mode = REPOS;\n    animationAt = now;\n    micReadyForEdge = false;\n    quiet();\n    trackAudioEnd(sounded, now);\n  }\n\n  bool flashActive() const { return glow; }\n\n  void update(uint32_t now, uint16_t potRaw, uint16_t microphoneRaw) {\n    if (now - sampledAt < 10) return;\n    sampledAt = now;\n    const bool sounded = out.soundHz != 0;\n    potRaw = limit(potRaw);\n    micRaw = limit(microphoneRaw);\n    potFiltered = smooth(potFiltered, potRaw);\n    if (audioTailActive && now - audioStoppedAt >= 200U) audioTailActive = false;\n    if (hasClap && now - clapAt >= 1500U) hasClap = false;\n\n    // No microphone filter: the C3's50ms pulse is sampled every10ms.\n    const bool previouslyHigh = micHigh;\n    if (micRaw >= 410) micHigh = true;\n    else if (micRaw <= 200) micHigh = false;\n    if (!micHigh) micReadyForEdge = true;\n    bool micEdge = false;\n    if (micHigh && !previouslyHigh) {\n      micEdge = micReadyForEdge;\n      micReadyForEdge = false;  // Consume rejected/busy edges, never queue one.\n    }\n\n    if (!armed) {\n      if (potRaw <= 64 && potFiltered <= 96) armed = true;\n      animationAt = now;\n      quiet();\n      trackAudioEnd(sounded, now);\n      return;\n    }\n\n    // The physical GND end always wins, even during a storm or a clap edge.\n    if (potRaw <= 48) {\n      mode = REPOS;\n      animationAt = now;\n      micReadyForEdge = false;\n      quiet();\n      trackAudioEnd(sounded, now);\n      return;\n    }\n    bool enteredRainbow = false;\n    if (mode == REPOS) {\n      if (potRaw >= 80 && potFiltered >= 80) {\n        mode = ARC_EN_CIEL;\n        animationAt = now;\n        micReadyForEdge = false;\n        enteredRainbow = true;\n      } else {\n        animationAt = now;\n        quiet();\n        trackAudioEnd(sounded, now);\n        return;\n      }\n    }\n    if (mode == ORAGE && now - stormAt >= 3000U) mode = ARC_EN_CIEL;\n    if (micEdge && !enteredRainbow && mode == ARC_EN_CIEL && !sounded &&\n        !audioTailActive && !hasClap) {\n      mode = ORAGE;\n      stormAt = clapAt = now;\n      hasClap = true;\n    }\n\n    const uint16_t interval = static_cast<uint16_t>(80UL - 72UL * potFiltered / 1023UL);\n    const uint32_t steps = (now - animationAt) / interval;\n    if (steps) {\n      huePhase = static_cast<uint8_t>(huePhase + static_cast<uint8_t>(steps));\n      animationAt += steps * interval;\n    }\n    render(now);\n    trackAudioEnd(sounded, now);\n  }\n\n private:\n  uint32_t sampledAt = 0, animationAt = 0, stormAt = 0, clapAt = 0, audioStoppedAt = 0;\n  uint8_t huePhase = 0;\n  bool micReadyForEdge = false, hasClap = false, audioTailActive = false, glow = false;\n\n  static uint16_t limit(uint16_t value) { return value > 1023 ? 1023 : value; }\n  static uint16_t smooth(uint16_t previous, uint16_t raw) {\n    const int16_t delta = static_cast<int16_t>(raw) - static_cast<int16_t>(previous);\n    return static_cast<uint16_t>(static_cast<int16_t>(previous) +\n      (delta >= 0 ? (delta + 3) / 4 : (delta - 3) / 4));\n  }\n  static Pixel wheel(uint8_t hue) {\n    const uint16_t position = static_cast<uint16_t>(hue) * 6U;\n    const uint8_t rising = static_cast<uint8_t>(position);\n    const uint8_t falling = 255U - rising;\n    switch (position >> 8) {\n      case 0: return Pixel{255, rising, 0};\n      case 1: return Pixel{falling, 255, 0};\n      case 2: return Pixel{0, 255, rising};\n      case 3: return Pixel{0, falling, 255};\n      case 4: return Pixel{rising, 0, 255};\n      default: return Pixel{255, 0, falling};\n    }\n  }\n  static uint8_t whiten(uint8_t color, uint8_t alpha) {\n    return static_cast<uint8_t>((static_cast<uint32_t>(color) * (255U - alpha) +\n      255UL * alpha) / 255U);\n  }\n  void quiet() { out = Outputs{}; glow = false; }\n  void trackAudioEnd(bool sounded, uint32_t now) {\n    if (sounded && !out.soundHz) { audioStoppedAt = now; audioTailActive = true; }\n  }\n  void render(uint32_t now) {\n    out.soundHz = 0;\n    glow = false;\n    const uint8_t baseHue = static_cast<uint8_t>(255UL * potFiltered / 1023UL + huePhase);\n    for (uint8_t index = 0; index < 8; ++index)\n      out.pixels[index] = wheel(static_cast<uint8_t>(baseHue + index * 32U));\n    if (mode != ORAGE) return;\n    const uint16_t phase = static_cast<uint16_t>((now - stormAt) % 1000UL);\n    glow = phase < 240U;\n    if (glow) {\n      const uint8_t alpha = static_cast<uint8_t>((240U - phase) * 255U / 240U);\n      for (uint8_t index = 0; index < 8; ++index) {\n        Pixel &pixel = out.pixels[index];\n        pixel.r = whiten(pixel.r, alpha);\n        pixel.g = whiten(pixel.g, alpha);\n        pixel.b = whiten(pixel.b, alpha);\n      }\n      if (phase < 160U) out.soundHz = 650U + (phase % 45U) * 10U;\n    }\n  }\n};\n\n}  // namespace storm_uno\n#endif\n"
+      },
+      {
+        "name": "LIRE - Simulation.txt",
+        "content": "VERSION CANONIQUE : ARC-EN-CIEL + ORAGE DE3SECONDES — SANS MAX.\nUne seule Uno émulée. Les fichiers .ino/.h sont identiques aux sources finales.\nA1 : démarrer à0 / REPOS. Tourner ensuite vers300ou600 : huit couleurs différentes animées. Le potentiomètre change leur vitesse et leur couleur de base. Revenir au minimum arrête immédiatement les sorties.\nA0 est un PROXY VOLONTAIRE de l’impulsion microphone :0→615→0. Ce contrôle virtuel n’est pas un troisième capteur. Il ne mesure pas un vrai son et sa manipulation manuelle ne reproduit pas précisément50ms.\nUn front accepté déclenche ORAGE pendant3s : trois lueurs240ms à0/1/2s avec sons≤160ms, puis retour à l’arc-en-ciel. Les fronts pendant l’orage sont consommés ; maintenir A0 haut ne relance pas l’effet. RevenirA0bas avant un nouveau front.\nD9 : buzzer de simulation seulement ; le vrai HP reste dans son circuit330Ω+100µF série. Aucun MAX98357A dans cette version. Le volume/acoustique/RC/coton et le pont microI2S C3 ne sont pas simulés.\nSérie115200 :? état, S arrêt maintenu ; retour au minimum avant reprise.\nRun compile Uno. Alternative File>Upload firmware>Firmware/StormWithinUno.ino.hex, puis Run. Aucun téléversement matériel n’est nécessaire.\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "led8",
+      "metadataId": "neopixel-matrix",
+      "x": 570,
+      "y": 70,
+      "properties": {
+        "rows": 1,
+        "cols": 8,
+        "animation": false
+      }
+    },
+    {
+      "id": "r-led330",
+      "metadataId": "resistor-330",
+      "x": 440,
+      "y": 95,
+      "properties": {
+        "value": "330",
+        "power": "0.25"
+      }
+    },
+    {
+      "id": "pot-mode-A1",
+      "metadataId": "potentiometer",
+      "x": 480,
+      "y": 270,
+      "properties": {
+        "value": 0,
+        "min": 0,
+        "max": 1023,
+        "step": 1,
+        "pin": "A1 · VITESSE / COULEUR"
+      }
+    },
+    {
+      "id": "proxy-impulsion-micro-A0",
+      "metadataId": "potentiometer",
+      "x": 480,
+      "y": 500,
+      "properties": {
+        "value": 0,
+        "min": 0,
+        "max": 1023,
+        "step": 1,
+        "pin": "A0 · IMPULSION MICRO · PROXY"
+      }
+    },
+    {
+      "id": "proxy-son-D9",
+      "metadataId": "buzzer",
+      "x": 800,
+      "y": 310,
+      "properties": {
+        "pin": "D9 · AUDIO · PROXY"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w-led-data1",
+      "start": {
+        "componentId": "uno",
+        "pinName": "6",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led330",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#16a34a",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-led-data2",
+      "start": {
+        "componentId": "r-led330",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "DIN",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#16a34a",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-led-vcc",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-led-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led8",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-pot-vcc",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-mode-A1",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-pot-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-mode-A1",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-pot-sig",
+      "start": {
+        "componentId": "uno",
+        "pinName": "A1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "pot-mode-A1",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ea580c",
+      "signalType": "analog",
+      "waypoints": []
+    },
+    {
+      "id": "w-light-vcc",
+      "start": {
+        "componentId": "uno",
+        "pinName": "5V",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "proxy-impulsion-micro-A0",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#dc2626",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-light-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "proxy-impulsion-micro-A0",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-light-sig",
+      "start": {
+        "componentId": "uno",
+        "pinName": "A0",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "proxy-impulsion-micro-A0",
+        "pinName": "SIG",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#2563eb",
+      "signalType": "analog",
+      "waypoints": []
+    },
+    {
+      "id": "w-audio-sig",
+      "start": {
+        "componentId": "uno",
+        "pinName": "9",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "proxy-son-D9",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#9333ea",
+      "signalType": "digital",
+      "waypoints": []
+    },
+    {
+      "id": "w-audio-gnd",
+      "start": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "proxy-son-D9",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#111827",
+      "signalType": "digital",
+      "waypoints": []
+    }
+  ]
+}

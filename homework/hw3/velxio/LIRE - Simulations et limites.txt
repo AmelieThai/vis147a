@@ -1,0 +1,15 @@
+HW3 — projets Velxio de complément
+
+Ouvrir http://127.0.0.1:5173/editor, menu du projet > Import .vlx, choisir un des fichiers ci-dessous, puis Run. Les URL locales ci-dessous servent à télécharger les mêmes fichiers.
+Ce sont des simulations ; les vidéos réelles remises restent dans le dossier de vidéos. Aucune nouvelle capture UI n’a été fabriquée. Le dossier Captures est réservé aux captures réelles de l’interface prises ensuite.
+
+HW3-1.vlx
+http://127.0.0.1:5173/hw-rendus/HW3-1.vlx
+Code : copie strictement identique au sketch sélectionné.
+
+HW3-2-PROXY-DHT22.vlx
+http://127.0.0.1:5173/hw-rendus/HW3-2-PROXY-DHT22.vlx
+Code : adaptation de simulation explicitement signalée (DHT22).
+Limite : Le catalogue ne propose pas DHT11. Le projet utilise DHT22 pour illustrer séparément température/humidité ; seul le type DHT11→DHT22 est changé dans la copie de simulation. Le code DHT11 réel reste dans 02_Code, inchangé. Cette simulation ne prouve pas une transition filmée sur le montage réel.
+
+Essais UI suggérés : sonar 5/15/30/50 cm ; proxy DHT22 : 25 °C/30 %, 27 °C/50 %, 29 °C/65 %, attendre les lectures de 2 s. Ce proxy ne résout pas la preuve physique de la transition température manquante.
