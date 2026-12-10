@@ -2,7 +2,7 @@
 
 Amélie Thai · Electronic Technologies for Art · Fall 2026
 
-Public source repository for Arduino exercises, **The Storm Within** wearable cloud, **CORAIL**, and the private VIS147A web portal. Submission documents are in English. The visual documentation uses Thamagicube’s navy / electric-blue / Space Mono art direction with engineering tables and wiring references.
+Public source repository for Arduino exercises, **The Storm Within** wearable cloud, **CORAIL**, five exploratory project studies, and the private VIS147A web portal. New technical overviews are in English. The visual documentation uses Thamagicube’s navy / electric-blue / Space Mono art direction with engineering tables and wiring references.
 
 ## Projects
 
@@ -11,9 +11,22 @@ Public source repository for Arduino exercises, **The Storm Within** wearable cl
 | `homework/` | HW1 PDF, HW2–HW4 reference sketches and Velxio projects |
 | `projects/the-storm-within/` | Uno effects, ESP32-C3 I2S microphone bridge, 9 STL types, editable SCAD and current wiring |
 | `projects/corail/` | WROVER controller, ESP32-S3 local hand recognition, 16 STL types and current wiring |
+| `projects/explorations/` | Explicit selection of 23 firmware/CAD source files, including 7 robot STL files, plus 5 English status overviews |
 | `web/` | Authenticated VIS147A portal with a same-origin Velxio runtime; private data is stored separately |
 
-The repository contains **25 STL types**. Repeated print quantities are specified in the fabrication notes. Numerical model checks do not prove every part has been printed or fitted.
+The selected Midterm and Final contain **25 main-project STL types** (9 cloud + 16 CORAIL). The exploratory robot adds **7 STL files**, counted separately; these include single-wheel and paired-wheel layouts and are not seven distinct part designs. Repeated print quantities are specified in the fabrication notes. Numerical model checks do not prove every part has been printed or fitted.
+
+## Exploratory project status
+
+| Study | Evidence stage | Selected source files | Exploratory STL files |
+|---|---|---:|---:|
+| Flash Panic | Concept study; not selected | 2 CAD scripts | 0 |
+| Light follower robot | Partial prototype; loaded steering unverified | 10 firmware/CAD/STL files | 7 |
+| Chained drone | Control prototype and concept; rotation/lift unverified | 3 firmware sketches | 0 |
+| Jardin IA | Preanimated concept; no live AI or electronics | 3 CAD scripts | 0 |
+| IRIS | Digital prototype; physical assembly and upload pending | 5 firmware/CAD files | 0 |
+
+Each study has a concise English overview. Pitches, self-evaluations, assistant course reviews, submission receipts, user/serial logs, class sources, large Blender files and original media are outside this exploratory allowlist. EEMENTOR reference STL are not redistributed; the Jardin overview credits their source and explains the external model requirement. A modeled scene, software check or output acknowledgement does not establish fabricated performance.
 
 ## Behavior and evidence
 

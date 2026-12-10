@@ -2,10 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {patchNgspiceClient,patchNgspiceWorker} from './velxio-runtime-transform.mjs';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const source=process.env.VELXIO_SOURCE_ROOT;
 if(!source)throw new Error('Set VELXIO_SOURCE_ROOT to a checkout of the pinned upstream Velxio source with frontend dependencies installed. See README.md.');
+const commit=execFileSync('git',['-C',source,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+if(commit!=='e19a166cd6d3a80f74857dc319a454f0b35e5804')throw new Error('Use the pinned upstream Velxio commit documented in README.md.');
 const frontend=path.join(source,'frontend');
 // Upstream manualChunks uses paths relative to the frontend working directory.
 process.chdir(frontend);
@@ -43,6 +46,8 @@ async function mountPrivateDossier(){
 void mountPrivateDossier().catch(error=>{document.getElementById('root')!.textContent='Private simulator could not load: '+error.message;});
 `;
 const integration={name:'vis147a-private-integration',enforce:'pre',transform(code,id){
+ if(id.endsWith('/src/simulation/spice/wasm/NgSpiceInteractive.ts'))code=patchNgspiceClient(code);
+ if(id.endsWith('/src/simulation/spice/wasm/ngspice-interactive-worker.js'))code=patchNgspiceWorker(code);
  if(id.endsWith('/src/App.tsx'))code=code.replace('<Router>','<Router basename="/vis147a/simulator">');
  if(id.endsWith('/src/main.tsx'))code=code.replace("createRoot(document.getElementById('root')!).render(<App />);",boot);
  if(id.includes('/src/')&&!id.includes('/__tests__/')){
@@ -56,7 +61,6 @@ await build({configFile:path.join(frontend,'vite.config.ts'),root:frontend,base,
 // Never package local/private project assets copied into the upstream dev server.
 for(const name of ['storm-within','hw-rendus'])await fs.rm(path.join(root,'vendor/velxio-dist',name),{recursive:true,force:true});
 await fs.copyFile(path.join(source,'LICENSE'),path.join(root,'vendor/velxio-dist/VELXIO-LICENSE.txt'));
-const commit=execFileSync('git',['-C',source,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const changes=execFileSync('git',['-C',source,'diff','--','frontend/src/simulation/parts/SensorParts.ts'],{encoding:'utf8'});
 await fs.mkdir(path.join(root,'patches'),{recursive:true});
 await fs.writeFile(path.join(root,'patches/upstream-local-rgb.patch'),changes);

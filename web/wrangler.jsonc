@@ -1,0 +1,15 @@
+{
+  "name": "vis147a-private",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".private-worker-assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "routes": [{ "pattern": "vis147a.thamagicube.com", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

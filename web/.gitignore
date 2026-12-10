@@ -5,5 +5,8 @@ vendor/
 .env*
 !.env.example
 private-data/
+.private-worker-assets/
+.wrangler/
+.dev.vars*
 *.log
 coverage/

@@ -623,13 +623,153 @@
     },
     {
       "path": "projects/corail/docs/Current wiring - English.txt",
-      "bytes": 4854,
-      "sha256": "8615b9887cc15d6ff8eb3109bb539d647f9c424022897a303e2bd92a0e33a555"
+      "bytes": 4879,
+      "sha256": "247ae890d860af696e0e1c1b331eb1359725aed2e4ec3fbe7a484dcee535341a"
     },
     {
       "path": "projects/corail/docs/Engineering reference - English.txt",
-      "bytes": 3604,
-      "sha256": "373ce2f4555c9f9fd601374add6f9edce2a06cdc74cb53be937184f2e8957c85"
+      "bytes": 3650,
+      "sha256": "55adf1114f348784d57ff65bbbee619c447bcbb43a8aa72236dc6e30be788c3e"
+    },
+    {
+      "path": "projects/explorations/flash-panic/cad/Source/build_scene.py",
+      "bytes": 13591,
+      "sha256": "e7bee1a25405fb00c250ffc113320ec571bee144057b4aee711fcf73b81de851"
+    },
+    {
+      "path": "projects/explorations/flash-panic/cad/Source/render_scene.py",
+      "bytes": 1794,
+      "sha256": "4cd327b74db7ee959d8a757d5733e0b87db210a107e5c28a5fa9656fa38d1ecf"
+    },
+    {
+      "path": "projects/explorations/flash-panic/README.md",
+      "bytes": 684,
+      "sha256": "fbdfd664b32e8136b9527184099aa95a0dbb4fd2ec838e88a529dee0bef927af"
+    },
+    {
+      "path": "projects/explorations/light-follower/firmware/Robot-Suiveur-PasAPas/Robot-Suiveur-PasAPas.ino",
+      "bytes": 18776,
+      "sha256": "8367b3bc30988aeb9ee8b442a269d44ac60bf66847a7d9f71175d04bde507864"
+    },
+    {
+      "path": "projects/explorations/light-follower/cad/Robot_suiveur_parametrique.scad",
+      "bytes": 4673,
+      "sha256": "e7b83216c24732c47b8f8ec59010e11d466455144c224fe79fef5a88a8b76e1c"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/01_Chassis_168x118mm.stl",
+      "bytes": 320884,
+      "sha256": "099d3ac5f72402ce3d59aaba84775f94a4e975969b2c90153e365e43eae43a39"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/02_Support_capteurs.stl",
+      "bytes": 109884,
+      "sha256": "6620e0ace6b3d6dd264afd8b0b3f1a288255dddfaf05bf7b359bbfa64ec6b8e4"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/03_Patin_avant_optionnel.stl",
+      "bytes": 199484,
+      "sha256": "c5dfe3c4207f5800f1268fb09d1b940b4c0e6c1167e85bfbe7c5bb54cefbcdd6"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/04_Entretoise_5mm_optionnelle.stl",
+      "bytes": 52484,
+      "sha256": "2efa807493a5f6a5edfd739e92591619faa548bee29661954a6f0ec6d21b253d"
+    },
+    {
+      "path": "projects/explorations/light-follower/cad/wheels/Roues_28BYJ48_parametriques.scad",
+      "bytes": 4663,
+      "sha256": "dca0e5c2d9083a2dea8a610b17c058751f66ce428e6266d4fc1728dc346d7d77"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/wheels/01_Roue_50mm_28BYJ48.stl",
+      "bytes": 203284,
+      "sha256": "24f25cb0d5ecc258f4d68aa95b46482720ddde399348c1e8af7ca0801c872fd2"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/wheels/02_Deux_roues_50mm_28BYJ48.stl",
+      "bytes": 406484,
+      "sha256": "e69db32b8d757a7f389acfb89a86b42ffb63fdf470e596f18f38b2a3111af277"
+    },
+    {
+      "path": "projects/explorations/light-follower/models/wheels/03_Test_ajustement_axe_28BYJ48.stl",
+      "bytes": 140784,
+      "sha256": "0eb69d953a229242ccc3874c236e2ed35b8eab46cd18722601652fa4828ff952"
+    },
+    {
+      "path": "projects/explorations/light-follower/README.md",
+      "bytes": 980,
+      "sha256": "50edc4b869a15e86525caf54f4be5b00ab28739146ef580efade4047245e0098"
+    },
+    {
+      "path": "projects/explorations/chained-drone/firmware/DroneInteractif/DroneInteractif.ino",
+      "bytes": 4522,
+      "sha256": "a30ce18b2be94023ff60104472235025118c6f5ffde1f2b72ec61825d2b4754e"
+    },
+    {
+      "path": "projects/explorations/chained-drone/firmware/TestUnMoteur/TestUnMoteur.ino",
+      "bytes": 2417,
+      "sha256": "1ee993be2a7150cb9720813faa800fed997346b4fd024e805607fc4bb7e026f2"
+    },
+    {
+      "path": "projects/explorations/chained-drone/firmware/TestQuatreMoteurs/TestQuatreMoteurs.ino",
+      "bytes": 4910,
+      "sha256": "6bcac4037781540c65cfa2a3b6d670c0a57bd913d66bdcfce5ab13222159a403"
+    },
+    {
+      "path": "projects/explorations/chained-drone/README.md",
+      "bytes": 786,
+      "sha256": "c26b20eb42e0111e744fd5ca1af801460ffaf2be9ac8c5febbdf73c6e1d8402d"
+    },
+    {
+      "path": "projects/explorations/jardin-ia/cad/Source/build_scene.py",
+      "bytes": 19821,
+      "sha256": "7f35ce2a6d9e31f4a2eefec1c64625c44f405a2569d60a2ba554d9899a87339e"
+    },
+    {
+      "path": "projects/explorations/jardin-ia/cad/Source/gesture_hand.py",
+      "bytes": 10291,
+      "sha256": "c613c52e0d3cb0b0058953b0ae0b1dd5acfc7a9d965202b80920faef57189271"
+    },
+    {
+      "path": "projects/explorations/jardin-ia/cad/Source/render.py",
+      "bytes": 2027,
+      "sha256": "081f4c0498f75ed1db4877ca0b1321333ae1a89b07d26b3ff24373d5dda72da1"
+    },
+    {
+      "path": "projects/explorations/jardin-ia/README.md",
+      "bytes": 1005,
+      "sha256": "ddba57a2a2084b64f56db4ca7a852b21cada9a0a6c8daa88391f88ad84097c55"
+    },
+    {
+      "path": "projects/explorations/iris/firmware/IrisController/IrisController.ino",
+      "bytes": 4167,
+      "sha256": "918a1efeea00eee55719329bab693f0710b93d7742596d164f9d89748344612f"
+    },
+    {
+      "path": "projects/explorations/iris/firmware/IrisController/Behavior.h",
+      "bytes": 1967,
+      "sha256": "1f5b973c3d13471ae7a39a179bd97dec1eb8710646887f6fc0e787d302ef28f2"
+    },
+    {
+      "path": "projects/explorations/iris/cad/Deck_datums_full_size.svg",
+      "bytes": 819,
+      "sha256": "d7c810090105db4625df5334478a280ee11de5ca2915b61217ddd86829ec27c0"
+    },
+    {
+      "path": "projects/explorations/iris/cad/Fin_wings_full_size.svg",
+      "bytes": 1926,
+      "sha256": "633e39ffb17372b01ec22e3b5699142f66ab0271b5f665e41414dfe71cb5bdbb"
+    },
+    {
+      "path": "projects/explorations/iris/cad/make_plates.py",
+      "bytes": 11059,
+      "sha256": "757467e3a8c91936b9725643a36afe24a2648e938475bf40efe47f7487c180cb"
+    },
+    {
+      "path": "projects/explorations/iris/README.md",
+      "bytes": 871,
+      "sha256": "df72dce531b9ce01155b9e6a23e6360dead67afe3b315582fa81b165f7689885"
     },
     {
       "path": "homework/hw2/velxio/Firmware/HW2-1A.hex",
@@ -783,23 +923,23 @@
     },
     {
       "path": "web/.env.example",
-      "bytes": 363,
-      "sha256": "72a5634d1e8b66758287532d378ec2ef30e2cc0975dc609705c53f225bd4d992"
+      "bytes": 934,
+      "sha256": "ad58104d66becd595e04020350be48d2a288a9d2ad18708374c1f94cadfb88ba"
     },
     {
       "path": "web/.gitignore",
-      "bytes": 89,
-      "sha256": "94c1ef0c0e01408c3fa20107232f2e13e7ddfd46b872982ba8aab87f9b3189c9"
+      "bytes": 135,
+      "sha256": "d63044faf37800dfc703a78641d40314681eaef358dfd4cce8616ed4c8c172a3"
     },
     {
       "path": "web/LOCAL-VERIFICATION.json",
-      "bytes": 958,
-      "sha256": "a92852108cbf1d03c724208e801de8d0cda982d17f4a5653318da7d5ae55ef93"
+      "bytes": 2259,
+      "sha256": "f6e4b6e77b3d9dc52d10af055cabc80899add4f231f6b1a50b96c9726753b5e3"
     },
     {
       "path": "web/README.md",
-      "bytes": 7262,
-      "sha256": "2a0d584a80c79be661c6b80b2607937993966e1cbcb8c9efa65cf6a5d9d6012d"
+      "bytes": 9958,
+      "sha256": "dff011e702a959efae58067e1f42fa367648b185dbdbab65390079cc73e66014"
     },
     {
       "path": "web/VELXIO-LICENSE.txt",
@@ -833,13 +973,18 @@
     },
     {
       "path": "web/app/portal.html",
-      "bytes": 21634,
-      "sha256": "e5dc32400dd6b1a35914989d3b9f748f125ac09a8d2ee23ac491e7b0388cc681"
+      "bytes": 21930,
+      "sha256": "d8acea3473a439fe5a8f9e1799edaeb1bf230d34043c451eca5ac76ff86606af"
+    },
+    {
+      "path": "web/package-lock.json",
+      "bytes": 12946,
+      "sha256": "3fb35a23b0e45c2e8c455d891e76393249b36d2481378def3d373681b4bcc920"
     },
     {
       "path": "web/package.json",
-      "bytes": 397,
-      "sha256": "78ff9a5d1bb1dd795644a45ec35e184ff9cc2ca5273b006835a099d4bae10864"
+      "bytes": 656,
+      "sha256": "339418bca377d49118ed82ac02120fc08bb4edd822bb8abf49c74a3a3b36025c"
     },
     {
       "path": "web/patches/upstream-local-rgb.patch",
@@ -848,8 +993,8 @@
     },
     {
       "path": "web/scripts/build-velxio.mjs",
-      "bytes": 4815,
-      "sha256": "bed8bc20d95a2d07efec43e555ac15a20eaafceee7ee39ea86cb46445ae330b6"
+      "bytes": 5245,
+      "sha256": "ee92adaa6c4b9c40f8602463d84965a4a10fc6368c8c5d189a5c9314e57ad3ba"
     },
     {
       "path": "web/scripts/hash-password.mjs",
@@ -858,18 +1003,33 @@
     },
     {
       "path": "web/scripts/prepare-data.mjs",
-      "bytes": 5915,
-      "sha256": "95389fd9aa219cb024babb9aa8d76e6da32cdc82a80e8b011d21c34bac3df5b2"
+      "bytes": 8999,
+      "sha256": "3337aba4720e3f619aac6eb0dad2e36435ea93cfe326efed74cd6973c6518d09"
+    },
+    {
+      "path": "web/scripts/prepare-public-manifest.mjs",
+      "bytes": 2363,
+      "sha256": "2a3b05ce3f467047e8ec97b0bdc08957e7f63089d65d514fbfbe3b248946cbef"
     },
     {
       "path": "web/scripts/preview-local.mjs",
-      "bytes": 1161,
-      "sha256": "f247b06d5b14360341e1aa42a019a6de689d16c1db78d4a5ea86c3898e5e4f64"
+      "bytes": 1220,
+      "sha256": "fa714d37392c6f350e4422644af6d1526d2bb7dfc80e3b02f3ce9377aa5a203c"
+    },
+    {
+      "path": "web/scripts/velxio-runtime-transform.mjs",
+      "bytes": 2643,
+      "sha256": "84be72349ad99be7103439fadb6c656f52c27eecdee7d2a21983a89301c76db7"
     },
     {
       "path": "web/server/app.mjs",
-      "bytes": 13984,
-      "sha256": "25366fc45f2b43748a68c95760bdb6e1fa5caf5c233ef1d44d6a0cce69d2f7bf"
+      "bytes": 15758,
+      "sha256": "b7ccb2281ca6ebae38eaba9a2e5b761db383301e5db5bd2984b9ce7158297cbf"
+    },
+    {
+      "path": "web/server/blob-storage.mjs",
+      "bytes": 4970,
+      "sha256": "4fa9ced29a2b4d2259e08251b53592490a72513cbab42ef67e8731810e4c0610"
     },
     {
       "path": "web/server/local.mjs",
@@ -878,8 +1038,18 @@
     },
     {
       "path": "web/test/access.test.mjs",
-      "bytes": 7376,
-      "sha256": "dbb2673b69f2c08e42bbfcc42b016bbdde99a65b69dbb9a165c486552372d76a"
+      "bytes": 9550,
+      "sha256": "ea017f3aceb276c385dda9aa26851d45cfe27f8dc99703a3d7266758a6d1c0bd"
+    },
+    {
+      "path": "web/test/blob-storage.test.mjs",
+      "bytes": 10842,
+      "sha256": "f0caedc29cb29de1e9e740598052fe938127facf9528136a6b420d134d5cec23"
+    },
+    {
+      "path": "web/test/worker.test.mjs",
+      "bytes": 9649,
+      "sha256": "46cb46371cfde504110b9eacec58e1ed3b8c009d65089508b0dd91b8e084cc18"
     },
     {
       "path": "web/vercel.json",
@@ -887,9 +1057,24 @@
       "sha256": "29965ac4bbdbe96ba06f8bcb5554fbcdecdd24f2f0f64429aa01212b85c92ae8"
     },
     {
+      "path": "web/worker/index.mjs",
+      "bytes": 13698,
+      "sha256": "00390ecb04718bff058ecb71bb3bf1506d12c7c5cc1550ce5a748e0866d37ab4"
+    },
+    {
+      "path": "web/worker/prepare-assets.mjs",
+      "bytes": 14004,
+      "sha256": "9607bd4c24095a25205d1bef0c95b5542acc778873a77c9b1b4b85a78d3dab06"
+    },
+    {
+      "path": "web/wrangler.jsonc",
+      "bytes": 422,
+      "sha256": "997f857d59b12d8446381fbb90d6c95a70c414d418c1f8b96bfd91610afe938e"
+    },
+    {
       "path": "web/PUBLIC-SOURCE-MANIFEST.json",
-      "bytes": 3857,
-      "sha256": "f0bd656b93f483034de54fb8f1856f5a4d335ff8e6b7df133e89e6fa8ecae81a"
+      "bytes": 5407,
+      "sha256": "892961ec0791b788a9a5c83b66f8b2d7f04e7122329a41552aa99c1bc7c65df5"
     }
   ]
 }

@@ -143,6 +143,10 @@
       if (/video.?still|extracted|frame/.test(k)) return 'Video still';
       if (/cad|render/.test(k)) return 'Digital CAD view';
       if (/real|physical|recording/.test(k)) return /photo|image/.test(k) ? 'Physical photograph' : 'Physical recording';
+      if (/editorial_review_draft/.test(k)) return 'English review draft';
+      if (/archived_exploratory/.test(k)) return 'Archived exploratory source';
+      if (/technical_document/.test(k)) return 'Technical document';
+      if (/private_archive/.test(k)) return 'Complete private archive';
       if (/source|code|sketch/.test(k)) return 'Selected source';
       if (/\.mov(?:\?|$)|\.mp4(?:\?|$)|\.webm(?:\?|$)/i.test(media.url || '')) return 'Video file';
       if (/\.png(?:\?|$)|\.jpe?g(?:\?|$)|\.gif(?:\?|$)|\.webp(?:\?|$)/i.test(media.url || '')) return 'Image file';

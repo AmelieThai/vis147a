@@ -8,7 +8,15 @@
     "test": "node --test test/*.test.mjs",
     "build": "node scripts/build-velxio.mjs",
     "prepare:data": "node scripts/prepare-data.mjs",
+    "prepare:worker": "node worker/prepare-assets.mjs",
+    "prepare:public": "node scripts/prepare-public-manifest.mjs",
+    "worker:dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
     "hash:password": "node scripts/hash-password.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
 }

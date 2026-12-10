@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-10T03:42:55.339Z",
+  "checkedAt": "2026-12-10T04:20:08.198Z",
   "build": "PASS actual production Velxio bundle",
-  "serverTests": 13,
+  "serverTests": 16,
   "domContractChecksReported": 15,
   "protectedRouteChecks": [
     {
@@ -30,11 +30,47 @@
     }
   ],
   "exactUnoFirmwaresVerified": 11,
-  "oneBoardReferencesBlocked": 2,
   "unauthenticatedWasmStatus": 401,
-  "privateCatalogAssignments": 7,
-  "privateCatalogProjects": 14,
-  "integratedBrowserRunObserved": false,
+  "privateCatalogAssignments": 14,
+  "privateCatalogProjects": 15,
+  "integratedBrowserRunObserved": true,
   "productionDeployment": false,
-  "credentialsIncluded": false
+  "credentialsIncluded": false,
+  "blobAdapterTests": 15,
+  "workerTests": 18,
+  "totalTests": 49,
+  "integratedBrowserRun": {
+    "project": "HW2-1A",
+    "status": "PASS observed in actual integrated browser",
+    "compile": "Exact-source precompiled Uno firmware",
+    "ui": "Stop enabled; red LED lit, green LED unlit; live Uno editor"
+  },
+  "extensionlessNgspiceAsset": {
+    "status": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "bytes": 343,
+    "exactSourceBytes": true,
+    "unknownExtensionlessStatus": 404,
+    "unauthenticatedStatus": 401
+  },
+  "ngspiceInitializationFailurePaths": {
+    "clientTimeoutTerminatesWorker": true,
+    "workerTimeoutRejects": true,
+    "onAbortRejects": true,
+    "bindErrorRejects": true
+  },
+  "workerLocalRuntime": {
+    "cli": "4.59.3",
+    "runtimeCompatibilityFallback": "2026-01-16",
+    "bundleBytes": 16479,
+    "syntheticGETandHEADRanges": "PASS full, closed and suffix with exact Content-Length and Content-Range",
+    "directUnauthenticatedManifestAndAssetsStatus": 401,
+    "fixedLengthStreamVerified": true
+  },
+  "workerStagingReport": "Generated separately under ignored private asset output; not included in public source.",
+  "physicalReferenceProjects": 4,
+  "catalogFileLinksVerified": 319,
+  "exploratorySections": 5,
+  "reviewDraftFiles": 14,
+  "masterPagesVerifiedByDocumentAgents": 55
 }

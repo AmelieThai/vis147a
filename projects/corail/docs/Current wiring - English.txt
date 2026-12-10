@@ -40,24 +40,24 @@ The WROVER camera is physically disconnected and its microSD card removed for th
 LED CHAIN
 C01 -> C02 -> C03 -> C04 -> C05 -> C06 -> C07 -> C08 -> C09 -> C10 -> C11 -> C12 -> C13 -> C14 -> C15 -> C16.
 Each block has three pixels. DOUT of each block goes to DIN of the next. C16 DOUT is unused. +5V and GND are shared power rails, not serial signals.
-For coral Cnn (1–16), zero-based software pixel indices are 3*(nn-1) through 3*nn-1; physical LED numbers from DIN are 3*nn-2 through 3*nn. Total: indices0–47 / LEDs1–48.
+For coral Cnn (1–16), zero-based software pixel indices are 3*(nn-1) through 3*nn-1; physical LED numbers from DIN are 3*nn-2 through 3*nn. Total: indices 0–47 / LEDs 1–48.
 
 CURRENT BEHAVIOR
 Ten AI corals: C01,C03,C05,C07,C08,C10,C12,C13,C14,C16.
 No recognized hand -> multicolor; PALM -> blue; FIST -> red. A new blue/red state receives one 500 ms intensity accent; repeated frames do not restart it.
 C02 pot/GPIO34 -> C04 light intensity, black to orange.
-C09 pot/GPIO35 -> piezo pitch150–2000Hz; ADC0–100 is silent.
+C09 pot/GPIO35 -> piezo pitch 150–2000 Hz; ADC 0–100 is silent.
 C15 pot/GPIO36 -> C15 HSV color.
 C06 LDR/GPIO39 -> C06 blue/amber/white bands and the existing N calculation.
-HC-SR04 -> software servo targets135/45 degrees below40cm and90/90 above60cm; between40–60cm retain state. Missing echo grace500ms. C11 is green far/pink near. Physical angles are not calibrated measurements.
+HC-SR04 -> software servo targets 135/45 degrees below 40 cm and 90/90 above 60 cm; between 40–60 cm retain state. Missing echo grace 500 ms. C11 is green far/pink near. Physical angles are not calibrated measurements.
 
 OPERATING MODES
 After reset: REPOS (idle), LED/motor/sound outputs off.
-After startup and BOOT release: short presses cycle REPOS -> DEMO LED -> INTERACTIF -> REPOS. Long press approximately1.2s returns to REPOS.
-DEMO LED animates48pixels with motors and sound off.
+After startup and BOOT release: short presses cycle REPOS -> DEMO LED -> INTERACTIF -> REPOS. Long press approximately 1.2 s returns to REPOS.
+DEMO LED animates 48 pixels with motors and sound off.
 INTERACTIF uses the camera and local inputs and arms the servos and piezo. OLED NORMAL shows mode/distance/AI/N; OLED POTS shows raw inputs.
-Current global LED limit:255/255. Stability at255 was confirmed in DEMO only. The earlier overall response/no-heating confirmation was at20/255; no new prolonged combined-load thermal test at255 is claimed.
+Current global LED limit: 255/255. Stability at 255 was confirmed in DEMO only. The earlier overall response/no-heating confirmation was at 20/255; no new prolonged combined-load thermal test at 255 is claimed.
 
 EVIDENCE LIMITS
-The physical palm/fist/neutral sequence was confirmed in the recorded December2 test. Three original photographs and a49second video are preserved. The older note that final media remained pending is superseded by the later media and archived documentation receipt.
+The physical palm/fist/neutral sequence was confirmed in the recorded December 2 test. Three original photographs and a49-second video are preserved. The older note that final media remained pending is superseded by the later media and archived documentation receipt.
 Extended combined load, calibrated servo angles, final mechanical loading and endurance remain unverified. This document does not establish critique attendance or separate pitch/self-evaluation submission.

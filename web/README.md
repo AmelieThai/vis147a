@@ -2,7 +2,7 @@
 
 A separate English technical dossier for Thamagicube. It does not replace or modify the historical website. The only application route is `/vis147a`, with its own protected subroutes.
 
-The interface uses a title/revision block, ruled project and evidence tables, and a large same-origin Velxio editor. It distinguishes real recordings, extracted stills, actual UI captures, explicit sensor proxies and physical-only reference diagrams. No new personal reflection is supplied.
+The interface uses a title/revision block, ruled project and evidence tables, and a large same-origin Velxio editor. It distinguishes real recordings, extracted stills, actual UI captures, explicit sensor proxies, physical-only reference diagrams and proposed English review drafts.
 
 ## Access boundary
 
@@ -34,7 +34,9 @@ Install the frontend dependencies in that upstream checkout, set `VELXIO_SOURCE_
 node scripts/build-velxio.mjs
 ```
 
-The script builds actual Velxio frontend code into the ignored `vendor/velxio-dist`. It applies the integration at build time: route basename, protected same-origin assets, official VLX import and official prebuilt-firmware seam. It does not modify the upstream checkout. The local RGB normalization patch is preserved under `patches/`; apply it to the pinned upstream source to reproduce the observed colour fix. Local `storm-within` and `hw-rendus` development directories are removed from the built runtime so private projects are loaded only through the protected file route.
+The script checks the pinned commit and builds actual Velxio frontend code into the ignored `vendor/velxio-dist`. It applies the integration at build time: route basename, protected same-origin assets, official VLX import and official prebuilt-firmware seam. It does not modify the upstream checkout. The local RGB normalization patch is preserved under `patches/`; apply it to the pinned upstream source to reproduce the observed colour fix. Local `storm-within` and `hw-rendus` development directories are removed from the built runtime so private projects are loaded only through the protected file route.
+
+Both runtimes resolve actual simulator files before falling back to the editor shell, and only the simulator root and `/editor` use that fallback. The extensionless ngspice `spinit` must remain its real initialization script. `scripts/velxio-runtime-transform.mjs` bounds WASM initialization to 30 seconds, reports aborts and invalid HTML responses, bounds asset fetches, and terminates an unresponsive initialization worker after 45 seconds. These changes are applied to the bundled program without rewriting upstream source.
 
 Corresponding integration source is this repository, the pinned upstream source and `patches/upstream-local-rgb.patch`. Preserve this source offer and the upstream license when redistributing the modified runtime. Coursework content is separate from the simulator program.
 
@@ -42,7 +44,7 @@ The browser iframe uses `/vis147a/simulator/`, not an external/local-development
 
 ## Supported execution
 
-The prepared catalog contains 14 projects: ten homework simulations, two homework physical references, the cloud's Uno simulation and the cloud's Uno/C3 physical reference. Eleven exact-source Uno firmware files are available. When filenames, contents and board match a prepared fingerprint, the server returns the existing integrity-checked HEX. Editing the sketch does not silently reuse a stale binary.
+The generated catalog distinguishes supported homework and cloud simulations from physical wiring references. When filenames, contents and board match a prepared fingerprint, the server returns the existing integrity-checked HEX. Editing the sketch does not silently reuse a stale binary. Exact counts belong to the prepared private catalog and verification report.
 
 An edited sketch needs a separate compilation service configured in `VELXIO_BACKEND_URL`; the browser calls only the protected same-origin proxy. Optional backend credentials remain server environment values. Only Uno browser compilation is forwarded. Without a backend, edited-source compilation returns an explicit limitation. C3/S3/QEMU, I2S acoustics and hardware uploads are not supported. Physical-reference projects return a Do not Run error instead of an Uno substitute.
 
@@ -57,12 +59,20 @@ node --test test/*.test.mjs
 node server/local.mjs
 ```
 
-The listener binds only to `127.0.0.1:8787` by default. Open `/vis147a`, sign in, select a project, and explicitly open the editor. Select Run only for a supported Uno simulation. Tests exercise authentication of all asset classes, same-origin POSTs, cookie integrity, traversal, firmware/source integrity, reference/unsupported-board rejection and upload-route denial. DOM contract checks were also performed on the interface. A full integrated browser Run has not yet been observed for this new build; do not confuse API/build checks with that observation.
+The listener binds only to `127.0.0.1:8787` by default. Open `/vis147a`, sign in, select a project, and explicitly open the editor. Select Run only for a supported Uno simulation. Tests exercise authentication of all asset classes, same-origin POSTs, cookie integrity, traversal, firmware/source integrity, reference/unsupported-board rejection and upload-route denial. DOM contract checks were also performed on the interface. An actual integrated browser Run of HW2-1A was observed: exact-source firmware succeeded, Stop became available and the live editor showed the Uno with a lit red LED and unlit green LED. Other project runs remain separate checks.
 
 ## Deployment status and limits
 
-**Not deployed. No production source or route has been edited.** The historical production application is maintained separately. Its source must be accessed through an authorized session and reviewed before an additive route is prepared. An older static-export repository is not established as production source.
+**Production publication is a separate action.** The prepared Cloudflare target is the independent hostname `vis147a.thamagicube.com`, serving the authenticated application under `/vis147a`. This does not require editing or replacing the historical `thamagicube.com` application. The public Git repository supplies source, not the private dossier or built private deployment assets.
 
-`api/entry.mjs` and `vercel.json` prepare an isolated serverless entry. Any production integration must add only an authenticated `/vis147a` route/rewrite after reviewing the real production source. The generated simulator runtime and private dossier cannot be fetched from the public Git repository. A production deployment needs an explicitly supplied private artifact or private object-storage adapter; a local filesystem path does not exist on a Vercel function. Large video delivery and function bundle limits must be addressed before deployment. Do not place private assets in a Vercel `public/` directory or use unauthenticated blob URLs.
+`wrangler.jsonc` configures an Assets binding with `run_worker_first: true` on every path and disables automatic HTML and missing-file handling. Authentication runs before every `ASSETS.fetch`, including requests aimed at internal chunk URLs. The Worker never forwards arbitrary paths to Assets. These settings follow Cloudflare's [binding and authentication routing documentation](https://developers.cloudflare.com/workers/static-assets/binding/) and [HTML handling documentation](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/).
 
-The private runtime includes Monaco/WASM assets and is roughly 98 MiB; exact build size is recorded by local QA. Vercel packaging, resource limits, route preservation and the deployed asset authorization boundary still need a deployment-specific review and test. No password prompt in client JavaScript, hidden URL, `noindex` flag or public Git repository supplies privacy by itself.
+After the dossier files and runtime catalog are frozen, set the two private input paths and run `npm run prepare:worker`. Optionally set `VIS147A_PRIVATE_ZIP` to include an existing private archive. The preparation script copies data only into ignored `.private-worker-assets`, replaces absolute firmware paths with safe relative keys, verifies firmware checksums, and splits files into deduplicated chunks of at most 8 MiB. Its manifest and staging report are private and must never be committed. It rejects symlinks and files that change during preparation.
+
+The Worker streams chunk bodies incrementally, supports single closed, open-ended and suffix byte ranges, and returns accurate `HEAD` metadata without reading file chunks. Cloudflare's `FixedLengthStream` preserves the actual response length as required by its [Response API](https://developers.cloudflare.com/workers/runtime-apis/response/). Range completion or client cancellation stops remaining reads. All application responses use private no-store headers rather than the underlying Assets cache headers. Chunking keeps every uploaded asset below Cloudflare's [25 MiB individual file limit](https://developers.cloudflare.com/workers/platform/limits/); preparation conservatively enforces the free-plan 20,000 asset limit.
+
+The Worker requires `VIS147A_ACCESS_PASSWORD` (a generated password of at least 24 characters) and `VIS147A_SESSION_SECRET` (an independent random value of at least 32 characters) as Worker secrets. Missing secrets fail closed. Never put them in Wrangler `vars`, a public `.env`, shell command arguments, or the source manifest. Wrangler 4.59.3 is the locally validated CLI. `npm run worker:dry-run` checks the Worker bundle without deployment. Publication, secret provisioning, DNS and deployed authentication/range checks remain separate operator actions. This path uses the existing Worker/Assets account and does not require an R2, Blob or new API token.
+
+The legacy `api/entry.mjs`, `vercel.json` and optional private Blob adapter remain available for Node/serverless compatibility. Cloudflare Worker delivery has no dependency on those adapters or a compilation backend.
+
+Run `npm run prepare:public` after source edits to refresh the explicit source allowlist. It includes the pinned upstream source reference, license, RGB patch, runtime transform, lockfile, Worker and tests. Built assets, private metadata, environment files, credentials and local Wrangler state are excluded.
