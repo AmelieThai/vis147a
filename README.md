@@ -4,6 +4,8 @@ Amélie Thai · Electronic Technologies for Art · Fall 2026
 
 Public source repository for Arduino exercises, **The Storm Within** wearable cloud, **CORAIL**, five exploratory project studies, and the private VIS147A web portal. New technical overviews are in English. The visual documentation uses Thamagicube’s navy / electric-blue / Space Mono art direction with engineering tables and wiring references.
 
+Read the password-protected [course portfolio](https://vis147a.thamagicube.com/vis147a): assignments appear as readable articles with photographs, recordings, complete written responses and project-file downloads. Velxio opens only when requested.
+
 ## Projects
 
 | Directory | Contents |

@@ -11,7 +11,7 @@ const names=[
  'package.json','package-lock.json','vercel.json','wrangler.jsonc','api/entry.mjs',
  'app/portal.html','app/portal.css','app/fonts/OFL.txt','app/fonts/SpaceMono-Bold.ttf','app/fonts/SpaceMono-Regular.ttf',
  'patches/upstream-local-rgb.patch','scripts/build-velxio.mjs','scripts/hash-password.mjs',
- 'scripts/prepare-data.mjs','scripts/prepare-public-manifest.mjs','scripts/preview-local.mjs','scripts/velxio-runtime-transform.mjs',
+ 'scripts/prepare-data.mjs','scripts/prepare-reading-content.mjs','scripts/prepare-public-manifest.mjs','scripts/preview-local.mjs','scripts/velxio-runtime-transform.mjs',
  'server/app.mjs','server/blob-storage.mjs','server/local.mjs',
  'test/access.test.mjs','test/blob-storage.test.mjs','test/worker.test.mjs','worker/index.mjs','worker/prepare-assets.mjs',
 ];

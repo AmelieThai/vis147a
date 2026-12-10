@@ -2,7 +2,7 @@
 
 A separate English technical dossier for Thamagicube. It does not replace or modify the historical website. The only application route is `/vis147a`, with its own protected subroutes.
 
-The interface uses a title/revision block, ruled project and evidence tables, and a large same-origin Velxio editor. It distinguishes real recordings, extracted stills, actual UI captures, explicit sensor proxies, physical-only reference diagrams and proposed English review drafts.
+The interface opens as a reading portfolio: actual English assignment text, large photographs and recordings, original documents, and grouped code and fabrication downloads. The default view is the portfolio overview. Space Mono headings and an 18px sans-serif body support reading on desktop and compact screens. The same-origin Velxio simulator is a secondary tool, collapsed until explicitly opened. Captions distinguish physical records, CAD studies, simulations and proposed English review drafts.
 
 ## Access boundary
 
@@ -21,6 +21,8 @@ node scripts/prepare-data.mjs
 ```
 
 with both variables set. This writes a private catalog and a firmware index. It does not copy media into the public source project. Do not commit dossier files, Canvas receipts/briefs, course archives, contacts, image metadata, credentials or this generated catalog. `.gitignore` excludes caches, built runtime, local environment files and private-data directories. The public repository should contain the integration source and selected cleaned technical projects only.
+
+`scripts/prepare-reading-content.mjs` reads the private English index, technical guides, existing PDFs and Markdown drafts into that private catalog. The public app contains rendering logic only; personal-response text is never embedded in public source. It reconstructs a strict DOM allowlist before displaying document HTML. Source support and provenance are collapsed, while the actual submission text and media remain visible. `VIS147A_READER_CONTENT_ROOT` optionally points to a private directory containing source-checked `homework-reader-notes.json` and `exploratory-reader-content.json`; the dossier remains the fallback source. PDF extraction uses `pdftotext` from PATH, `VIS147A_PDFTOTEXT`, or the installed Codex runtime when available.
 
 ## Velxio integration
 

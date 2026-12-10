@@ -1,11 +1,11 @@
 {
-  "preparedAt": "2026-12-10T04:20:08.282Z",
+  "preparedAt": "2026-12-10T04:57:00.918Z",
   "purpose": "Explicit public integration source allowlist only; no private dossier assets, catalog or credentials.",
   "files": [
     {
       "path": ".env.example",
-      "bytes": 934,
-      "sha256": "ad58104d66becd595e04020350be48d2a288a9d2ad18708374c1f94cadfb88ba"
+      "bytes": 1220,
+      "sha256": "6af3bb5b48920ab1786ff235ebf9582685831d3eb116131b4e558358988e25e5"
     },
     {
       "path": ".gitignore",
@@ -14,13 +14,13 @@
     },
     {
       "path": "LOCAL-VERIFICATION.json",
-      "bytes": 2259,
-      "sha256": "f6e4b6e77b3d9dc52d10af055cabc80899add4f231f6b1a50b96c9726753b5e3"
+      "bytes": 3066,
+      "sha256": "cf2cf7e128adb689fd7665fbe02e201d04a9cc0d0af1d5eda5e40e557f0fb686"
     },
     {
       "path": "README.md",
-      "bytes": 9958,
-      "sha256": "dff011e702a959efae58067e1f42fa367648b185dbdbab65390079cc73e66014"
+      "bytes": 10927,
+      "sha256": "cb0ba43cb99da4766ad3b466caf76d6e434c012f7ae04aacfca46f9bb38affb6"
     },
     {
       "path": "VELXIO-LICENSE.txt",
@@ -49,13 +49,13 @@
     },
     {
       "path": "app/portal.css",
-      "bytes": 17582,
-      "sha256": "374dd80a603d2e8e407cae135a6ee853b1e46248ecd69528d6653979a8b1917c"
+      "bytes": 23519,
+      "sha256": "06becff972794dd8122b2995272d01df00d6559f1680daedaa302f57f9d19ed4"
     },
     {
       "path": "app/portal.html",
-      "bytes": 21930,
-      "sha256": "d8acea3473a439fe5a8f9e1799edaeb1bf230d34043c451eca5ac76ff86606af"
+      "bytes": 21604,
+      "sha256": "997603b031758a9e34a8da04e193ee514fddcf4746684485c2b091743da40a5b"
     },
     {
       "path": "package-lock.json",
@@ -84,13 +84,18 @@
     },
     {
       "path": "scripts/prepare-data.mjs",
-      "bytes": 8999,
-      "sha256": "3337aba4720e3f619aac6eb0dad2e36435ea93cfe326efed74cd6973c6518d09"
+      "bytes": 10619,
+      "sha256": "dbb092d4c7dac5d2ad11396edef6019ec69d341fb28c9ef07a1cb35c4518dd99"
     },
     {
       "path": "scripts/prepare-public-manifest.mjs",
-      "bytes": 2363,
-      "sha256": "2a3b05ce3f467047e8ec97b0bdc08957e7f63089d65d514fbfbe3b248946cbef"
+      "bytes": 2401,
+      "sha256": "9276e4863695b4614881386ee483d11af710e1b1b811114944f077573b5744f0"
+    },
+    {
+      "path": "scripts/prepare-reading-content.mjs",
+      "bytes": 22054,
+      "sha256": "cf762924323c32fa5e2d9aa68f2c7e61956facfc8cb0149d5f5c8ff4d9401eed"
     },
     {
       "path": "scripts/preview-local.mjs",

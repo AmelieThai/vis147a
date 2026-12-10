@@ -1,8 +1,7 @@
 {
-  "checkedAt": "2026-12-10T04:20:08.198Z",
+  "checkedAt": "2026-12-10T04:57:00.808Z",
   "build": "PASS actual production Velxio bundle",
   "serverTests": 16,
-  "domContractChecksReported": 15,
   "protectedRouteChecks": [
     {
       "path": "/vis147a",
@@ -31,7 +30,7 @@
   ],
   "exactUnoFirmwaresVerified": 11,
   "unauthenticatedWasmStatus": 401,
-  "privateCatalogAssignments": 14,
+  "privateCatalogAssignments": 15,
   "privateCatalogProjects": 15,
   "integratedBrowserRunObserved": true,
   "productionDeployment": false,
@@ -69,8 +68,25 @@
   },
   "workerStagingReport": "Generated separately under ignored private asset output; not included in public source.",
   "physicalReferenceProjects": 4,
-  "catalogFileLinksVerified": 319,
+  "catalogFileLinksVerified": 1181,
   "exploratorySections": 5,
   "reviewDraftFiles": 14,
-  "masterPagesVerifiedByDocumentAgents": 55
+  "masterPagesVerifiedByDocumentAgents": 55,
+  "reader": {
+    "defaultView": "overview",
+    "sections": 15,
+    "bodyFontPixels": 18,
+    "lineHeight": 1.65,
+    "homeIntroParagraphs": 2,
+    "homeProjectFigures": 2,
+    "personalDraftArticles": 5,
+    "privateResponseParagraphsCheckedAgainstPublicSource": 28,
+    "privateParagraphLeaks": 0,
+    "strictDomAllowlistVerified": true,
+    "metadataCollapsed": true,
+    "simulatorCollapsedAndUnloadedByDefault": true,
+    "actualBrowserReview": "PASS home, HW2, Midterm, physical drone photograph, full personal drafts and assistant feedback",
+    "actualBrowserCircuitRun": "PASS explicit Open simulator, HW2-1A exact-source compile, enabled Stop, Stop and close observed"
+  },
+  "productionNote": "Prior private runtime was deployed and browser-tested; the approved reader snapshot awaits a separate final deployment/HTTPS report."
 }

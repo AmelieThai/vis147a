@@ -5,187 +5,134 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#0D1B2A">
-  <title>VIS147A — Private workspace | thamagicube</title>
+  <title>VIS147A — Amelie Thai | Private portfolio</title>
   <link rel="stylesheet" href="/vis147a/ui/portal.css">
 </head>
 <body>
-  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <a class="skip-link" href="#reading-main">Skip to the submission</a>
   <header class="site-header">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>thamagicube<span class="brand-divider">/</span><strong>VIS147A</strong></span></div>
-    <div class="session-tools"><span class="private-label"><span aria-hidden="true">●</span> Private workspace</span><form method="post" action="/vis147a/logout"><button class="text-button" type="submit">Sign out <span aria-hidden="true">↗</span></button></form></div>
+    <a class="brand" href="/vis147a"><span class="brand-mark" aria-hidden="true"></span><span>thamagicube <span class="brand-divider">/</span> <strong>VIS147A</strong></span></a>
+    <div class="session-tools"><span class="private-label">Private portfolio</span><form method="post" action="/vis147a/logout"><button class="text-button" type="submit">Sign out</button></form></div>
   </header>
-
-  <main class="portal-shell" id="workspace">
-    <aside class="library" aria-label="Assignment and project library">
-      <div class="library-intro"><p class="eyebrow">VIS147A / DOCUMENT REGISTER</p><h1>Technical<br>dossier.</h1><p class="library-description">Selected circuits, source files and recorded evidence. Amelie Thai, Fall 2026.</p></div>
-      <label class="search-label" for="project-search">Find an assignment or project</label>
-      <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search the library" autocomplete="off"></div>
-      <div class="library-filter"><label for="project-kind">Show</label><select id="project-kind"><option value="all">All projects</option><option value="simulation">Simulations</option><option value="reference">Physical references</option></select><span id="library-count" class="count">—</span></div>
-      <nav id="assignment-list" class="assignment-list" aria-label="Assignments"><p class="empty-note">Loading the private library…</p></nav>
-      <div class="library-footer"><span class="tiny-label">READING THE EVIDENCE</span><p>Recordings document physical work. Simulations explore code. Editor screenshots document a saved view.</p><p class="hardware-note">No physical hardware control.</p></div>
+  <div class="portal-shell">
+    <aside class="library" aria-label="Portfolio contents">
+      <div class="library-intro"><p class="eyebrow">AMELIE THAI / FALL 2026</p><h2>Portfolio contents</h2><p class="library-description">Submissions, project documentation and studies.</p></div>
+      <nav id="assignment-list" class="assignment-list" aria-label="Read the portfolio"><p class="empty-note">Loading the portfolio…</p></nav>
     </aside>
-
-    <div class="main-column">
-      <dl class="title-block" aria-label="Document title block"><div><dt>DOCUMENT SET</dt><dd>VIS147A</dd></div><div><dt>AUTHOR</dt><dd>Amelie Thai</dd></div><div><dt>INTERFACE REV.</dt><dd>R01</dd></div><div><dt>ACCESS</dt><dd>Private</dd></div></dl>
-      <section class="selection-heading" aria-labelledby="selection-title">
-        <div><p class="eyebrow" id="selection-kicker">VIS147A / PROJECT LIBRARY</p><h2 id="selection-title">Open a project.</h2><p class="selection-description" id="selection-description">Choose an assignment to review its files, or choose a Velxio project to inspect the circuit and code.</p></div>
-        <div class="selection-tags" id="selection-tags"></div>
+    <main class="main-column" id="reading-main" tabindex="-1">
+      <header class="reading-header"><p class="eyebrow" id="selection-kicker">PORTFOLIO / OVERVIEW</p><h1 id="selection-title">VIS147A portfolio</h1><p class="selection-description" id="selection-description">Read the work, view its documentation and open the original submission files.</p></header>
+      <div id="load-error" class="error" role="alert" hidden><h2>The portfolio could not be loaded.</h2><p id="load-error-detail"></p><button class="small-button" id="retry-load" type="button">Try again</button> <a href="/vis147a/login">Sign in</a></div>
+      <div class="document-actions" id="document-actions"></div>
+      <article class="reading-article" id="reading-article" aria-label="Selected submission"></article>
+      <section class="article-media" id="article-media" hidden><h2>Recorded work</h2><div id="media-gallery" class="media-gallery"></div></section>
+      <section class="file-group" id="submission-files" hidden><p class="eyebrow">ORIGINAL FILES</p><h2>Submission files and project sources</h2><p>Open the documents, code and fabrication files associated with this work.</p><div id="file-groups"></div></section>
+      <section class="simulator-section" id="simulator-section" hidden>
+        <p class="eyebrow">OPTIONAL / INTERACTIVE CIRCUITS</p><h2>Explore the circuit</h2><p>The project documentation remains above. Open a circuit separately to inspect its wiring and code.</p>
+        <button type="button" class="primary-button simulator-toggle" id="simulator-toggle" aria-expanded="false" aria-controls="simulator-panel">Open circuit simulator</button>
+        <div class="simulator-panel" id="simulator-panel" hidden><p id="runtime-note" class="reading-status"></p><div id="project-picker" class="project-picker"></div><button type="button" id="close-editor" class="small-button" hidden>Close the open circuit</button><div class="editor-shell" id="editor-shell" hidden><iframe id="velxio-frame" title="Integrated Velxio circuit simulator" allow="fullscreen" allowfullscreen></iframe></div></div>
       </section>
-
-      <section class="runtime-strip" aria-label="Runtime availability">
-        <div class="runtime-indicator"><span class="status-dot pending" id="runtime-dot" aria-hidden="true"></span><span id="runtime-label">Checking simulator availability</span></div><span class="compile-state" id="compile-label">Compilation status pending</span>
-      </section>
-      <p class="runtime-note" id="runtime-note">The simulator and compiler are separate services. Their current availability is checked when the library loads.</p>
-      <div class="message error" id="load-error" role="alert" hidden><strong>The library could not be loaded.</strong><p id="load-error-detail">Refresh the page or sign in again.</p><div class="inline-actions"><button class="small-button" id="retry-load" type="button">Try again</button><a href="/vis147a/login">Sign in</a></div></div>
-
-      <section class="project-panel" aria-labelledby="editor-heading">
-        <div class="panel-topline"><div><span class="tiny-label">INTEGRATED VELXIO</span><h3 id="editor-heading">Circuit workspace</h3></div><div class="editor-actions"><button class="small-button" id="focus-editor" type="button" aria-pressed="false">Focus editor <span aria-hidden="true">↗</span></button><button class="small-button" id="close-editor" type="button" hidden>Close editor</button></div></div>
-        <div class="project-details" id="project-details" hidden>
-          <div class="project-name-row"><h4 id="project-title"></h4><span class="badge" id="project-badge"></span></div>
-          <p id="project-source" class="source-note"></p>
-          <div class="message reference-note" id="reference-note" hidden><strong>Physical wiring reference — do not run.</strong><p>This project documents connections. Its symbolic components do not simulate the physical sensor or system.</p></div>
-          <div class="message proxy-note" id="proxy-note" hidden><strong>Explicit simulation proxy</strong><p id="proxy-description"></p></div>
-          <div class="project-links"><button class="primary-button" id="open-editor" type="button">Open editor <span aria-hidden="true">↗</span></button><a class="small-button" id="download-project" download>Download .vlx <span aria-hidden="true">↓</span></a><a class="small-button" id="view-source" target="_blank" rel="noopener noreferrer" hidden>View selected source <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="editor-shell" id="editor-shell">
-          <div class="editor-empty" id="editor-empty"><div class="circuit-symbol" aria-hidden="true"><span></span><i></i><span></span></div><p class="eyebrow">SAME-ORIGIN WORKSPACE</p><h4>Your circuit opens here.</h4><p>Select a project, then open the editor. Importing a project does not start its simulation.</p><p class="empty-hint">Physical references stay stopped. Run supported simulation projects only.</p></div>
-          <iframe id="velxio-frame" title="Integrated Velxio circuit editor" allow="fullscreen" allowfullscreen hidden></iframe>
-        </div>
-        <div class="editor-footnote"><span>Project import does not auto-run.</span><span>Resize the lower edge to adjust the workspace.</span></div>
-      </section>
-
-      <section class="evidence-section" aria-labelledby="evidence-heading">
-        <div class="section-topline"><div><p class="eyebrow">FILES / PROVENANCE</p><h3 id="evidence-heading">Supporting evidence</h3></div><span class="count" id="evidence-count">—</span></div>
-        <p class="evidence-intro" id="evidence-intro">Select an assignment to view the recordings, images and files associated with it.</p>
-        <div class="evidence-table-scroll"><table class="evidence-table"><thead><tr><th scope="col">Evidence type</th><th scope="col">File / description</th><th scope="col">Open</th></tr></thead><tbody id="evidence-grid"></tbody></table></div>
-        <div class="media-preview" id="media-preview" hidden><div class="preview-heading"><div><span class="tiny-label" id="preview-kind"></span><h4 id="preview-title"></h4></div><button class="small-button" id="close-preview" type="button">Close preview</button></div><div id="preview-content"></div><p class="preview-caption" id="preview-caption"></p></div>
-      </section>
-
-      <footer class="workspace-footer"><p>Selected Uno builds support software simulation. C3/S3 and physical-reference diagrams are not simulated here. Edited sketches require an available compiler service. Project files and their provenance remain separate from claims about physical performance or submission.</p><div><span>THAMAGICUBE / VIS147A</span><a href="https://github.com/AmelieThai/vis147a" target="_blank" rel="noopener noreferrer">Integration source ↗</a><a href="https://github.com/davidmonterocrespo24/velxio/tree/e19a166cd6d3a80f74857dc319a454f0b35e5804" target="_blank" rel="noopener noreferrer">Velxio / AGPL-3.0 source ↗</a><a href="/vis147a/login">Sign-in page <span aria-hidden="true">↗</span></a></div></footer>
-    </div>
-  </main>
-
+      <footer class="workspace-footer"><p>Physical photographs and recordings, CAD studies and software simulations are identified in their captions. Pitches and self-evaluations are proposed English review drafts. Course feedback is attributed separately to the assistant.</p><p><a href="https://github.com/AmelieThai/vis147a" target="_blank" rel="noopener noreferrer">Public technical source</a> · <a href="https://github.com/davidmonterocrespo24/velxio/tree/e19a166cd6d3a80f74857dc319a454f0b35e5804" target="_blank" rel="noopener noreferrer">Velxio source / AGPL-3.0</a></p></footer>
+    </main>
+  </div>
   <script>
   (function () {
     'use strict';
-    const $ = function (id) { return document.getElementById(id); };
-    const state = { assignments: [], runtime: {}, selectedAssignment: null, selectedProject: null, loading: false };
-    const isReference = function (p) { return /reference|physical_wiring|non.?simulat|schema/i.test(String(p.kind || '')); };
-    const projectName = function (p) { return String(p.name || p.id || 'Untitled project'); };
-    const array = function (value) { return Array.isArray(value) ? value : []; };
-    const text = function (element, value) { element.textContent = String(value == null ? '' : value); };
-    const element = function (tag, className, label) { const e = document.createElement(tag); if (className) e.className = className; if (label != null) text(e, label); return e; };
-    function protectedUrl(value) {
-      if (typeof value !== 'string' || !value) return null;
-      try { const u = new URL(value, location.origin); return u.origin === location.origin && u.pathname.startsWith('/vis147a/files/') ? u.pathname + u.search + u.hash : null; } catch (_) { return null; }
-    }
-    function sourceUrl(path) {
-      if (typeof path !== 'string' || !path) return null;
-      if (path.startsWith('/vis147a/files/')) return protectedUrl(path);
-      if (path.startsWith('/') || path.includes('://') || path.split('/').some(function (v) { return v === '..' || v === '.'; })) return null;
-      return protectedUrl('/vis147a/files/' + path.split('/').map(encodeURIComponent).join('/'));
-    }
-    function setLink(link, url) { if (url) { link.href = url; link.hidden = false; } else { link.removeAttribute('href'); link.hidden = true; } }
-    function stopPreview() { const video = $('preview-content').querySelector('video'); if (video) video.pause(); $('preview-content').replaceChildren(); $('media-preview').hidden = true; }
-    function closeEditor() { $('velxio-frame').removeAttribute('src'); $('velxio-frame').hidden = true; $('editor-empty').hidden = false; $('close-editor').hidden = true; document.body.classList.remove('editor-focused'); $('focus-editor').setAttribute('aria-pressed', 'false'); text($('focus-editor'), 'Focus editor ↗'); }
-    function renderRuntime(runtime) {
-      const ready = runtime.available === true;
-      $('runtime-dot').className = 'status-dot ' + (ready ? 'ready' : 'unavailable');
-      text($('runtime-label'), ready ? 'Simulator available' : 'Simulator unavailable');
-      text($('compile-label'), runtime.compileAvailable === true ? 'Dynamic compiler available' : runtime.precompiledAvailable === true ? 'Selected Uno builds available' : 'Compilation unavailable');
-      $('compile-label').className = 'compile-state ' + (runtime.compileAvailable === true || runtime.precompiledAvailable === true ? 'is-ready' : 'is-limited');
-      text($('runtime-note'), runtime.note || (ready ? 'Existing compiled Uno firmware can be used when supplied. Editing a sketch requires the optional compiler service. C3/S3 and physical references are not simulated.' : 'Project downloads and supporting files remain available. The embedded simulator is not currently ready.'));
-      $('open-editor').disabled = !ready || !state.selectedProject;
-    }
-    function renderLibrary() {
-      const query = $('project-search').value.trim().toLowerCase();
-      const filter = $('project-kind').value;
-      const root = $('assignment-list'); root.replaceChildren();
-      let count = 0;
-      state.assignments.forEach(function (assignment) {
-        const allProjects = array(assignment.projects);
-        const assignmentMatch = (String(assignment.title || '') + ' ' + String(assignment.id || '') + ' ' + String(assignment.description || '')).toLowerCase().includes(query);
-        const projects = allProjects.filter(function (p) { const typeMatch = filter === 'all' || (filter === 'reference' ? isReference(p) : !isReference(p)); return typeMatch && (!query || assignmentMatch || (projectName(p) + ' ' + String(p.proxy || '')).toLowerCase().includes(query)); });
-        if (!projects.length && (allProjects.length || filter !== 'all' || !assignmentMatch)) return;
-        const group = element('div', 'assignment-group');
-        const heading = element('button', 'assignment-button', assignment.title || assignment.id || 'Assignment'); heading.type = 'button'; heading.classList.toggle('is-selected', state.selectedAssignment === assignment); heading.setAttribute('aria-pressed', String(state.selectedAssignment === assignment)); heading.addEventListener('click', function () { selectAssignment(assignment, null); }); group.append(heading);
-        projects.forEach(function (p) { count++; const button = element('button', 'project-button'); button.type = 'button'; button.classList.toggle('is-selected', state.selectedProject === p); button.setAttribute('aria-pressed', String(state.selectedProject === p)); const name = element('span', 'project-list-name', projectName(p)); const kind = element('span', 'project-list-kind', isReference(p) ? 'REFERENCE' : p.proxy ? 'SIMULATION / PROXY' : 'SIMULATION'); button.append(name, kind); button.addEventListener('click', function () { selectAssignment(assignment, p); }); group.append(button); });
-        root.append(group);
-      });
-      text($('library-count'), String(count));
-      if (!root.children.length) root.append(element('p', 'empty-note', 'No matching assignments or projects.'));
-    }
-    function selectAssignment(assignment, project) {
-      if (state.selectedProject !== project) closeEditor();
-      stopPreview(); state.selectedAssignment = assignment; state.selectedProject = project;
-      text($('selection-kicker'), String(assignment.id || 'VIS147A').toUpperCase() + ' / ' + (project ? 'SELECTED PROJECT' : 'ASSIGNMENT FILES'));
-      text($('selection-title'), assignment.title || assignment.id || 'Assignment');
-      text($('selection-description'), assignment.description || 'Review the selected project files and the available supporting evidence.');
-      $('selection-tags').replaceChildren();
-      if (project) { $('selection-tags').append(element('span', 'badge ' + (isReference(project) ? 'reference' : 'simulation'), isReference(project) ? 'Physical reference' : 'Software simulation')); if (project.proxy) $('selection-tags').append(element('span', 'badge proxy', 'Explicit proxy')); }
-      $('project-details').hidden = !project;
-      if (project) {
-        text($('project-title'), projectName(project));
-        const reference = isReference(project);
-        text($('project-badge'), reference ? 'REFERENCE / DO NOT RUN' : 'SIMULATION'); $('project-badge').className = 'badge ' + (reference ? 'reference' : 'simulation');
-        text($('project-source'), project.sourcePath ? 'Selected source: ' + project.sourcePath : 'Project files are contained in the .vlx download.');
-        $('reference-note').hidden = !reference; $('proxy-note').hidden = !project.proxy;
-        text($('proxy-description'), typeof project.proxy === 'string' ? project.proxy : 'This simulation uses a labelled substitute. Review the project notes before interpreting its results.');
-        setLink($('download-project'), protectedUrl(project.url)); setLink($('view-source'), sourceUrl(project.sourcePath));
-        text($('open-editor'), reference ? 'Open reference ↗' : 'Open editor ↗');
+    const $ = id => document.getElementById(id);
+    const array = value => Array.isArray(value) ? value : [];
+    const state = { assignments: [], runtime: {}, selected: null, loading: false };
+    const order = ['overview','soldering','hw1','hw2','hw3','hw4','midterm','final','flash-panic','light-follower','chained-drone','jardin-ia','iris','review-drafts','administration'];
+    const labels = {overview:'Home / portfolio',soldering:'Soldering',hw1:'Homework 1',hw2:'Homework 2',hw3:'Homework 3',hw4:'Homework 4',midterm:'Midterm / The Storm Within',final:'Final / CORAIL','flash-panic':'Flash Panic','light-follower':'Light follower robot','chained-drone':'Chained drone','jardin-ia':'Jardin IA',iris:'IRIS','review-drafts':'Pitches and self-evaluations',administration:'Course administration'};
+    function el(tag, className, value) { const node = document.createElement(tag); if (className) node.className = className; if (value != null) node.textContent = String(value); return node; }
+    function protectedUrl(value) { if (typeof value !== 'string' || !value) return null; try { const u = new URL(value, location.origin); return u.origin === location.origin && u.pathname.startsWith('/vis147a/files/') ? u.pathname + u.search + u.hash : null; } catch { return null; } }
+    function sourceUrl(value) { if (typeof value !== 'string' || !value) return null; const direct = protectedUrl(value); if (direct) return direct; if (value.startsWith('/') || value.includes('://') || value.split('/').some(part => part === '.' || part === '..')) return null; return protectedUrl('/vis147a/files/' + value.split('/').map(encodeURIComponent).join('/')); }
+    function link(label, value, className) { const url = sourceUrl(value); if (!url) return null; const node = el('a', className || '', label); node.href = url; node.target = '_blank'; node.rel = 'noopener noreferrer'; return node; }
+    function appendLink(parent, label, value, className) { const node = link(label, value, className); if (node) parent.append(node); }
+    function isReference(project) { return /reference|physical_wiring|non.?simulat|schema/i.test(String(project.kind || '')); }
+    function pauseMedia() { document.querySelectorAll('video,audio').forEach(node => node.pause()); }
+    function closeEditor() { $('velxio-frame').removeAttribute('src'); $('editor-shell').hidden = true; $('close-editor').hidden = true; }
+    function collapseSimulator() { closeEditor(); $('simulator-panel').hidden = true; $('simulator-toggle').setAttribute('aria-expanded','false'); $('simulator-toggle').textContent = 'Open circuit simulator'; }
+    // Parse private document HTML into a detached document, then reconstruct a
+    // small allowlist of elements. No source HTML, scripts, styles or handlers
+    // are inserted into the live page unchecked.
+    const allowed = new Set('article section div span p h1 h2 h3 h4 h5 h6 ul ol li dl dt dd figure figcaption img video audio source a em strong b i small sup sub table thead tbody tfoot tr th td pre code blockquote hr br details summary'.split(' '));
+    const discarded = new Set('script style iframe object embed form input button textarea select link meta base template'.split(' '));
+    function safeContent(html) {
+      const parsed = new DOMParser().parseFromString(String(html || ''), 'text/html');
+      const output = document.createDocumentFragment();
+      function copy(source, parent) {
+        if (source.nodeType === Node.TEXT_NODE) { parent.append(document.createTextNode(source.textContent)); return; }
+        if (source.nodeType !== Node.ELEMENT_NODE) return;
+        const tag = source.tagName.toLowerCase(); if (discarded.has(tag)) return; if (tag === 'p' && /^(?:Open the complete folder|Read the audits)\s*[.↗]?$/i.test(source.textContent.trim())) return;
+        if (!allowed.has(tag)) { source.childNodes.forEach(child => copy(child,parent)); return; }
+        const node = document.createElement(tag);
+        if (source.id) node.id = 'article-' + state.selected.id + '-' + source.id.replace(/[^a-zA-Z0-9_-]/g,'');
+        if (tag === 'a') {
+          const raw = source.getAttribute('href') || ''; let url = protectedUrl(raw);
+          if (raw.startsWith('#')) url = '#article-' + state.selected.id + '-' + raw.slice(1).replace(/[^a-zA-Z0-9_-]/g,'');
+          if (!url) { try { const u = new URL(raw); if (u.protocol === 'https:') url = u.href; } catch {} }
+          if (url) { node.href = url; if (!url.startsWith('#')) { node.target = '_blank'; node.rel = 'noopener noreferrer'; } }
+        }
+        if (tag === 'img' || tag === 'source') { const src = protectedUrl(source.getAttribute('src')); if (!src) return; node.src = src; if (tag === 'img') { node.alt = source.getAttribute('alt') || 'Project documentation'; node.loading = 'lazy'; node.decoding = 'async'; } else if (source.getAttribute('type')) node.type = source.getAttribute('type'); }
+        if (tag === 'video' || tag === 'audio') { const src = protectedUrl(source.getAttribute('src')); if (src) node.src = src; const poster = protectedUrl(source.getAttribute('poster')); if (poster) node.poster = poster; node.controls = true; node.preload = 'metadata'; if (tag === 'video') node.playsInline = true; }
+        if (tag === 'td' || tag === 'th') for (const key of ['colspan','rowspan']) { const value = Number(source.getAttribute(key)); if (Number.isInteger(value) && value > 0 && value < 20) node.setAttribute(key,String(value)); }
+        source.childNodes.forEach(child => copy(child,node)); parent.append(node);
       }
-      renderRuntime(state.runtime); renderMedia(assignment); renderLibrary();
+      parsed.body.childNodes.forEach(child => copy(child,output)); return output;
     }
-    function mediaLabel(media) {
-      const k = String(media.kind || '').toLowerCase();
-      if (/simulation|software/.test(k)) return 'Software simulation';
-      if (/screenshot|velxio|editor|ui.?capture/.test(k)) return 'Velxio UI screenshot';
-      if (/video.?still|extracted|frame/.test(k)) return 'Video still';
-      if (/cad|render/.test(k)) return 'Digital CAD view';
-      if (/real|physical|recording/.test(k)) return /photo|image/.test(k) ? 'Physical photograph' : 'Physical recording';
-      if (/editorial_review_draft/.test(k)) return 'English review draft';
-      if (/archived_exploratory/.test(k)) return 'Archived exploratory source';
-      if (/technical_document/.test(k)) return 'Technical document';
-      if (/private_archive/.test(k)) return 'Complete private archive';
-      if (/source|code|sketch/.test(k)) return 'Selected source';
-      if (/\.mov(?:\?|$)|\.mp4(?:\?|$)|\.webm(?:\?|$)/i.test(media.url || '')) return 'Video file';
-      if (/\.png(?:\?|$)|\.jpe?g(?:\?|$)|\.gif(?:\?|$)|\.webp(?:\?|$)/i.test(media.url || '')) return 'Image file';
-      return 'Supporting file';
-    }
-    function renderMedia(assignment) {
-      const media = array(assignment.media); $('evidence-grid').replaceChildren(); text($('evidence-count'), String(media.length) + (media.length === 1 ? ' FILE' : ' FILES'));
-      text($('evidence-intro'), media.length ? 'Files supplied with this assignment. Each item is labelled by its recorded kind; a simulation is not physical evidence.' : 'No supporting media is listed for this assignment. Project downloads may still be available above.');
-      media.forEach(function (item) {
-        const url = protectedUrl(item.url); const row = element('tr', 'evidence-row'); const kind = mediaLabel(item); const fileCell = element('td', 'evidence-file', item.name || item.id || 'Supporting file'); const typeCell = element('td', 'evidence-kind', kind); const actionCell = element('td', 'evidence-action-cell'); const actions = element('div', 'evidence-actions');
-        if (url) {
-          if (/\.(?:mov|mp4|webm|png|jpe?g|gif|webp)(?:\?|$)/i.test(url)) { const preview = element('button', 'text-button', 'Preview ↗'); preview.type = 'button'; preview.addEventListener('click', function () { previewMedia(item, url, kind); }); actions.append(preview); }
-          const link = element('a', '', 'Open file ↗'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; actions.append(link);
-        } else actions.append(element('span', 'unavailable-label', 'File unavailable'));
-        actionCell.append(actions); row.append(typeCell, fileCell, actionCell); $('evidence-grid').append(row);
+    function renderNav() {
+      const root = $('assignment-list'); root.replaceChildren();
+      state.assignments.forEach(assignment => {
+        if (assignment.id === 'flash-panic') root.append(el('p','nav-group-label','Exploratory projects'));
+        if (assignment.id === 'review-drafts') root.append(el('p','nav-group-label','Written responses'));
+        const button = el('button','assignment-button',labels[assignment.id] || assignment.title); button.type = 'button'; button.classList.toggle('is-selected',state.selected === assignment); button.setAttribute('aria-current',state.selected === assignment ? 'page' : 'false');
+        button.addEventListener('click',() => selectAssignment(assignment,true)); root.append(button);
       });
     }
-    function previewMedia(item, url, kind) {
-      stopPreview(); text($('preview-title'), item.name || item.id || 'Media preview'); text($('preview-kind'), kind);
-      if (/\.(?:mov|mp4|webm)(?:\?|$)/i.test(url)) { const video = document.createElement('video'); video.controls = true; video.playsInline = true; video.preload = 'none'; video.src = url; const fallback = element('a', '', 'Open the original video'); fallback.href = url; video.append(fallback); $('preview-content').append(video); }
-      else { const image = document.createElement('img'); image.src = url; image.alt = String(item.name || kind); image.loading = 'lazy'; $('preview-content').append(image); }
-      text($('preview-caption'), /screenshot/i.test(kind) ? 'Actual interface screenshot. The image alone does not demonstrate runtime behaviour or physical performance.' : /simulation|cad/i.test(kind) ? 'Digital evidence, separate from a photograph or recording of the physical project.' : 'Preserved file preview. Its stated origin and limits remain part of the assignment record.');
-      $('media-preview').hidden = false; $('media-preview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    function appendMetadata(parent, html, title) { if (!html) return; const details = el('details','article-metadata'); details.append(el('summary','',title || 'Sources, provenance and review notes')); details.append(safeContent(html)); parent.append(details); }
+    function pdfPreview(parent, path, title, open) { const url = sourceUrl(path); if (!url) return; const details = el('details','document-preview'); details.open = Boolean(open); details.append(el('summary','','Read ' + (title || 'the original PDF') + ' in this page')); const frame = el('iframe','document-preview-frame'); frame.title = title || 'Original submission PDF'; frame.loading = 'lazy'; details.addEventListener('toggle',() => { if (details.open && !frame.src) frame.src = url + '#view=FitH'; }); if (open) frame.src = url + '#view=FitH'; details.append(frame); const actions = el('p','file-actions'); appendLink(actions,'Open the PDF in a new tab',path); details.append(actions); parent.append(details); }
+    function renderReading(assignment) {
+      const reading = assignment.reading || {}; const article = $('reading-article'); article.replaceChildren();
+      const actions = $('document-actions'); actions.replaceChildren();
+      const sources = array(reading.sources); const pdf = assignment.id === 'overview' ? {path:'00 - VIS147A Portfolio - Amelie Thai.pdf',label:'the complete portfolio PDF'} : sources.find(item => /\.pdf(?:$|\?)/i.test(item.path || item.url || '')) || array(assignment.media).find(item => /\.pdf(?:$|\?)/i.test(item.url || ''));
+      if (pdf) { const path = pdf.path || pdf.url; appendLink(actions,assignment.id === 'overview' ? 'Read the complete portfolio PDF' : 'Read the submission PDF',path,'small-button'); pdfPreview(article,path,pdf.label || pdf.name || 'the submission PDF',assignment.id === 'hw1'); }
+      if (assignment.id === 'overview') appendLink(actions,'Download the complete dossier / ZIP','/vis147a/files/Downloads/VIS147A-complete-private.zip','small-button');
+      const body = safeContent(reading.bodyHtml || '');
+      if (body.textContent.trim()) article.append(body); else article.append(el('p','',assignment.description));
+      for (const item of array(reading.articles)) {
+        const section = el('section','article-section'); section.append(el('h2','',item.title));
+        if (item.attribution) section.append(el('p','article-attribution',item.attribution));
+        const content = safeContent(item.bodyHtml); const duplicate = content.querySelector('h1'); if (duplicate) duplicate.remove(); section.append(content);
+        const docActions = el('p','file-actions'); const sourcePath = item.sourcePath || '';
+        if (/\.md$/i.test(sourcePath)) { if (/^09 - /.test(sourcePath)) appendLink(docActions,'Read PDF',sourcePath.replace(/\.md$/i,'.pdf')); appendLink(docActions,'Editable text',sourcePath); } else if (sourcePath) appendLink(docActions,/\.pdf$/i.test(sourcePath) ? 'Read the original PDF' : 'Open the source document',sourcePath);
+        if (docActions.childNodes.length) section.append(docActions);
+        appendMetadata(section,item.metadataHtml,'Source support and review notes'); article.append(section);
+      }
+      appendMetadata(article,reading.metadataHtml,assignment.id === 'overview' ? 'Reading guide and documentation notes' : undefined);
+      renderSupplementalMedia(assignment,article);
     }
-    async function loadCatalog() {
-      if (state.loading) return; state.loading = true; $('load-error').hidden = true;
-      try {
-        const response = await fetch('/vis147a/api/catalog', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
-        if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? 'Your session has ended. Sign in again to access this workspace.' : 'The catalog returned HTTP ' + response.status + '.');
-        const data = await response.json(); if (!Array.isArray(data.assignments)) throw new Error('The catalog response is incomplete.');
-        state.assignments = data.assignments; state.runtime = data.runtime || {}; renderRuntime(state.runtime);
-        if (state.assignments.length) { const initial = state.assignments.find(function (a) { return array(a.projects).length; }) || state.assignments[0]; selectAssignment(initial, array(initial.projects)[0] || null); }
-        else { renderLibrary(); text($('selection-description'), 'No assignments have been added to this private library yet.'); }
-      } catch (error) { $('load-error').hidden = false; text($('load-error-detail'), error.message || 'Refresh the page or sign in again.'); $('runtime-dot').className = 'status-dot unavailable'; text($('runtime-label'), 'Availability not confirmed'); text($('compile-label'), 'Compilation not confirmed'); $('assignment-list').replaceChildren(element('p', 'empty-note', 'The private library is unavailable.')); }
-      finally { state.loading = false; }
+    function mediaLabel(item) { const kind = String(item.kind || ''); if (/physical.*photo/.test(kind)) return 'Physical photograph'; if (/real.*recording/.test(kind)) return 'Physical recording'; if (/actual_ui/.test(kind)) return 'Velxio interface capture'; if (/cad|render/.test(kind)) return 'CAD study'; if (/video_still/.test(kind)) return 'Extracted video still'; return 'Archived project documentation'; }
+    function renderSupplementalMedia(assignment,article) {
+      const gallery = $('media-gallery'); gallery.replaceChildren(); const hasPictures = Boolean(article.querySelector('img')), hasVideo = Boolean(article.querySelector('video'));
+      const items = array(assignment.media).filter(item => (!hasVideo && /\.(mp4|mov|webm)(?:$|\?)/i.test(item.url || '')) || (!hasPictures && /\.(png|jpe?g|webp)(?:$|\?)/i.test(item.url || '') && !/actual_ui/.test(item.kind || ''))).slice(0,3);
+      items.forEach(item => { const url = protectedUrl(item.url); if (!url) return; const figure = el('figure','media-figure'); const type = mediaLabel(item); if (/\.(mp4|mov|webm)(?:$|\?)/i.test(url)) { const video = document.createElement('video'); video.src = url; video.controls = true; video.playsInline = true; video.preload = 'metadata'; figure.append(video); } else { const image = document.createElement('img'); image.src = url; image.alt = item.name || type; image.loading = 'lazy'; figure.append(image); } figure.append(el('figcaption','figure-caption',type + ' — ' + (item.caption || item.name || ''))); gallery.append(figure); });
+      $('article-media').hidden = !gallery.childNodes.length;
     }
-    $('project-search').addEventListener('input', renderLibrary); $('project-kind').addEventListener('change', renderLibrary); $('retry-load').addEventListener('click', loadCatalog); $('close-preview').addEventListener('click', stopPreview); $('close-editor').addEventListener('click', closeEditor);
-    $('open-editor').addEventListener('click', function () { const project = state.selectedProject; const url = project && protectedUrl(project.url); if (!url || state.runtime.available !== true) return; $('velxio-frame').src = '/vis147a/simulator/?project=' + encodeURIComponent(url); $('velxio-frame').hidden = false; $('editor-empty').hidden = true; $('close-editor').hidden = false; });
-    $('focus-editor').addEventListener('click', function () { const focused = document.body.classList.toggle('editor-focused'); $('focus-editor').setAttribute('aria-pressed', String(focused)); text($('focus-editor'), focused ? 'Restore layout ↙' : 'Focus editor ↗'); $('editor-heading').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    function fileCategory(item) { const name = String(item.name || item.url || ''); if (/third_party|node_modules|Original supporting files|tests\/stubs/i.test(name)) return 'Other archived files'; if (/\.(stl|step|f3d|blend|3mf|usdz)$/i.test(name)) return 'CAD and fabrication'; if (/\.(ino|cpp|c|h|hpp|py|hex|bin|sh|command)$/i.test(name)) return /\.(hex|bin)$/i.test(name) ? 'Precompiled firmware' : 'Source code'; if (/\.vlx$/i.test(name)) return 'Circuit project files'; if (/\.(pdf|md|txt|docx)$/i.test(name)) return 'Documents and forms'; return 'Other archived files'; }
+    function renderFiles(assignment) {
+      const root = $('file-groups'); root.replaceChildren(); const groups = new Map();
+      for (const item of array(assignment.files).length ? assignment.files : array(assignment.media)) { if (!protectedUrl(item.url)) continue; const group = fileCategory(item); if (!groups.has(group)) groups.set(group,[]); groups.get(group).push(item); }
+      for (const title of ['Documents and forms','Source code','CAD and fabrication','Circuit project files','Precompiled firmware','Other archived files']) { const items = groups.get(title); if (!items || !items.length) continue; const details = el('details','file-group'); details.append(el('summary','',title + ' / ' + items.length + (items.length === 1 ? ' file' : ' files'))); const list = el('ul','file-list'); items.forEach(item => { const row = el('li','file-row'); appendLink(row,item.name || 'Download file',item.url); list.append(row); }); details.append(list); root.append(details); }
+      $('submission-files').hidden = !root.childNodes.length;
+    }
+    function renderSimulator(assignment) {
+      collapseSimulator(); const projects = array(assignment.projects); $('simulator-section').hidden = !projects.length;
+      $('runtime-note').textContent = state.runtime.note || 'Open a supported Uno project to run its exact-source firmware. Physical references remain diagrams.';
+      const root = $('project-picker'); root.replaceChildren(); projects.forEach(project => { const row = el('div','project-row'); row.append(el('h3','',project.name || project.id)); if (isReference(project)) row.append(el('p','reference-note','Physical wiring reference — do not Run.')); if (project.proxy) row.append(el('p',isReference(project) ? 'reference-note' : 'proxy-note',project.proxy)); const actions = el('div','file-actions'); const button = el('button','small-button',isReference(project) ? 'Open wiring reference' : 'Open this circuit'); button.type = 'button'; button.disabled = state.runtime.available !== true; button.addEventListener('click',() => { const url = protectedUrl(project.url); if (!url) return; closeEditor(); $('velxio-frame').src = '/vis147a/simulator/?project=' + encodeURIComponent(url); $('editor-shell').hidden = false; $('close-editor').hidden = false; $('editor-shell').scrollIntoView({behavior:'smooth',block:'start'}); }); actions.append(button); appendLink(actions,'Download .vlx',project.url); if (project.sourcePath) appendLink(actions,'Selected source',project.sourcePath); row.append(actions); root.append(row); });
+    }
+    function selectAssignment(assignment,scroll) { pauseMedia(); state.selected = assignment; $('reading-main').dataset.assignment = assignment.id; $('selection-kicker').textContent = assignment.id === 'overview' ? 'VIS147A / PORTFOLIO' : /^(hw|soldering|midterm|final)/.test(assignment.id) ? 'VIS147A / COURSEWORK' : assignment.id === 'administration' ? 'VIS147A / COURSE ADMINISTRATION' : assignment.id === 'review-drafts' ? 'VIS147A / WRITTEN RESPONSES' : 'VIS147A / EXPLORATORY PROJECT'; $('selection-title').textContent = assignment.reading && assignment.reading.title || assignment.title; const intro = assignment.reading && assignment.reading.intro || (assignment.reading ? '' : assignment.description || ''); $('selection-description').textContent = intro; $('selection-description').hidden = !intro; renderNav(); renderReading(assignment); renderFiles(assignment); renderSimulator(assignment); document.title = (labels[assignment.id] || assignment.title) + ' — Amelie Thai / VIS147A'; if (scroll) { history.replaceState(null,'','#/' + assignment.id); $('reading-main').scrollIntoView({behavior:'smooth',block:'start'}); } }
+    async function loadCatalog() { if (state.loading) return; state.loading = true; $('load-error').hidden = true; try { const response = await fetch('/vis147a/api/catalog',{credentials:'same-origin',headers:{Accept:'application/json'}}); if (!response.ok) throw new Error(response.status === 401 ? 'Your session has ended. Sign in again to read the portfolio.' : 'The portfolio returned HTTP ' + response.status + '.'); const data = await response.json(); if (!Array.isArray(data.assignments)) throw new Error('The portfolio catalog is incomplete.'); state.assignments = data.assignments.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id)); state.runtime = data.runtime || {}; const id = location.hash.startsWith('#/') ? location.hash.slice(2) : 'overview'; const initial = state.assignments.find(assignment => assignment.id === id) || state.assignments.find(assignment => assignment.id === 'overview') || state.assignments[0]; if (initial) selectAssignment(initial,false); } catch (error) { $('load-error').hidden = false; $('load-error-detail').textContent = error.message || 'Refresh or sign in again.'; } finally { state.loading = false; } }
+    $('retry-load').addEventListener('click',loadCatalog); $('close-editor').addEventListener('click',closeEditor); $('simulator-toggle').addEventListener('click',() => { const open = $('simulator-panel').hidden; $('simulator-panel').hidden = !open; $('simulator-toggle').setAttribute('aria-expanded',String(open)); $('simulator-toggle').textContent = open ? 'Close circuit simulator' : 'Open circuit simulator'; if (!open) closeEditor(); });
+    window.addEventListener('hashchange',() => { if (location.hash.startsWith('#/')) { const assignment = state.assignments.find(item => item.id === location.hash.slice(2)); if (assignment && assignment !== state.selected) selectAssignment(assignment,false); } });
     loadCatalog();
   }());
   </script>
