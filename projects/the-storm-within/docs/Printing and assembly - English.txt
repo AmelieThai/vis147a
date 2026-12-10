@@ -14,13 +14,13 @@ PRINT LIST
 Files are in 04 - Impression 3D/STL. Editable source: 04 - Impression 3D/Source/Nuage_coton.scad.
 
 ASSEMBLY SEQUENCE
-1. Print and check the fit-test coupon against the actual hardware before committing to the remaining prints. Actual fit and printer tolerances are not established by the mesh checks.
+1. Print and check the fit-test coupon against the actual hardware before committing to the remaining prints. 
 2. Join the two base halves and cage halves using the joining bars. Use the existing CAD assembly views as geometric references.
-3. Position the Uno, C3, potentiometer, microphone and speaker supports so connectors remain accessible and insulated. Use the current wiring guide, not the older MAX/amplifier diagrams.
+3. Position the Uno, C3, potentiometer, microphone and speaker supports so connectors remain accessible and insulated. Use the complete Velxio wiring diagram.
 4. Fit the eight-LED strip to its support. The strip is 10 mm wide and its eight one-LED sections total 130 mm; observe DIN direction.
 5. Assemble the series speaker circuit and microphone connections with power off. Keep openings clear and secure the wiring against pull and movement.
 6. Test the current behavior before covering the cage. Add cotton to the exterior without covering service openings or trapping the electronics against the body.
-7. The final battery size and secure wearable mounting must be checked against the actual parts. Do not assume the older 9 V battery recess fits an independent USB battery.
+7. Secure the9V battery and its lead inside the base. Connect the battery to the Arduino supply input; use Arduino5V for the circuit.
 
 PRINT SETTINGS AND LIMITS
 Choose slicer settings for the actual printer and material. No printer job or physical fit test was performed for this package. Digital mesh and dimension checks are archived under Controle; they are not load, heat or endurance tests.

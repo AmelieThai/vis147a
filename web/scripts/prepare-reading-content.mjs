@@ -175,7 +175,12 @@ export async function readingContent(dataRoot,{supplementalRoot}={}) {
 
   const start=await document('00 - START HERE.txt','Portfolio reading guide');
   const canonicalMaster='00 - VIS147A Portfolio - Amelie Thai.pdf';
-  const heroFigures=all(section('sommaire')||{children:[]},node=>node.tag==='figure').slice(0,2).map(node=>renderNode(node,offlinePath)).join('');
+  let coverFigures=all(section('sommaire')||{children:[]},node=>node.tag==='figure').slice(0,2);
+  if(coverFigures.length<2){
+    const photoFigure=node=>node.tag==='figure'&&Boolean(find(node,child=>child.tag==='img'));
+    coverFigures=[find(section('midterm-photographs')||section('midterm')||{children:[]},photoFigure),find(section('final')||{children:[]},photoFigure)].filter(Boolean);
+  }
+  const heroFigures=coverFigures.map(node=>renderNode(node,offlinePath)).join('');
   const overviewBody='<p>A portfolio of electronic artworks and coursework by Amélie Thai for VIS 147A, Fall 2026.</p><p>Read the projects, follow their development, and view the original photographs, recordings, drawings, and written work.</p><div class="grid hero">'+heroFigures+'</div>';
   const overviewMetadata='<h3>'+escape(start.title)+'</h3>'+start.bodyHtml+start.metadataHtml+'<p><a href="'+escape(fileUrl('_audit/portfolio.json'))+'">Read the portfolio audit</a></p>';
   add('overview','VIS 147A - Amélie Thai',overviewBody,[],overviewMetadata,[canonicalMaster,start.sourcePath,'_audit/portfolio.json']);
@@ -183,25 +188,39 @@ export async function readingContent(dataRoot,{supplementalRoot}={}) {
   result.overview.primarySourceUrl=fileUrl(canonicalMaster);
   const solder=await document('00 - Soudure/Supporting documents/Assignment and submission record.txt','Soldering record');
   add('soldering','Soldering',sectionHtml('soudure'),[solder]);
-  const hw1=await pdfDocument('01 - HW1/Thai_Amelie_VIS147A_HW1.pdf','Homework 1: Circuits on Paper');
-  add('hw1','Homework 1',sectionHtml('hw1'),[hw1]);
+  const hw1Path='01 - HW1/Thai_Amelie_VIS147A_HW1.pdf';
+  // The student's image-only scan is the primary work. Preserve it as drawings;
+  // do not turn a generated reading reference or guessed OCR into their answer.
+  const hw1Bytes=await fs.readFile(path.join(root,hw1Path));records.set(hw1Path,{path:hw1Path,label:'Original Homework 1 scan',url:fileUrl(hw1Path),sha256:sha(hw1Bytes)});
+  const hw1Pages=['01 - HW1/Scan previews/Page 1.png','01 - HW1/Scan previews/Page 2.png'];
+  const hw1Body='<p>The original two-page scan is the primary Homework 1 document. The pages below preserve the drawings and written answers; the PDF retains the original scan.</p>'+hw1Pages.map((relative,index)=>'<figure><img loading="lazy" src="'+escape(fileUrl(relative))+'" alt="Original Homework 1 scan, page '+(index+1)+'"><figcaption>Original Homework 1 scan — page '+(index+1)+'.</figcaption></figure>').join('');
+  add('hw1','Homework 1 / Circuits on Paper',hw1Body,[],sectionHtml('hw1'),[hw1Path,...hw1Pages]);
+  result.hw1.primarySourcePath=hw1Path;
+  result.hw1.primarySourceUrl=fileUrl(hw1Path);
   add('hw2','Homework 2',sectionHtml('hw2'),[],(await document('02 - HW2/Supporting documents/Velxio guide.txt')).bodyHtml,['02 - HW2/Supporting documents/Velxio guide.txt']);
   add('hw3','Homework 3',sectionHtml('hw3'),[await document('03 - HW3/Supporting documents/Wiring and implementation notes.txt','Wiring and implementation notes')]);
   add('hw4','Homework 4',sectionHtml('hw4'),[await document('04 - HW4/Supporting documents/Homework 4 submission text.txt','Homework 4 submission text','Existing English submission text, preserved without new personal prose')]);
 
   const draftRoot='09 - Pitches and self-evaluations';
   const draftNames=(await fs.readdir(path.join(root,draftRoot))).filter(name=>/^0[1-5] - .*\.md$/.test(name)).sort();
-  if(draftNames.length!==5)throw new Error('Expected four review drafts and one course-feedback document.');
+  if(draftNames.length!==5)throw new Error('Expected four project-response documents and one course-feedback document.');
   const drafts=[];
-  for(const name of draftNames)drafts.push(await document(draftRoot+'/'+name,undefined,name.startsWith('05')?'Assistant-authored editorial feedback on the course':'Complete proposed personal-response review draft; student review required'));
+  for(const name of draftNames)drafts.push(await document(draftRoot+'/'+name,undefined,name.startsWith('05')?'Assistant':''));
   const mid=await document('05 - Midterm - The Storm Within/Operation and physical checks - English.txt','Operation and physical checks');
   const midAssembly=await document('05 - Midterm - The Storm Within/Printing and assembly - English.txt','Printing and assembly');
   const midWiring=await document('05 - Midterm - The Storm Within/Current wiring - English.txt','Current wiring');
-  add('midterm','The Storm Within',sectionHtml('midterm')+sectionHtml('midterm-photographs'),[...drafts.slice(0,2),mid,midAssembly],midWiring.bodyHtml+midWiring.metadataHtml,[midWiring.sourcePath]);
+  const completeWiring='05 - Midterm - The Storm Within/07 - Velxio/Complete wiring - Velxio.jpg';
+  const wiringNode={tag:'figure',attrs:{},children:[{tag:'a',attrs:{href:completeWiring},children:[{tag:'img',attrs:{src:completeWiring,alt:'Complete wiring — Velxio'},children:[]}]},{tag:'figcaption',attrs:{},children:[{text:'Complete wiring — Velxio'}]}]};
+  const midNode=section('midterm');let wiringReplaced=false;
+  for(const figure of all(midNode||{children:[]},node=>node.tag==='figure')){
+    const image=find(figure,node=>node.tag==='img');
+    if(image&&(/Schema_physique|A3|schematic|wiring/i.test(image.attrs.src||'')||/A3|schematic|wiring/i.test(textOf(find(figure,node=>node.tag==='figcaption')||{text:''})))){figure.attrs={};if(wiringReplaced){figure.tag='div';figure.children=[];}else{figure.children=wiringNode.children;wiringReplaced=true;}}
+  }
+  add('midterm','The Storm Within',sectionHtml('midterm')+(wiringReplaced?'':renderNode(wiringNode,offlinePath))+sectionHtml('midterm-photographs'),[...drafts.slice(0,2)],midWiring.bodyHtml+midWiring.metadataHtml+mid.bodyHtml+midAssembly.bodyHtml,[midWiring.sourcePath,completeWiring]);
   const finalPaper=await pdfDocument('06 - Final - CORAIL/02 - Dossier et presentation/CORAIL - Final Paper.pdf','CORAIL - Final Paper','06 - Final - CORAIL/02 - Dossier et presentation/Sources du dossier existant/paper-storytelling-copy.md');
   const finalTechnical=await document('06 - Final - CORAIL/Engineering reference - English.txt','CORAIL engineering reference');
   const finalWiring=await document('06 - Final - CORAIL/Current wiring - English.txt','CORAIL current wiring');
-  add('final','CORAIL',sectionHtml('final')+sectionHtml('corail-reference'),[finalPaper,...drafts.slice(2,4),finalTechnical],finalWiring.bodyHtml+finalWiring.metadataHtml,[finalWiring.sourcePath]);
+  add('final','CORAIL',sectionHtml('final')+sectionHtml('corail-reference'),[finalPaper,...drafts.slice(2,4)],finalWiring.bodyHtml+finalWiring.metadataHtml+finalTechnical.bodyHtml,[finalWiring.sourcePath]);
 
   const exploratory=section('exploratory');
   for(const [id,folder,label] of [['flash-panic','01 - Flash Panic','Flash Panic'],['light-follower','02 - Light follower robot','Light follower robot'],['chained-drone','03 - Chained drone','Chained drone'],['jardin-ia','04 - Jardin IA','Jardin IA'],['iris','05 - IRIS','IRIS']]){
@@ -210,12 +229,7 @@ export async function readingContent(dataRoot,{supplementalRoot}={}) {
     const article=await document('08 - Exploratory projects/'+folder+'/Technical overview - English.txt',label+' - Technical overview');
     add(id,label,node?renderNode(node,offlinePath):'', [article]);
   }
-  const coverage=await document(draftRoot+'/Form coverage and review status.md','Form coverage and review status');
-  add('review-drafts','Pitches, self-evaluations and course feedback','',drafts,coverage.bodyHtml+coverage.metadataHtml,[coverage.sourcePath]);
-  const register=await document('07 - Suivi administratif/Supporting documents/Canvas submission register.txt','Canvas submission register');
-  const requirements=await document('07 - Suivi administratif/Supporting documents/Official requirements and evidence checklist.txt','Official requirements and evidence checklist');
-  const syllabus=await document('07 - Suivi administratif/Supporting documents/Syllabus summary (no private access details).txt','Syllabus summary');
-  add('administration','Course administration',sectionHtml('canvas'),[register,requirements,syllabus]);
+  add('review-drafts','Pitches, self-evaluations and course feedback','',drafts);
   if(supplementalRoot){
     let supplemental;
     try{supplemental=await fs.realpath(supplementalRoot);}catch(error){if(error.code==='ENOENT')return result;throw error;}

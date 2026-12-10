@@ -48,7 +48,7 @@ This repository does not contain the class’s unpublished briefs, grade data, a
 
 See `web/README.md` for the portal and pinned Velxio build. See the per-project scripts for firmware setup. ESP-DL’s large dependency tree is not vendored here; the setup script retrieves the required version. The attributed TinyGestureSSD model and its license/provenance are retained.
 
-AI assisted code, technical documentation and layout. Existing maker observations are distinguished from simulations and numerical checks. This technical repository is not a substitute for the student’s personal pitch or self-evaluation.
+AI assisted code, technical documentation and layout. Existing maker observations are distinguished from simulations and numerical checks. Written responses and complete project documentation are available in the private course portfolio.
 
 ## Attribution
 

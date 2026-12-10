@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T05:00:40.017Z",
+  "checkedAt": "2026-12-10T06:07:50.527Z",
   "build": "PASS actual production Velxio bundle",
   "serverTests": 16,
   "protectedRouteChecks": [
@@ -30,14 +30,14 @@
   ],
   "exactUnoFirmwaresVerified": 11,
   "unauthenticatedWasmStatus": 401,
-  "privateCatalogAssignments": 15,
+  "privateCatalogAssignments": 14,
   "privateCatalogProjects": 15,
   "integratedBrowserRunObserved": true,
   "productionDeployment": false,
   "credentialsIncluded": false,
   "blobAdapterTests": 15,
-  "workerTests": 23,
-  "totalTests": 54,
+  "workerTests": 32,
+  "totalTests": 63,
   "integratedBrowserRun": {
     "project": "HW2-1A",
     "status": "PASS observed in actual integrated browser",
@@ -68,25 +68,31 @@
   },
   "workerStagingReport": "Generated separately under ignored private asset output; not included in public source.",
   "physicalReferenceProjects": 4,
-  "catalogFileLinksVerified": 1181,
+  "catalogFileLinksVerified": 1452,
   "exploratorySections": 5,
   "reviewDraftFiles": 14,
-  "masterPagesVerifiedByDocumentAgents": 55,
+  "masterPagesVerifiedByDocumentAgents": 44,
   "reader": {
     "defaultView": "overview",
-    "sections": 15,
+    "sections": 14,
     "bodyFontPixels": 18,
     "lineHeight": 1.65,
     "homeIntroParagraphs": 2,
     "homeProjectFigures": 2,
-    "personalDraftArticles": 5,
     "privateResponseParagraphsCheckedAgainstPublicSource": 28,
     "privateParagraphLeaks": 0,
     "strictDomAllowlistVerified": true,
     "metadataCollapsed": true,
     "simulatorCollapsedAndUnloadedByDefault": true,
     "actualBrowserReview": "PASS home, HW2, Midterm, physical drone photograph, full personal drafts and assistant feedback",
-    "actualBrowserCircuitRun": "PASS explicit Open simulator, HW2-1A exact-source compile, enabled Stop, Stop and close observed"
+    "actualBrowserCircuitRun": "PASS explicit Open simulator, HW2-1A exact-source compile, enabled Stop, Stop and close observed",
+    "personalResponseArticles": 5,
+    "workflowMetadataVisible": false,
+    "bulkArchiveAdvertised": false,
+    "adminVisible": false,
+    "actualHw1ScanVisible": true,
+    "completeWiring": "Actual Velxio capture",
+    "allMediaCentered": true
   },
   "productionNote": "Prior private runtime was deployed and browser-tested; the approved reader snapshot awaits a separate final deployment/HTTPS report.",
   "stagingInputGuard": {
@@ -96,5 +102,17 @@
     "changedBytesRejected": "PASS",
     "repeatedMetadataChangeRejected": "PASS",
     "truncationRejected": "PASS"
+  },
+  "nativeStreaming": {
+    "unitTests": "PASS full chunks, exact boundary clipping, cancellation, upstream failures",
+    "localWorkerdSyntheticBytes": 869027743,
+    "localWorkerdShaMatches": true,
+    "productionSnapshotCheckPending": true
+  },
+  "c3BoardAsset": {
+    "protectedPrefix": true,
+    "authenticatedStatus": 200,
+    "anonymousStatus": 401,
+    "reproducibleTransform": true
   }
 }

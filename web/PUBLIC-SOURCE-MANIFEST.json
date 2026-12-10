@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2026-12-10T05:00:40.109Z",
+  "preparedAt": "2026-12-10T06:07:50.611Z",
   "purpose": "Explicit public integration source allowlist only; no private dossier assets, catalog or credentials.",
   "files": [
     {
@@ -14,13 +14,13 @@
     },
     {
       "path": "LOCAL-VERIFICATION.json",
-      "bytes": 3362,
-      "sha256": "086f5f69a6b4b7f73bccccc341f95fc73867cf83a775b07477c70a7072caac99"
+      "bytes": 3972,
+      "sha256": "aaec9a83de338b0dad4833957ace9a0ba8de72d2d7c38405d7f6f941b1e9c9a8"
     },
     {
       "path": "README.md",
-      "bytes": 11222,
-      "sha256": "5a60123283989eb2ef131884ed0be5b8789fe21446ff6c88abc7a24aa4349dc3"
+      "bytes": 12398,
+      "sha256": "59ba416b55492b2d27f8d53efac334679b44f6353102d78816f48c85b2e3b815"
     },
     {
       "path": "VELXIO-LICENSE.txt",
@@ -49,13 +49,13 @@
     },
     {
       "path": "app/portal.css",
-      "bytes": 23519,
-      "sha256": "06becff972794dd8122b2995272d01df00d6559f1680daedaa302f57f9d19ed4"
+      "bytes": 23789,
+      "sha256": "59b9361081cb4009e5edec22b328f76f3045062f9379a435455e381aa2f0e403"
     },
     {
       "path": "app/portal.html",
-      "bytes": 21604,
-      "sha256": "997603b031758a9e34a8da04e193ee514fddcf4746684485c2b091743da40a5b"
+      "bytes": 21651,
+      "sha256": "151446f5a0d7dd7d629d9a9180f09639213e755ead0cd95306174968de820aed"
     },
     {
       "path": "package-lock.json",
@@ -74,8 +74,8 @@
     },
     {
       "path": "scripts/build-velxio.mjs",
-      "bytes": 5245,
-      "sha256": "ee92adaa6c4b9c40f8602463d84965a4a10fc6368c8c5d189a5c9314e57ad3ba"
+      "bytes": 5860,
+      "sha256": "24dd62dbcebc18ceceb7ad01042607698418d1452e0b11a18b6b074348a446df"
     },
     {
       "path": "scripts/hash-password.mjs",
@@ -84,8 +84,8 @@
     },
     {
       "path": "scripts/prepare-data.mjs",
-      "bytes": 10619,
-      "sha256": "dbb092d4c7dac5d2ad11396edef6019ec69d341fb28c9ef07a1cb35c4518dd99"
+      "bytes": 9361,
+      "sha256": "edf3b4c7230d6537f645b8d92748532e6d48fcb00ec4ee9b6ae4ef0e50832791"
     },
     {
       "path": "scripts/prepare-public-manifest.mjs",
@@ -94,8 +94,8 @@
     },
     {
       "path": "scripts/prepare-reading-content.mjs",
-      "bytes": 22054,
-      "sha256": "cf762924323c32fa5e2d9aa68f2c7e61956facfc8cb0149d5f5c8ff4d9401eed"
+      "bytes": 23430,
+      "sha256": "bbbadcd91f9e4610d51f2d8be6840c7de764ffd0ffe136ea0f05b88334384c51"
     },
     {
       "path": "scripts/preview-local.mjs",
@@ -104,8 +104,8 @@
     },
     {
       "path": "scripts/velxio-runtime-transform.mjs",
-      "bytes": 2643,
-      "sha256": "84be72349ad99be7103439fadb6c656f52c27eecdee7d2a21983a89301c76db7"
+      "bytes": 2920,
+      "sha256": "f55c9616fba6b6a860340b3c676b21d34f5b8a92e443a73bc06b323244f04b98"
     },
     {
       "path": "server/app.mjs",
@@ -134,8 +134,8 @@
     },
     {
       "path": "test/worker.test.mjs",
-      "bytes": 11466,
-      "sha256": "0e6f012e019a6980af5a644ce0ab21fd575fb1eee9057db84eada46f3eb0e2ed"
+      "bytes": 15837,
+      "sha256": "68446e468b8f0bc874ee4eea27cbf4e28ed14e66e99f98e0eaaed67d9ec3bfc3"
     },
     {
       "path": "vercel.json",
@@ -144,13 +144,13 @@
     },
     {
       "path": "worker/index.mjs",
-      "bytes": 13698,
-      "sha256": "00390ecb04718bff058ecb71bb3bf1506d12c7c5cc1550ce5a748e0866d37ab4"
+      "bytes": 14825,
+      "sha256": "e477be49ba1e89c738fb2bbcaba36b372e0a197e128f66a8d8ecc8ca171ac997"
     },
     {
       "path": "worker/prepare-assets.mjs",
-      "bytes": 15200,
-      "sha256": "310c1ede5a06c9d5eef59ed1ec93f91214a40ddd6d0403ab39d2f387650a03ff"
+      "bytes": 21606,
+      "sha256": "9f00436d21008a667e4d827a5a9ac4fa3a8c2a040e297a90972bcc38ba5c8992"
     },
     {
       "path": "wrangler.jsonc",

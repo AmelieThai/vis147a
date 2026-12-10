@@ -59,11 +59,29 @@ async function requestText(request,max){
 }
 async function privateText(key,env,max=8_000_000){const m=await manifest(env),file=m.files[key];if(!file||file.size>max)throw new Error('Private metadata unavailable.');return new Response(chunkStream(file,parseRange(null,file.size),env)).text();}
 async function catalog(env){return JSON.parse(await privateText('/__runtime/catalog.json',env));}
-function sizedStream(stream,length){
- // Workers derives Content-Length from the body and ignores a manually set
- // header for ordinary ReadableStreams. Node's local test runtime has no FLS.
- if(typeof FixedLengthStream==='undefined')return stream;
- const fixed=new FixedLengthStream(length);stream.pipeTo(fixed.writable).catch(()=>{});return fixed.readable;
+export function nativeRangeStream(file,range,env,createFixed=length=>new FixedLengthStream(length)){
+ // Pipe complete asset bodies natively. Only the first/last partial chunks need
+ // JS clipping, keeping the per-read callback cost bounded for large downloads.
+ const fixed=createFixed(range.length);
+ (async()=>{
+  let offset=0,written=0;
+  for(const chunk of file.chunks){
+   const from=Math.max(0,range.start-offset),to=Math.min(chunk.size,range.end-offset+1);offset+=chunk.size;
+   if(to<=from)continue;
+   if(from===0&&to===chunk.size){
+    const r=await env.ASSETS.fetch(new Request('https://private-assets.invalid'+chunk.path));
+    if(!r.ok||!r.body)throw new Error('Private chunk unavailable.');
+    const length=r.headers.get('content-length');if(length!==null&&Number(length)!==chunk.size){await r.body.cancel();throw new Error('Private chunk length mismatch.');}
+    await r.body.pipeTo(fixed.writable,{preventClose:true});
+   }else{
+    await chunkStream({size:chunk.size,chunks:[chunk]},{start:from,end:to-1,length:to-from},env).pipeTo(fixed.writable,{preventClose:true});
+   }
+   written+=to-from;if(offset>range.end)break;
+  }
+  if(written!==range.length)throw new Error('Private file length mismatch.');
+  const writer=fixed.writable.getWriter();try{await writer.close();}finally{writer.releaseLock();}
+ })().catch(async error=>{try{await fixed.writable.abort(error);}catch{}});
+ return fixed.readable;
 }
 async function fileResponse(key,request,env){
  const m=await manifest(env),file=m.files[key];if(!file)return error(404,'Not found.');let range;
@@ -71,7 +89,8 @@ async function fileResponse(key,request,env){
  const headers={'Content-Type':file.contentType||'application/octet-stream','Content-Length':String(range.length),'Accept-Ranges':'bytes'};
  if(range.contentRange)headers['Content-Range']=range.contentRange;
  if(key.startsWith(P+'/files/')&&!/\.(pdf|jpg|jpeg|png|gif|webp|mov|mp4)$/i.test(key))headers['Content-Disposition']=`attachment; filename*=UTF-8''${encodeURIComponent(key.split('/').pop())}`;
- return response(request.method==='HEAD'?null:sizedStream(chunkStream(file,range,env),range.length),range.status,headers);
+ const body=request.method==='HEAD'?null:typeof FixedLengthStream==='undefined'?chunkStream(file,range,env):nativeRangeStream(file,range,env);
+ return response(body,range.status,headers);
 }
 function loginHTML(){return`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Private VIS147A technical dossier</title><style>body{background:#0D1B2A;color:#EAEAEA;font:16px/1.6 monospace;max-width:600px;margin:12vh auto;padding:32px}input,button{display:block;padding:14px;font:inherit;margin:12px 0}input{background:#112238;color:white;border:1px solid #6DA7FF;width:90%}button{background:#0077FF;color:white;border:0}</style><p>THAMAGICUBE / PRIVATE TECHNICAL DOSSIER</p><h1>VIS147A</h1><p>Server authorization protects the dossier, simulator and every file.</p><form method="post" action="/vis147a/login"><label for="password">Access password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button>Sign in</button></form></html>`;}
 export default {async fetch(request,env){

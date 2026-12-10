@@ -377,3 +377,11 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--mono); font-weight: 400; }
   .reading-article figure img { max-height: 8in; }
   .reading-article h2, .reading-article h3 { break-after: avoid; }
 }
+
+/* Keep every submission photograph and recording centered, including inline media. */
+.reading-article img, .reading-article video, .article-media img, .article-media video {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}

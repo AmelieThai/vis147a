@@ -2,13 +2,20 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {patchNgspiceClient,patchNgspiceWorker} from './velxio-runtime-transform.mjs';
+import {patchNgspiceClient,patchNgspiceWorker,patchProtectedAssetPaths} from './velxio-runtime-transform.mjs';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const source=process.env.VELXIO_SOURCE_ROOT;
 if(!source)throw new Error('Set VELXIO_SOURCE_ROOT to a checkout of the pinned upstream Velxio source with frontend dependencies installed. See README.md.');
 const commit=execFileSync('git',['-C',source,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 if(commit!=='e19a166cd6d3a80f74857dc319a454f0b35e5804')throw new Error('Use the pinned upstream Velxio commit documented in README.md.');
+const sourceAssetInventory={commit,files:execFileSync('git',['-C',source,'ls-tree','-r','--name-only','-z',commit,'--','frontend/public/'],{encoding:'utf8'}).split('\0').filter(Boolean).map(name=>name.replace(/^frontend\/public\//,''))};
+if(process.argv.includes('--index-assets-only')){
+ const filename=path.join(root,'vendor/velxio-build.json');const current=JSON.parse(await fs.readFile(filename,'utf8'));
+ if(current.commit!==commit)throw new Error('Existing runtime does not match the pinned source commit.');
+ await fs.writeFile(filename,JSON.stringify({...current,sourceAssetInventory},null,2)+'\n');
+ console.log('Pinned upstream asset inventory refreshed; runtime files are unchanged.');process.exit(0);
+}
 const frontend=path.join(source,'frontend');
 // Upstream manualChunks uses paths relative to the frontend working directory.
 process.chdir(frontend);
@@ -24,7 +31,7 @@ window.fetch=(input,init)=>{
  const u=new URL(raw,location.href);
  if(u.origin===location.origin){
   if(/^\\/api(?:\\/|$)/.test(u.pathname))u.pathname='/vis147a/api/velxio'+u.pathname.slice(4);
-  else if(/^\\/(?:wasm|bus-chips|components|monaco|examples-thumbs)(?:\\/|$)/.test(u.pathname)||u.pathname==='/components-metadata.json')u.pathname='${base}'+u.pathname.slice(1);
+  else if(/^\\/(?:wasm|bus-chips|components|monaco|examples-thumbs|boards)(?:\\/|$)/.test(u.pathname)||u.pathname==='/components-metadata.json')u.pathname='${base}'+u.pathname.slice(1);
  }
  return nativeFetch(input instanceof Request?new Request(u.href,input):u.href,init);
 };
@@ -51,8 +58,7 @@ const integration={name:'vis147a-private-integration',enforce:'pre',transform(co
  if(id.endsWith('/src/App.tsx'))code=code.replace('<Router>','<Router basename="/vis147a/simulator">');
  if(id.endsWith('/src/main.tsx'))code=code.replace("createRoot(document.getElementById('root')!).render(<App />);",boot);
  if(id.includes('/src/')&&!id.includes('/__tests__/')){
-  code=code.replace(/(['"`])\/(wasm|bus-chips|components|monaco|examples-thumbs)\//g,`$1${base}$2/`);
-  code=code.replace(/(['"])\/components-metadata\.json/g,`$1${base}components-metadata.json`);
+  code=patchProtectedAssetPaths(code,base);
  }
  return {code,map:null};
 }};
@@ -64,5 +70,5 @@ await fs.copyFile(path.join(source,'LICENSE'),path.join(root,'vendor/velxio-dist
 const changes=execFileSync('git',['-C',source,'diff','--','frontend/src/simulation/parts/SensorParts.ts'],{encoding:'utf8'});
 await fs.mkdir(path.join(root,'patches'),{recursive:true});
 await fs.writeFile(path.join(root,'patches/upstream-local-rgb.patch'),changes);
-await fs.writeFile(path.join(root,'vendor/velxio-build.json'),JSON.stringify({upstream:'https://github.com/davidmonterocrespo24/velxio',commit,license:'AGPL-3.0',integrationSource:'scripts/build-velxio.mjs',sourceRootNotPublished:true,privateDevelopmentAssetsExcluded:['storm-within','hw-rendus']},null,2));
+await fs.writeFile(path.join(root,'vendor/velxio-build.json'),JSON.stringify({upstream:'https://github.com/davidmonterocrespo24/velxio',commit,sourceAssetInventory,license:'AGPL-3.0',integrationSource:'scripts/build-velxio.mjs',sourceRootNotPublished:true,privateDevelopmentAssetsExcluded:['storm-within','hw-rendus']},null,2));
 console.log('Protected same-origin Velxio build complete. No backend or hardware upload endpoint was deployed.');

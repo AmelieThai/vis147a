@@ -1,15 +1,15 @@
 {
   "format": "velxio-project",
   "version": 1,
-  "exportedAt": "2026-12-10T02:08:32.045666+00:00",
-  "name": "The Storm Within · Arc-en-ciel sans ampli · SCHÉMA / C3 non simulé",
+  "exportedAt": "2026-12-10T05:40:18.976065+00:00",
+  "name": "The Storm Within - Complete wiring",
   "boards": [
     {
       "id": "uno",
-      "name": "Nuage portable · Arduino Uno",
+      "name": "Arduino Uno",
       "boardKind": "arduino-uno",
-      "x": 80,
-      "y": 270,
+      "x": 100,
+      "y": 240,
       "activeFileGroupId": "group-uno",
       "languageMode": "arduino",
       "serialBaudRate": 115200,
@@ -19,10 +19,10 @@
     },
     {
       "id": "c3",
-      "name": "C3 interface I2S · SCHÉMA NON SIMULÉ",
+      "name": "ESP32-C3 Super Mini",
       "boardKind": "aitewinrobot-esp32c3-supermini",
-      "x": 650,
-      "y": 500,
+      "x": 690,
+      "y": 240,
       "activeFileGroupId": "group-c3",
       "languageMode": "arduino",
       "serialBaudRate": 115200
@@ -40,8 +40,8 @@
         "content": "#ifndef STORM_LOGIC_UNO_H\n#define STORM_LOGIC_UNO_H\n#include <stdint.h>\n\nnamespace storm_uno {\n\nenum Mode : uint8_t { REPOS = 0, ARC_EN_CIEL = 1, ORAGE = 2 };\nstruct Pixel { uint8_t r, g, b; };\nstruct Outputs { Pixel pixels[8]; uint16_t soundHz; };\n\nclass Controller {\n public:\n  Mode mode = REPOS;\n  bool armed = false, micHigh = false;\n  uint16_t potFiltered = 0, micRaw = 0;\n  Outputs out = {};\n\n  void begin(uint32_t now, uint16_t pot, uint16_t microphone) {\n    potFiltered = limit(pot);\n    micRaw = limit(microphone);\n    micHigh = micRaw >= 410;\n    sampledAt = animationAt = now;\n    huePhase = 0;\n    hasClap = audioTailActive = false;\n    stop(now);\n  }\n\n  void stop(uint32_t now) {\n    const bool sounded = out.soundHz != 0;\n    armed = false;\n    mode = REPOS;\n    animationAt = now;\n    micReadyForEdge = false;\n    quiet();\n    trackAudioEnd(sounded, now);\n  }\n\n  bool flashActive() const { return glow; }\n\n  void update(uint32_t now, uint16_t potRaw, uint16_t microphoneRaw) {\n    if (now - sampledAt < 10) return;\n    sampledAt = now;\n    const bool sounded = out.soundHz != 0;\n    potRaw = limit(potRaw);\n    micRaw = limit(microphoneRaw);\n    potFiltered = smooth(potFiltered, potRaw);\n    if (audioTailActive && now - audioStoppedAt >= 200U) audioTailActive = false;\n    if (hasClap && now - clapAt >= 1500U) hasClap = false;\n\n    // No microphone filter: the C3's50ms pulse is sampled every10ms.\n    const bool previouslyHigh = micHigh;\n    if (micRaw >= 410) micHigh = true;\n    else if (micRaw <= 200) micHigh = false;\n    if (!micHigh) micReadyForEdge = true;\n    bool micEdge = false;\n    if (micHigh && !previouslyHigh) {\n      micEdge = micReadyForEdge;\n      micReadyForEdge = false;  // Consume rejected/busy edges, never queue one.\n    }\n\n    if (!armed) {\n      if (potRaw <= 64 && potFiltered <= 96) armed = true;\n      animationAt = now;\n      quiet();\n      trackAudioEnd(sounded, now);\n      return;\n    }\n\n    // The physical GND end always wins, even during a storm or a clap edge.\n    if (potRaw <= 48) {\n      mode = REPOS;\n      animationAt = now;\n      micReadyForEdge = false;\n      quiet();\n      trackAudioEnd(sounded, now);\n      return;\n    }\n    bool enteredRainbow = false;\n    if (mode == REPOS) {\n      if (potRaw >= 80 && potFiltered >= 80) {\n        mode = ARC_EN_CIEL;\n        animationAt = now;\n        micReadyForEdge = false;\n        enteredRainbow = true;\n      } else {\n        animationAt = now;\n        quiet();\n        trackAudioEnd(sounded, now);\n        return;\n      }\n    }\n    if (mode == ORAGE && now - stormAt >= 3000U) mode = ARC_EN_CIEL;\n    if (micEdge && !enteredRainbow && mode == ARC_EN_CIEL && !sounded &&\n        !audioTailActive && !hasClap) {\n      mode = ORAGE;\n      stormAt = clapAt = now;\n      hasClap = true;\n    }\n\n    const uint16_t interval = static_cast<uint16_t>(80UL - 72UL * potFiltered / 1023UL);\n    const uint32_t steps = (now - animationAt) / interval;\n    if (steps) {\n      huePhase = static_cast<uint8_t>(huePhase + static_cast<uint8_t>(steps));\n      animationAt += steps * interval;\n    }\n    render(now);\n    trackAudioEnd(sounded, now);\n  }\n\n private:\n  uint32_t sampledAt = 0, animationAt = 0, stormAt = 0, clapAt = 0, audioStoppedAt = 0;\n  uint8_t huePhase = 0;\n  bool micReadyForEdge = false, hasClap = false, audioTailActive = false, glow = false;\n\n  static uint16_t limit(uint16_t value) { return value > 1023 ? 1023 : value; }\n  static uint16_t smooth(uint16_t previous, uint16_t raw) {\n    const int16_t delta = static_cast<int16_t>(raw) - static_cast<int16_t>(previous);\n    return static_cast<uint16_t>(static_cast<int16_t>(previous) +\n      (delta >= 0 ? (delta + 3) / 4 : (delta - 3) / 4));\n  }\n  static Pixel wheel(uint8_t hue) {\n    const uint16_t position = static_cast<uint16_t>(hue) * 6U;\n    const uint8_t rising = static_cast<uint8_t>(position);\n    const uint8_t falling = 255U - rising;\n    switch (position >> 8) {\n      case 0: return Pixel{255, rising, 0};\n      case 1: return Pixel{falling, 255, 0};\n      case 2: return Pixel{0, 255, rising};\n      case 3: return Pixel{0, falling, 255};\n      case 4: return Pixel{rising, 0, 255};\n      default: return Pixel{255, 0, falling};\n    }\n  }\n  static uint8_t whiten(uint8_t color, uint8_t alpha) {\n    return static_cast<uint8_t>((static_cast<uint32_t>(color) * (255U - alpha) +\n      255UL * alpha) / 255U);\n  }\n  void quiet() { out = Outputs{}; glow = false; }\n  void trackAudioEnd(bool sounded, uint32_t now) {\n    if (sounded && !out.soundHz) { audioStoppedAt = now; audioTailActive = true; }\n  }\n  void render(uint32_t now) {\n    out.soundHz = 0;\n    glow = false;\n    const uint8_t baseHue = static_cast<uint8_t>(255UL * potFiltered / 1023UL + huePhase);\n    for (uint8_t index = 0; index < 8; ++index)\n      out.pixels[index] = wheel(static_cast<uint8_t>(baseHue + index * 32U));\n    if (mode != ORAGE) return;\n    const uint16_t phase = static_cast<uint16_t>((now - stormAt) % 1000UL);\n    glow = phase < 240U;\n    if (glow) {\n      const uint8_t alpha = static_cast<uint8_t>((240U - phase) * 255U / 240U);\n      for (uint8_t index = 0; index < 8; ++index) {\n        Pixel &pixel = out.pixels[index];\n        pixel.r = whiten(pixel.r, alpha);\n        pixel.g = whiten(pixel.g, alpha);\n        pixel.b = whiten(pixel.b, alpha);\n      }\n      if (phase < 160U) out.soundHz = 650U + (phase % 45U) * 10U;\n    }\n  }\n};\n\n}  // namespace storm_uno\n#endif\n"
       },
       {
-        "name": "LIRE - Reference physique.txt",
-        "content": "RÉFÉRENCE PHYSIQUE SANS AMPLIFICATEUR — le C3 et le micro I2S ne sont pas émulés ici.\nPremier test : USB Uno seul ; pile9V et USB C3 débranchés. Uno5V→C3entrée5V, pixels et potentiomètre ; masses communes. MicroVDD→C3 3V3, GND/LR→GND ; SCK6, WS7, SD20(RX).\nGPIO10 C3→R1 1kΩ→A0 ; R2 10kΩ A0→GND. Pot10kΩ curseurA1, autrespattes5V/GND. D6→R3 330Ω→DIN8pixels.\nD9→R4 330Ω→C1+100µF50V→C1−→HP8Ω→GND. Le symbole8Ω représente uniquement la charge du HP : pas d’acoustique. Pas de MAX, pas de D9 versC3.\nPour programmer C3 seul : pilecoupée, isoler3liaisonsUno/C3 (5V,GND,A0), puis USB C3 seul ; reconnecter hors tension.\nLe programme Uno final anime8couleurs distinctes ; potvitesse/couleur ; clap→orage3s avec3lueurs puis retourarc.\nPour voir ce comportement, importer01-Simulation-fonctionnelle.vlx (Uno seule etproxyADC0→615→0). Ce fichier02 reste un schéma ; nepaslancerC3/QEMU.\n"
+        "name": "Wiring.txt",
+        "content": "The Storm Within - Complete wiring\n9V battery -> Arduino power input; Arduino5V -> LED5V, potentiometer and C35V. CommonGND. C33V3 -> microphoneVDD.\nUnoD6 ->330ohm->LED DIN. Potentiometer wiper ->A1. C3GPIO10 ->1kohm->A0;10kohm fromA0 toGND.\nI2S microphone: SCK GPIO6,WS GPIO7,SD GPIO20/RX,GND andL/R toGND.\nUnoD9 ->330ohm->100uF capacitor positive; capacitor negative -> speaker positive; speaker negative ->GND.\n"
       }
     ],
     "group-c3": [
@@ -54,18 +54,20 @@
         "content": "#ifndef MIC_BRIDGE_LOGIC_H\n#define MIC_BRIDGE_LOGIC_H\n\n#include <stdint.h>\n#include <string.h>\n\nnamespace mic_bridge {\n\n// One complete I2S stereo frame is eight bytes, even after a partial DMA read.\nclass StereoFrameDecoder {\n public:\n  void reset() { used = 0; }\n  bool append(uint8_t byte, int16_t &left) {\n    frame[used++] = byte;\n    if (used != sizeof(frame)) return false;\n    int32_t sample;\n    memcpy(&sample, frame, sizeof(sample));\n    left = static_cast<int16_t>(sample >> 16);\n    used = 0;\n    return true;\n  }\n private:\n  uint8_t frame[8] = {};\n  uint8_t used = 0;\n};\n\nclass Detector {\n public:\n  static const uint16_t CALIBRATION_MS = 2000;\n  static const uint16_t PULSE_MS = 50;\n  static const uint16_t COOLDOWN_MS = 1500;\n  static const uint16_t STALE_MS = 100;\n\n  bool pulse = false;\n  bool healthy = false;\n  bool calibrating = true;\n  uint16_t peak = 0, noise = 0, threshold = 30;\n  uint32_t events = 0;\n\n  void begin(uint32_t now) {\n    events = 0;\n    healthy = false;\n    startCalibration(now);\n    lastWindowAt = now;\n  }\n\n  void fail(uint32_t now) {\n    healthy = false;\n    startCalibration(now);\n  }\n\n  void tick(uint32_t now) {\n    if (pulse && now - pulseAt >= PULSE_MS) pulse = false;\n    if (healthy && now - lastWindowAt >= STALE_MS) fail(now);\n  }\n\n  // Driver supplies a fresh 20 ms peak-to-peak window, normalized to 0..1023.\n  // Missing/short windows cannot calibrate the detector or generate a pulse.\n  void window(uint16_t normalizedPeak, uint16_t samples, uint32_t now) {\n    tick(now);\n    if (samples < 128) return;\n    if (!healthy) { startCalibration(now); healthy = true; }\n    lastWindowAt = now;\n    peak = normalizedPeak > 1023 ? 1023 : normalizedPeak;\n    if (calibrating) {\n      if (histogram[peak] < 65535) ++histogram[peak];\n      if (calibrationWindows < 65535) ++calibrationWindows;\n      if (now - calibrationAt >= CALIBRATION_MS && calibrationWindows >= 20) {\n        // Quiet quartile rejects isolated claps during the ambient calibration.\n        uint16_t rank = (calibrationWindows + 3) / 4;\n        uint32_t total = 0;\n        for (uint16_t n = 0; n < 1024; ++n) {\n          total += histogram[n];\n          if (total >= rank) { noiseQ8 = static_cast<uint32_t>(n) << 8; break; }\n        }\n        updateThreshold();\n        calibrating = false;\n        readyForEdge = peak < threshold * 3U / 4U;\n      }\n      return;\n    }\n\n    if (peak < threshold) {\n      // Never learn an above-threshold transient as the new ambient baseline.\n      const int32_t difference = (static_cast<int32_t>(peak) << 8) - static_cast<int32_t>(noiseQ8);\n      noiseQ8 = static_cast<uint32_t>(static_cast<int32_t>(noiseQ8) + difference / 64);\n      updateThreshold();\n    }\n    if (peak < threshold * 3U / 4U) readyForEdge = true;\n    if (peak >= threshold) {\n      const bool edge = readyForEdge;\n      readyForEdge = false;  // Rejected claps are consumed, never queued.\n      if (edge && !pulse && (!hasEvent || now - eventAt >= COOLDOWN_MS)) {\n        pulse = true;\n        pulseAt = eventAt = now;\n        hasEvent = true;\n        ++events;\n      }\n    }\n  }\n\n private:\n  uint16_t histogram[1024] = {};\n  uint16_t calibrationWindows = 0;\n  uint32_t calibrationAt = 0, lastWindowAt = 0, pulseAt = 0, eventAt = 0;\n  uint32_t noiseQ8 = 0;\n  bool readyForEdge = false, hasEvent = false;\n\n  void startCalibration(uint32_t now) {\n    pulse = false;\n    calibrating = true;\n    readyForEdge = false;\n    hasEvent = false;\n    peak = noise = 0;\n    threshold = 30;\n    noiseQ8 = 0;\n    calibrationWindows = 0;\n    calibrationAt = now;\n    memset(histogram, 0, sizeof(histogram));\n  }\n  void updateThreshold() {\n    noise = static_cast<uint16_t>(noiseQ8 >> 8);\n    const uint32_t value = 4UL * noise + 10;\n    threshold = value > 1023 ? 1023 : value < 30 ? 30 : static_cast<uint16_t>(value);\n  }\n};\n\n}  // namespace mic_bridge\n#endif\n"
       },
       {
-        "name": "NON SIMULE.txt",
-        "content": "RÉFÉRENCE PHYSIQUE SANS AMPLIFICATEUR — le C3 et le micro I2S ne sont pas émulés ici.\nPremier test : USB Uno seul ; pile9V et USB C3 débranchés. Uno5V→C3entrée5V, pixels et potentiomètre ; masses communes. MicroVDD→C3 3V3, GND/LR→GND ; SCK6, WS7, SD20(RX).\nGPIO10 C3→R1 1kΩ→A0 ; R2 10kΩ A0→GND. Pot10kΩ curseurA1, autrespattes5V/GND. D6→R3 330Ω→DIN8pixels.\nD9→R4 330Ω→C1+100µF50V→C1−→HP8Ω→GND. Le symbole8Ω représente uniquement la charge du HP : pas d’acoustique. Pas de MAX, pas de D9 versC3.\nPour programmer C3 seul : pilecoupée, isoler3liaisonsUno/C3 (5V,GND,A0), puis USB C3 seul ; reconnecter hors tension.\nLe programme Uno final anime8couleurs distinctes ; potvitesse/couleur ; clap→orage3s avec3lueurs puis retourarc.\nPour voir ce comportement, importer01-Simulation-fonctionnelle.vlx (Uno seule etproxyADC0→615→0). Ce fichier02 reste un schéma ; nepaslancerC3/QEMU.\n"
+        "name": "Wiring.txt",
+        "content": "The Storm Within - Complete wiring\n9V battery -> Arduino power input; Arduino5V -> LED5V, potentiometer and C35V. CommonGND. C33V3 -> microphoneVDD.\nUnoD6 ->330ohm->LED DIN. Potentiometer wiper ->A1. C3GPIO10 ->1kohm->A0;10kohm fromA0 toGND.\nI2S microphone: SCK GPIO6,WS GPIO7,SD GPIO20/RX,GND andL/R toGND.\nUnoD9 ->330ohm->100uF capacitor positive; capacitor negative -> speaker positive; speaker negative ->GND.\n"
       }
     ],
     "group-chip-mic-i2s-schema": [
       {
         "name": "chip.json",
-        "content": "{\n  \"schema\": \"velxio-chip/v1\",\n  \"name\": \"MIC I2S — SCHEMA\",\n  \"description\": \"Symbolic I2S microphone only. No acoustic model, WASM or emulation. Actual module reference unconfirmed.\",\n  \"pins\": [\n    \"VDD\",\n    \"GND\",\n    \"L/R\",\n    \"SCK\",\n    \"WS\",\n    \"SD\"\n  ],\n  \"attributes\": []\n}"
-      },
+        "content": "{\n  \"schema\": \"velxio-chip/v1\",\n  \"name\": \"I2S microphone\",\n  \"description\": \"I2S microphone connections\",\n  \"pins\": [\n    \"VDD\",\n    \"GND\",\n    \"L/R\",\n    \"SCK\",\n    \"WS\",\n    \"SD\"\n  ],\n  \"attributes\": []\n}"
+      }
+    ],
+    "group-chip-speaker-8ohm": [
       {
-        "name": "SCHEMA SEULEMENT.txt",
-        "content": "Symbole de câblage du micro I2S, aucun modèle acoustique ou programme WASM."
+        "name": "chip.json",
+        "content": "{\n  \"schema\": \"velxio-chip/v1\",\n  \"name\": \"Speaker 8 ohm\",\n  \"description\": \"Two-terminal speaker\",\n  \"pins\": [\n    {\n      \"name\": \"+\",\n      \"x\": 0,\n      \"y\": 100\n    },\n    {\n      \"name\": \"-\",\n      \"x\": 132,\n      \"y\": 100\n    }\n  ],\n  \"attributes\": []\n}"
       }
     ]
   },
@@ -73,7 +75,7 @@
     {
       "id": "led8",
       "metadataId": "neopixel-matrix",
-      "x": 600,
+      "x": 440,
       "y": 65,
       "properties": {
         "rows": 1,
@@ -84,8 +86,8 @@
     {
       "id": "r-led330",
       "metadataId": "resistor-330",
-      "x": 440,
-      "y": 90,
+      "x": 380,
+      "y": 115,
       "properties": {
         "value": "330",
         "power": "0.25"
@@ -94,20 +96,20 @@
     {
       "id": "pot-mode-A1",
       "metadataId": "potentiometer",
-      "x": 470,
-      "y": 275,
+      "x": 440,
+      "y": 230,
       "properties": {
         "value": 0,
         "min": 0,
         "max": 1023,
-        "pin": "A1 · MODES"
+        "pin": "A1"
       }
     },
     {
       "id": "r-mic10k-pulldown",
       "metadataId": "resistor-10k",
-      "x": 475,
-      "y": 570,
+      "x": 485,
+      "y": 365,
       "properties": {
         "value": "10000",
         "power": "0.25",
@@ -117,8 +119,8 @@
     {
       "id": "r-audio330",
       "metadataId": "resistor-330",
-      "x": 810,
-      "y": 300,
+      "x": 430,
+      "y": 470,
       "properties": {
         "value": "330",
         "power": "0.25"
@@ -127,29 +129,18 @@
     {
       "id": "c-audio100u",
       "metadataId": "cap-elec-100u",
-      "x": 950,
-      "y": 300,
+      "x": 550,
+      "y": 445,
       "properties": {
         "value": "100u",
         "voltage": "50"
       }
     },
     {
-      "id": "HP8ohm-charge-schema-seulement",
-      "metadataId": "resistor",
-      "x": 1080,
-      "y": 300,
-      "properties": {
-        "value": "8",
-        "power": "0.25",
-        "pin": "HP8Ω · CHARGE SCHÉMATIQUE"
-      }
-    },
-    {
       "id": "r-mic1k",
       "metadataId": "resistor",
-      "x": 510,
-      "y": 440,
+      "x": 565,
+      "y": 300,
       "properties": {
         "value": "1000",
         "power": "0.25",
@@ -159,14 +150,34 @@
     {
       "id": "mic-i2s-schema",
       "metadataId": "custom-chip",
-      "x": 895,
-      "y": 510,
+      "x": 855,
+      "y": 220,
       "properties": {
-        "chipName": "MIC I2S · SCHEMA",
-        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"MIC I2S — SCHEMA\", \"description\": \"Symbolic I2S microphone only. No acoustic model, WASM or emulation. Actual module reference unconfirmed.\", \"pins\": [\"VDD\", \"GND\", \"L/R\", \"SCK\", \"WS\", \"SD\"], \"attributes\": []}",
+        "chipName": "I2S microphone",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"I2S microphone\", \"description\": \"I2S microphone connections\", \"pins\": [\"VDD\", \"GND\", \"L/R\", \"SCK\", \"WS\", \"SD\"], \"attributes\": []}",
         "sourceC": "",
         "wasmBase64": ""
       }
+    },
+    {
+      "id": "speaker-8ohm",
+      "metadataId": "custom-chip",
+      "x": 880,
+      "y": 420,
+      "properties": {
+        "chipName": "Speaker 8 ohm",
+        "chipJson": "{\"schema\": \"velxio-chip/v1\", \"name\": \"Speaker 8 ohm\", \"description\": \"Two-terminal speaker\", \"pins\": [{\"name\": \"+\", \"x\": 0, \"y\": 100}, {\"name\": \"-\", \"x\": 132, \"y\": 100}], \"attributes\": []}",
+        "sourceC": "",
+        "wasmBase64": "",
+        "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTYiIGhlaWdodD0iMTA1IiB2aWV3Qm94PSIwIDAgMTE2IDEwNSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMDUiIHJ4PSI4IiBmaWxsPSIjMjQyODJkIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSI0MiIgcj0iMzUiIGZpbGw9IiM3NTdiODMiIHN0cm9rZT0iI2MwYzVjYiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSI0MiIgcj0iMjciIGZpbGw9IiMyNTI5MmUiIHN0cm9rZT0iIzE0MTcxYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTgiIGN5PSI0MiIgcj0iMTQiIGZpbGw9IiM1OTYxNmEiLz48dGV4dCB4PSI1OCIgeT0iOTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IndoaXRlIj5TcGVha2VyIDjOqTwvdGV4dD48L3N2Zz4="
+      }
+    },
+    {
+      "id": "battery9v",
+      "metadataId": "battery-9v",
+      "x": 35,
+      "y": 240,
+      "properties": {}
     }
   ],
   "wires": [
@@ -186,7 +197,16 @@
       },
       "color": "#16a34a",
       "signalType": "digital",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 350,
+          "y": 190
+        },
+        {
+          "x": 380,
+          "y": 190
+        }
+      ]
     },
     {
       "id": "w-led-data2",
@@ -222,7 +242,20 @@
       },
       "color": "#dc2626",
       "signalType": "digital",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 400,
+          "y": 430
+        },
+        {
+          "x": 400,
+          "y": 175
+        },
+        {
+          "x": 545,
+          "y": 175
+        }
+      ]
     },
     {
       "id": "w-led-gnd",
@@ -240,7 +273,16 @@
       },
       "color": "#111827",
       "signalType": "digital",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 325,
+          "y": 570
+        },
+        {
+          "x": 630,
+          "y": 570
+        }
+      ]
     },
     {
       "id": "w-pot-vcc",
@@ -276,7 +318,16 @@
       },
       "color": "#111827",
       "signalType": "digital",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 420,
+          "y": 570
+        },
+        {
+          "x": 420,
+          "y": 335
+        }
+      ]
     },
     {
       "id": "w-pot-sig",
@@ -312,7 +363,20 @@
       },
       "color": "#9333ea",
       "signalType": "digital",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 300,
+          "y": 210
+        },
+        {
+          "x": 405,
+          "y": 210
+        },
+        {
+          "x": 405,
+          "y": 475
+        }
+      ]
     },
     {
       "id": "w-sound-c",
@@ -341,8 +405,8 @@
         "y": 0
       },
       "end": {
-        "componentId": "HP8ohm-charge-schema-seulement",
-        "pinName": "1",
+        "componentId": "speaker-8ohm",
+        "pinName": "+",
         "x": 0,
         "y": 0
       },
@@ -353,8 +417,8 @@
     {
       "id": "w-sound-gnd",
       "start": {
-        "componentId": "HP8ohm-charge-schema-seulement",
-        "pinName": "2",
+        "componentId": "speaker-8ohm",
+        "pinName": "-",
         "x": 0,
         "y": 0
       },
@@ -366,7 +430,16 @@
       },
       "color": "#111827",
       "signalType": "digital",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 1012,
+          "y": 570
+        },
+        {
+          "x": 330,
+          "y": 570
+        }
+      ]
     },
     {
       "id": "mic-5v",
@@ -383,7 +456,20 @@
         "y": 0
       },
       "color": "#dc2626",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 405,
+          "y": 430
+        },
+        {
+          "x": 405,
+          "y": 195
+        },
+        {
+          "x": 785,
+          "y": 195
+        }
+      ]
     },
     {
       "id": "mic-common-gnd",
@@ -400,7 +486,16 @@
         "y": 0
       },
       "color": "#111827",
-      "waypoints": []
+      "waypoints": [
+        {
+          "x": 325,
+          "y": 570
+        },
+        {
+          "x": 790,
+          "y": 570
+        }
+      ]
     },
     {
       "id": "mic-vdd3v3",
@@ -416,7 +511,7 @@
         "x": 0,
         "y": 0
       },
-      "color": "#dc2626",
+      "color": "#a855f7",
       "waypoints": []
     },
     {
@@ -571,6 +666,66 @@
       },
       "color": "#111827",
       "waypoints": []
+    },
+    {
+      "id": "battery-vin",
+      "start": {
+        "componentId": "battery9v",
+        "pinName": "+",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "VIN",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#ef4444",
+      "waypoints": [
+        {
+          "x": 59,
+          "y": 215
+        },
+        {
+          "x": 80,
+          "y": 215
+        },
+        {
+          "x": 80,
+          "y": 485
+        },
+        {
+          "x": 250,
+          "y": 485
+        }
+      ]
+    },
+    {
+      "id": "battery-gnd",
+      "start": {
+        "componentId": "battery9v",
+        "pinName": "−",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "uno",
+        "pinName": "GND.1",
+        "x": 0,
+        "y": 0
+      },
+      "color": "#64748b",
+      "waypoints": [
+        {
+          "x": 59,
+          "y": 570
+        },
+        {
+          "x": 330,
+          "y": 570
+        }
+      ]
     }
   ]
 }

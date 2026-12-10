@@ -5,6 +5,11 @@ function replaceOnce(code, from, to, label) {
   return code.replace(from, to);
 }
 
+export function patchProtectedAssetPaths(code,base='/vis147a/simulator/') {
+  return code.replace(/(['"`])\/(wasm|bus-chips|components|monaco|examples-thumbs|boards)\//g,`$1${base}$2/`)
+    .replace(/(['"])\/components-metadata\.json/g,`$1${base}components-metadata.json`);
+}
+
 export function patchNgspiceClient(code) {
   return replaceOnce(code,
     "    this.initPromise = this.request('init', { config: { assetBaseUrl: this.assetBaseUrl } }, 'ready')\n      .then(() => undefined);",

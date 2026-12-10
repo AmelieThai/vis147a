@@ -1,32 +1,16 @@
-THE STORM WITHIN — OPERATION AND PHYSICAL CHECKS
-English translation of the current operating record.
+THE STORM WITHIN — OPERATION
 
-STARTUP AND POTENTIOMETER
-At startup, or after serial S, turn the knob fully to the ground-side minimum to arm the effects. The minimum turns off the LEDs and sound. Allow two seconds of quiet for microphone calibration.
-Above the minimum, eight distinct rainbow colors move across the strip. Knob position changes both color offset and movement speed. The older automatic rain/storm modes are no longer selected by the knob.
+Turn the potentiometer to minimum at startup. Allow two seconds for microphone calibration.
+Above minimum, eight different rainbow colors move along the strip. Turning the knob changes the color offset and movement speed.
+A clap triggers a three-second storm: three fading white glows with short synthesized tones. The rainbow then resumes.
+Claps during a storm are ignored. Turning the knob to minimum stops light and sound.
 
-CLAP
-An accepted new clap starts an approximately three-second storm: three white glows fade over 240 ms, roughly one second apart, with short electronic tones lasting at most 160 ms per glow. The rainbow then resumes at the current knob position.
-Claps during a storm are ignored, not queued. The input must return LOW before a new rising edge. Knob minimum and serial S interrupt effects immediately. Sound-echo and repeated-trigger guards still need checking with the actual speaker and cotton cover.
+POWER
+A9V battery powers the Arduino. Its5V output supplies the LEDs and C3; the C3 supplies the microphone at3.3V.
 
-CURRENT CODE
-Uno: 01 - Code/StormWithinUno/StormWithinUno.ino and StormLogicUno.h; Arduino Uno, NeoPixel library 1.15.5.
-C3: 01 - Code/MicroI2SBridgeC3; the microphone-only binary is unchanged from the verified earlier hardware session.
-No new upload was performed while preparing this package.
+PROGRAMS
+Uno:01 - Code/StormWithinUno/StormWithinUno.ino
+C3:01 - Code/MicroI2SBridgeC3
 
-PHYSICAL TEST RECORD
-The user reported: eight colors move; a clap starts the storm; the rainbow returns. This is a reported basic-function observation, not a full endurance or exhibition test.
-
-REMAINING CHECKS
-1. With power off, check capacitor polarity, resistor values, microphone 3V3 and common grounds.
-2. Start at minimum with no effects; allow calibration.
-3. Turn the knob and check eight distinct moving colors and a change in movement speed.
-4. Clap once and check one storm episode followed by automatic rainbow return.
-5. Clap during the storm and check that no later episode is queued. Turn to minimum or send S during the storm and check immediate stop.
-6. In a quiet setting, check for self-trigger loops with the real speaker and cotton cover. Keep speaker and microphone openings clear.
-7. Check the independent USB battery, endurance, body mounting and temperature before wearing the cloud.
-
-DIAGNOSTICS
-Uno serial, 115200 baud: H = help; ? = state; S = stop, followed by mandatory knob minimum to re-arm. MIC is the ADC pulse state, not acoustic loudness.
-C3 serial, 115200 baud: microphone measurements, calibration and I2S status.
-Velxio uses A0 values 0 -> 615 -> 0 as a replacement for the C3 pulse. It does not prove microphone reception or speaker volume. The GIF preview is computed color output, not a film of the built project.
+SERIAL CONTROLS
+115200 baud. H: help; ?: state; S: stop. Return the knob to minimum before restarting.
