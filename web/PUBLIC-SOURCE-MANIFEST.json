@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2026-12-10T04:57:00.918Z",
+  "preparedAt": "2026-12-10T05:00:40.109Z",
   "purpose": "Explicit public integration source allowlist only; no private dossier assets, catalog or credentials.",
   "files": [
     {
@@ -14,13 +14,13 @@
     },
     {
       "path": "LOCAL-VERIFICATION.json",
-      "bytes": 3066,
-      "sha256": "cf2cf7e128adb689fd7665fbe02e201d04a9cc0d0af1d5eda5e40e557f0fb686"
+      "bytes": 3362,
+      "sha256": "086f5f69a6b4b7f73bccccc341f95fc73867cf83a775b07477c70a7072caac99"
     },
     {
       "path": "README.md",
-      "bytes": 10927,
-      "sha256": "cb0ba43cb99da4766ad3b466caf76d6e434c012f7ae04aacfca46f9bb38affb6"
+      "bytes": 11222,
+      "sha256": "5a60123283989eb2ef131884ed0be5b8789fe21446ff6c88abc7a24aa4349dc3"
     },
     {
       "path": "VELXIO-LICENSE.txt",
@@ -134,8 +134,8 @@
     },
     {
       "path": "test/worker.test.mjs",
-      "bytes": 9649,
-      "sha256": "46cb46371cfde504110b9eacec58e1ed3b8c009d65089508b0dd91b8e084cc18"
+      "bytes": 11466,
+      "sha256": "0e6f012e019a6980af5a644ce0ab21fd575fb1eee9057db84eada46f3eb0e2ed"
     },
     {
       "path": "vercel.json",
@@ -149,8 +149,8 @@
     },
     {
       "path": "worker/prepare-assets.mjs",
-      "bytes": 14004,
-      "sha256": "9607bd4c24095a25205d1bef0c95b5542acc778873a77c9b1b4b85a78d3dab06"
+      "bytes": 15200,
+      "sha256": "310c1ede5a06c9d5eef59ed1ec93f91214a40ddd6d0403ab39d2f387650a03ff"
     },
     {
       "path": "wrangler.jsonc",

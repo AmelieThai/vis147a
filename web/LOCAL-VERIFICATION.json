@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T04:57:00.808Z",
+  "checkedAt": "2026-12-10T05:00:40.017Z",
   "build": "PASS actual production Velxio bundle",
   "serverTests": 16,
   "protectedRouteChecks": [
@@ -36,8 +36,8 @@
   "productionDeployment": false,
   "credentialsIncluded": false,
   "blobAdapterTests": 15,
-  "workerTests": 18,
-  "totalTests": 49,
+  "workerTests": 23,
+  "totalTests": 54,
   "integratedBrowserRun": {
     "project": "HW2-1A",
     "status": "PASS observed in actual integrated browser",
@@ -88,5 +88,13 @@
     "actualBrowserReview": "PASS home, HW2, Midterm, physical drone photograph, full personal drafts and assistant feedback",
     "actualBrowserCircuitRun": "PASS explicit Open simulator, HW2-1A exact-source compile, enabled Stop, Stop and close observed"
   },
-  "productionNote": "Prior private runtime was deployed and browser-tested; the approved reader snapshot awaits a separate final deployment/HTTPS report."
+  "productionNote": "Prior private runtime was deployed and browser-tested; the approved reader snapshot awaits a separate final deployment/HTTPS report.",
+  "stagingInputGuard": {
+    "unchangedInputs": "PASS",
+    "ctimeOnlyTransitionWithIdenticalSecondShaAndSettledStats": "PASS",
+    "sizeMtimeIdentityChangesRejected": "PASS",
+    "changedBytesRejected": "PASS",
+    "repeatedMetadataChangeRejected": "PASS",
+    "truncationRejected": "PASS"
+  }
 }

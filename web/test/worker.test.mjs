@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker,{sha,parseRange} from '../worker/index.mjs';
+import {verifyFileSnapshot} from '../worker/prepare-assets.mjs';
 const origin='https://private.example';
 const source=[{name:'Demo.ino',content:'void setup(){} void loop(){}'}],firmware=':00000001FF\n';
 const project='/vis147a/files/demo.vlx';const reference='/vis147a/files/ref.vlx';
@@ -42,3 +43,10 @@ test('stream cancellation stops fetching the remaining file',async()=>{f.trace.l
 test('large-file delivery consumes chunk streams without buffering them as ArrayBuffers',async()=>{const a=fixture();const original=a.env.ASSETS.fetch;a.env.ASSETS.fetch=async req=>{const r=await original(req);if(new URL(req.url).pathname.startsWith('/__private/chunks/'))r.arrayBuffer=()=>{throw new Error('Chunk buffering is forbidden');};return r;};const localCookie=(await login(a.env)).split(';')[0];const r=await request('/vis147a/files/video.mov',{headers:{Cookie:localCookie,Range:'bytes=3-12'}},a.env);assert.equal(r.status,206);assert.equal(await r.text(),'DEFGHIJKLM');});
 test('oversized chunked input is cancelled before private asset access',async()=>{const a=fixture();const localCookie=(await login(a.env)).split(';')[0];a.trace.length=0;let cancelled=false;const body=new ReadableStream({pull(c){c.enqueue(new Uint8Array(1_100_000));},cancel(){cancelled=true;}},{highWaterMark:0});const r=await request('/vis147a/api/precompiled',{method:'POST',duplex:'half',headers:{Cookie:localCookie,Origin:origin},body},a.env);assert.equal(r.status,413);assert(cancelled);assert.equal(a.trace.length,0);});
 test('range parser rejects malformed or unsafe integer inputs',()=>{for(const v of ['not-a-range','bytes=9007199254740995-','bytes=0-9007199254740995'])assert.throws(()=>parseRange(v,26),RangeError);});
+const stableStat={size:4n,mtimeNs:1n,ctimeNs:1n,ino:7n};
+function snapshotHandle(text='same',stat={...stableStat,ctimeNs:2n}){return{async read(bytes,offset,length,position){const source=new TextEncoder().encode(text);const count=Math.min(length,source.length-position);if(count>0)bytes.set(source.subarray(position,position+count),offset);return{bytesRead:Math.max(0,count)};},async stat(){return stat;}};}
+test('unchanged staging stats require no second read',async()=>{assert.equal(await verifyFileSnapshot({read(){throw new Error('Unexpected read');}},stableStat,stableStat,await sha('same')),false);});
+test('ctime-only metadata changes require identical second-read bytes and settled stats',async()=>{assert.equal(await verifyFileSnapshot(snapshotHandle(),stableStat,{...stableStat,ctimeNs:2n},await sha('same')),true);});
+test('size, mtime and identity changes are never treated as metadata-only',async()=>{for(const update of [{size:5n},{mtimeNs:2n},{ino:8n}])await assert.rejects(verifyFileSnapshot(snapshotHandle(),stableStat,{...stableStat,...update},await sha('same')),/changed during staging/);});
+test('ctime-only changes with altered bytes or another metadata change fail closed',async()=>{await assert.rejects(verifyFileSnapshot(snapshotHandle('else'),stableStat,{...stableStat,ctimeNs:2n},await sha('same')),/changed during staging/);await assert.rejects(verifyFileSnapshot(snapshotHandle('same',{...stableStat,ctimeNs:3n}),stableStat,{...stableStat,ctimeNs:2n},await sha('same')),/changed during staging/);});
+test('a file truncated during metadata verification fails closed',async()=>{await assert.rejects(verifyFileSnapshot(snapshotHandle('ab'),stableStat,{...stableStat,ctimeNs:2n},await sha('same')),/changed during staging/);});

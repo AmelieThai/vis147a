@@ -89,6 +89,25 @@ async function resetOutput() {
   await fs.mkdir(path.join(OUTPUT_ROOT, '__private', 'chunks'), {recursive: true, mode: 0o700});
 }
 
+export async function verifyFileSnapshot(handle,before,after,expectedSha256) {
+  const contentStateChanged=(a,b)=>a.size!==b.size||a.mtimeNs!==b.mtimeNs||a.ino!==b.ino;
+  const changed=()=>new PreparationError('An input changed during staging; freeze the source files and rerun.');
+  if(contentStateChanged(before,after))throw changed();
+  if(before.ctimeNs===after.ctimeNs)return false;
+  // macOS/File Provider can update metadata while a file is first read. A
+  // ctime-only change is accepted only after a second bounded read of the same
+  // open file proves identical bytes and all post-read stats have settled.
+  const digest=crypto.createHash('sha256');const size=Number(before.size);
+  for(let offset=0;offset<size;offset+=CHUNK_BYTES){
+    const bytes=Buffer.allocUnsafe(Math.min(CHUNK_BYTES,size-offset));let filled=0;
+    while(filled<bytes.length){const {bytesRead}=await handle.read(bytes,filled,bytes.length-filled,offset+filled);if(!bytesRead)throw changed();filled+=bytesRead;}
+    digest.update(bytes);
+  }
+  const verified=await handle.stat({bigint:true});
+  if(contentStateChanged(after,verified)||after.ctimeNs!==verified.ctimeNs||digest.digest('hex')!==expectedSha256)throw changed();
+  return true;
+}
+
 export async function prepareAssets(env = process.env) {
   const dataRoot = await directory(env.VIS147A_DATA_ROOT, 'VIS147A_DATA_ROOT');
   const runtimeRoot = await directory(env.VIS147A_RUNTIME_DATA, 'VIS147A_RUNTIME_DATA');
@@ -129,6 +148,7 @@ export async function prepareAssets(env = process.env) {
   let logicalFileCount = 0;
   let maxFileBytes = 0;
   let maxChunkBytes = 0;
+  let metadataOnlyChangesRevalidated = 0;
   const categories = {dossier: 0, application: 0, simulator: 0, runtime: 0, download: 0};
 
   async function chunk(bytes) {
@@ -177,9 +197,10 @@ export async function prepareAssets(env = process.env) {
         digest.update(bytes);
         chunks.push(await chunk(bytes));
       }
+      const checksum=digest.digest('hex');
       const after = await handle.stat({bigint: true});
-      if (before.size !== after.size || before.mtimeNs !== after.mtimeNs || before.ctimeNs !== after.ctimeNs || before.ino !== after.ino) throw new PreparationError('An input changed during staging; freeze the source files and rerun.');
-      entry(logicalPath, {size, contentType: mimeType(logicalPath), sha256: digest.digest('hex'), chunks}, kind);
+      if(await verifyFileSnapshot(handle,before,after,checksum))metadataOnlyChangesRevalidated++;
+      entry(logicalPath, {size, contentType: mimeType(logicalPath), sha256: checksum, chunks}, kind);
     } finally { await handle.close(); }
   }
 
@@ -206,6 +227,7 @@ export async function prepareAssets(env = process.env) {
     manifestBytes: manifest.length, manifestSha256: hash(manifest),
     assetCount, singleAssetLimitBytes: MAX_ASSET_BYTES, assetCountLimit: MAX_ASSETS,
     stagedAssetBytes: 0, optionalZipIncluded: Boolean(zipSource),
+    metadataOnlyChangesRevalidated,
     previewAccessIncluded: false, originalFilesModified: false, networkAccessUsed: false,
     checks: {chunksWithin8MiB: maxChunkBytes <= CHUNK_BYTES, manifestWithin25MiB: manifest.length < MAX_ASSET_BYTES, assetsWithin20k: assetCount <= MAX_ASSETS, precompiledAbsoluteHexPathsRemoved: true},
   };

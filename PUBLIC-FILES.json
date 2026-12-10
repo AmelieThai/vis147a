@@ -933,13 +933,13 @@
     },
     {
       "path": "web/LOCAL-VERIFICATION.json",
-      "bytes": 3066,
-      "sha256": "cf2cf7e128adb689fd7665fbe02e201d04a9cc0d0af1d5eda5e40e557f0fb686"
+      "bytes": 3362,
+      "sha256": "086f5f69a6b4b7f73bccccc341f95fc73867cf83a775b07477c70a7072caac99"
     },
     {
       "path": "web/README.md",
-      "bytes": 10927,
-      "sha256": "cb0ba43cb99da4766ad3b466caf76d6e434c012f7ae04aacfca46f9bb38affb6"
+      "bytes": 11222,
+      "sha256": "5a60123283989eb2ef131884ed0be5b8789fe21446ff6c88abc7a24aa4349dc3"
     },
     {
       "path": "web/VELXIO-LICENSE.txt",
@@ -1053,8 +1053,8 @@
     },
     {
       "path": "web/test/worker.test.mjs",
-      "bytes": 9649,
-      "sha256": "46cb46371cfde504110b9eacec58e1ed3b8c009d65089508b0dd91b8e084cc18"
+      "bytes": 11466,
+      "sha256": "0e6f012e019a6980af5a644ce0ab21fd575fb1eee9057db84eada46f3eb0e2ed"
     },
     {
       "path": "web/vercel.json",
@@ -1068,8 +1068,8 @@
     },
     {
       "path": "web/worker/prepare-assets.mjs",
-      "bytes": 14004,
-      "sha256": "9607bd4c24095a25205d1bef0c95b5542acc778873a77c9b1b4b85a78d3dab06"
+      "bytes": 15200,
+      "sha256": "310c1ede5a06c9d5eef59ed1ec93f91214a40ddd6d0403ab39d2f387650a03ff"
     },
     {
       "path": "web/wrangler.jsonc",
@@ -1078,8 +1078,8 @@
     },
     {
       "path": "web/PUBLIC-SOURCE-MANIFEST.json",
-      "bytes": 5581,
-      "sha256": "524292aa15d0d6eb20db73927230073f0e7571473a4c965698d779977f1012d4"
+      "bytes": 5582,
+      "sha256": "773741d1cfd92fb4544c37eeb628be8be85545c2b406417370069e7026f4fc56"
     }
   ]
 }
